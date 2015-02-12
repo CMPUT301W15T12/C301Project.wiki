@@ -1,6 +1,6 @@
 ##Use Case List
 
-###Loging In<br>
+###Logging In<br>
 #####[login-001]<br>
 Use Case Name: Login <br>
 Participating Actors: Claimant  <br>
