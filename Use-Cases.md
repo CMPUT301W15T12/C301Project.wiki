@@ -1,5 +1,47 @@
 ##Use Case List
 
+###Loging In
+#####[login-001]
+Use Case Name: Login 
+Participating Actors: Claimant  
+Goal: Claimant logs in to previously created account   
+Trigger: Claimant opens the app  
+Precondition: N/A  
+Postcondition: The Claimant object is available to other use cases  
+Basic Flow:  
+1)	System displays a prompt for the user's email address   
+2)	**Claimant** enters account email address    
+3)      System displys the number of claims awaiting to be approved and waits for user to choose to manage their own claims, or to go approve waiting claims.  
+3)	System retrieves the **Claims** associated to the **Claimant** if they chose to manage their own cliams, otherwise System retrieves the **Claims** associated to the **Approver**. System displays summary info of **Claims**.       
+Exceptions:  
+2.	No account registered with that email address   
+2.1.	Prompt to choose a different email address or create a new account   
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A    
+Notes: N/A  
+Open Issues: N/A
+
+#####[login-002]
+Use Case Name: AddAccount  
+Participating Actors: Claimant  
+Goal: Claimant creates a new account   
+Trigger: Claimant clicks the "create account" button  
+Precondition: None 
+Postcondition: New Claimant account gets created  
+Basic Flow:  
+1)	System opens page with blank field for username    
+2)	**Claimant** enters email account and clicks enter   
+3)	System proceeds to **claim** list page      
+Exceptions:  
+2.	E-mail address entered is already in use for another account   
+2.1.	Prompt to choose a different email address   
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A  
+Notes: N/A  
+Open Issues: N/A 
+
 ### Add Recipt Photo
 
 ##### [add-recipt-photo-001] Prompt user to pick an camera app
@@ -61,47 +103,6 @@ Includes: N/A
 Extends: N/A  
 Notes: N/A  
 Open Issues: N/A  
-
-###Loging In
-#####[login-001]
-Use Case Name: Login 
-Participating Actors: Claimant  
-Goal: Claimant logs in to previously created account   
-Trigger: Claimant opens the app  
-Precondition: N/A  
-Postcondition: The Claimant object is available to other use cases  
-Basic Flow:  
-1)	System displays a prompt for the user's email address   
-2)	**Claimant** enters account email address    
-3)	System retrieves the **Claims** associated to the **Claimant**. System displays summary info of **Claims**.       
-Exceptions:  
-2.	No account registered with that email address   
-2.1.	Prompt to choose a different email address or create a new account   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A    
-Notes: N/A  
-Open Issues: N/A
-
-#####[login-002]
-Use Case Name: AddAccount  
-Participating Actors: Claimant  
-Goal: Claimant creates a new account   
-Trigger: Claimant clicks the "create account" button  
-Precondition: None 
-Postcondition: New Claimant account gets created  
-Basic Flow:  
-1)	System opens page with blank field for username    
-2)	**Claimant** enters email account and clicks enter   
-3)	System proceeds to **claim** list page      
-Exceptions:  
-2.	E-mail address entered is already in use for another account   
-2.1.	Prompt to choose a different email address   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A 
 
 Use Case Name: SubmitClaim  
 Participating Actors: Claimant  
