@@ -17,11 +17,6 @@ Basic Flow:  <br>
 Exceptions:  <br>
 2.	No account registered with that user name   <br>
 2.1.	Prompt to choose a different user name or create a new account   <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A    <br>
-Notes: N/A  <br>
-Open Issues: N/A<br>
 
 #####[login-002]
 Use Case Name: AddAccount  <br>
@@ -37,11 +32,6 @@ Basic Flow:  <br>
 Exceptions:  <br>
 2.	E-mail address entered is already in use for another account   <br>
 2.1.	Prompt to choose a different email address   <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A  <br>
-Notes: N/A  <br>
-Open Issues: N/A <br>
 
 ###Adding New
 #####[adding-001]
@@ -113,11 +103,6 @@ Basic Flow:   <br>
 Exceptions:  <br>
 3.	No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A <br>
-Notes: N/A  <br>
-Open Issues: N/A<br>
 
 ###Submiting a Claim
 #####[submit-claim-001]
@@ -135,11 +120,6 @@ Basic Flow:  <br>
 Exceptions:  <br>
 3.	No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A      <br>
-Notes: N/A  <br>
-Open Issues: N/A<br>
 
 ###Approving a Claim
 #####[approving-001]
@@ -157,11 +137,6 @@ Basic Flow:   <br>
 Exceptions:  <br>
 3.	User Clicks cancel   <br>
 3.1.	System returns to **Claim Page**   <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A <br>
-Notes: N/A  <br>
-Open Issues: N/A<br>
 
 #####[approving-002]<br>
 Use Case Name: ReturnClaim<br>
@@ -178,11 +153,6 @@ Basic Flow:<br>
 Exceptions:<br>
 3.	User Clicks cancel<br>
 3.1.	System returns to **Claim Page**<br>
-Qualities: N/A<br>
-Includes: N/A<br>
-Extends: N/A<br>
-Notes: N/A <br>
-Open Issues: N/A<br>
 
 #####[approving-003]
 Use Case Name: AddComment<br>
@@ -196,12 +166,6 @@ Basic Flow:<br>
 2)	System opens page with a filled in field containing the **Approver**'s user name and an editable field containing any existing comments.<br>
 3)	**Approver** modifies comments and clicks done.<br>
 4)	System adds comment to **Claims**.<br>
-Exceptions:  N/A <br>
-Qualities: N/A<br>
-Includes: N/A<br>
-Extends: N/A<br>
-Notes: N/A <br>
-Open Issues: N/A<br>
  
 ###Reviewing a claim
 #####[reviewing-001]
@@ -214,12 +178,6 @@ Postcondition: N/A  <br>
 Basic Flow:   <br>
 1)      **Claimant** clicks the "See Comment" option on the **claim page** menu.    <br>
 2)	System opens page with a filled in field containing the **Approver**'s comments, with  the approver's name on the bottom.    <br>
-Exceptions:  N/A     <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A    <br>
-Notes: N/A  <br>
-Open Issues: N/A<br>
 
 ### Add Receipt Photo
 
