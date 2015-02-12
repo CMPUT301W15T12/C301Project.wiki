@@ -1,0 +1,3 @@
+- [ ] use cases
+- [ ] use stories
+- [ ] what will be deferred later
