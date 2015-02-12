@@ -1,6 +1,6 @@
 * # CMPUT 301 Team 12 Project Milestones
 
- ## Section 1: Project Milestones and requirements
+ ### Section 1: Project Milestones and requirements
  1.	Milestone 1: Project Part 2 – Design and Documentation
       1.	Team Due Date: Tuesday February 10, 2015
       1.	Milestone Due: Friday February 13, 2015
@@ -65,7 +65,7 @@
     1.	Description:
         1.	Final copy of application.
 
-## Section 2:  Code Description and Timeframes.
+### Section 2:  Code Description and Timeframes.
  1.	Data Structures:
      1.	Claim
      1. Expense
