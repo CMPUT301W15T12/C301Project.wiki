@@ -1,11 +1,11 @@
-#####Use Case List
+###Use Case List
 
 # Add Recipt Photo
 
-#### [add-recipt-photo-001] Prompt user to pick an camera app
+##### [add-recipt-photo-001] Prompt user to pick an camera app
 When clicking on the add photo button, a window pops up and ask user to select an exisiting camera app on the phone. 
 
-### [add-recipt-photo-002] Re-take photo
+##### [add-recipt-photo-002] Re-take photo
 When clicking on the existing recipt photo, ask user if they want to re-take the photo. If the anwser is yes then promopt user to pick a camera app. 
 
 ##### [add-recipt-photo-003] ...
