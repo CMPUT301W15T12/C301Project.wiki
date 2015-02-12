@@ -160,48 +160,48 @@ Exceptions:  <br>
 3.1.	System returns to **Claim Page**   <br>
 Qualities: N/A  <br>
 Includes: N/A  <br>
-Extends: N/A    <br>  
+Extends: N/A <br>  
 Notes: N/A  <br>
 Open Issues: N/A<br>
 
 #####[approving-002]<br>
-Use Case Name: ReturnClaim  <br>
-Participating Actors: Approver  <br>
-Goal: Returning a claim   <br>
+Use Case Name: ReturnClaim<br>
+Participating Actors: Approver<br>
+Goal: Returning a claim <br>
 Trigger: Approver clicks the "return claim" button on a claim page<br>
 Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets Returned  <br>
-Basic Flow:   <br>
-1)      **Approver** clicks "Return Claim" Button.   <br> 
-2)	System opens a confirmation box.    <br>
-3)	**Approver** clicks confirm.    <br> 
-4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Returned". System adds **Approver** user name to the list of approvers.         <br>
-Exceptions:  <br>
-3.	User Clicks cancel   <br>
-3.1.	System returns to **Claim Page**   <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A      <br>
-Notes: N/A  <br>
+Postcondition: Claim gets Returned<br>
+Basic Flow:<br>
+1)      **Approver** clicks "Return Claim" Button.<br> 
+2)	System opens a confirmation box.<br>
+3)	**Approver** clicks confirm.<br> 
+4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Returned". System adds **Approver** user name to the list of approvers.<br>
+Exceptions:<br>
+3.	User Clicks cancel<br>
+3.1.	System returns to **Claim Page**<br>
+Qualities: N/A<br>
+Includes: N/A<br>
+Extends: N/A<br>
+Notes: N/A <br>
 Open Issues: N/A<br>
 
 #####[approving-003]
-Use Case Name: AddCommentClaim  <br>
-Participating Actors: Claimant  <br>
-Goal: Approver adds a comment   <br>
-Trigger: Approver clicks the "Add Comment" button on the **claim page**    <br>
+Use Case Name: AddComment<br>
+Participating Actors: Claimantbr>
+Goal: Approver adds a comment<br>
+Trigger: Approver clicks the "Add Comment" button on the **claim page**<br>
 Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets a comment  <br>
-Basic Flow:   <br>
-1)      **Claimant** clicks "Add Comment" button on the **claim page**.    <br>
-2)	System opens page with a filled in field containing the **Approver**'s user name and an editable field containing any existing comments.    <br>
-3)	**Approver** modifies comments and clicks done.    <br>
-4)	System adds comment to **Claims**.       <br>
-Exceptions:  N/A     <br>
-Qualities: N/A  <br>
-Includes: N/A  <br>
-Extends: N/A    <br>  
-Notes: N/A  <br>
+Postcondition: Claim gets a comment<br>
+Basic Flow:<br>
+1)      **Claimant** clicks "Add Comment" button on the **claim page**. <br>
+2)	System opens page with a filled in field containing the **Approver**'s user name and an editable field containing any existing comments.<br>
+3)	**Approver** modifies comments and clicks done.<br>
+4)	System adds comment to **Claims**.<br>
+Exceptions:  N/A <br>
+Qualities: N/A<br>
+Includes: N/A<br>
+Extends: N/A<br>  
+Notes: N/A <br>
 Open Issues: N/A<br>
  
 ###Reviewing a claim
