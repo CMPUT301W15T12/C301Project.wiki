@@ -1,6 +1,6 @@
-###Use Case List
+##Use Case List
 
-# Add Recipt Photo
+### Add Recipt Photo
 
 ##### [add-recipt-photo-001] Prompt user to pick an camera app
 When clicking on the add photo button, a window pops up and ask user to select an exisiting camera app on the phone. 
