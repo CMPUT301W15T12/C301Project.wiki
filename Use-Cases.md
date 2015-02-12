@@ -45,6 +45,8 @@ Open Issues: N/A <br>
 
 ###Adding New
 #####[adding-001]
+>add new claim
+
 #####[adding-002]
 Use Case Name: NewExpenseItem <br>
 Participating Actors: Claimaint <br>
@@ -76,7 +78,7 @@ Participating Actors: Claimaint <br>
 Goal: Claimant updates any fields associated with an item of a claim. <br>
 Trigger:Claimant chooses the edit option from the expense item info page. <br>
 Precondition: Claimant has chosen a claim and an item in that claim and is on the item info page <br>
-Postcondition: The item's attributes have been updated to match the claimaints changes. <br>
+Postcondition: The  expense item's attributes have been updated to match the claimaints changes. <br>
 Basic Flow: <br>
 1) System displays details of expense item <br>
 2) Claimaint selects "edit" <br>
@@ -183,7 +185,6 @@ Extends: N/A      <br>
 Notes: N/A  <br>
 Open Issues: N/A<br>
 
-
 #####[approving-003]
 Use Case Name: AddCommentClaim  <br>
 Participating Actors: Claimant  <br>
@@ -204,16 +205,32 @@ Notes: N/A  <br>
 Open Issues: N/A<br>
  
 ###Reviewing a claim
+#####[reviewing-001]
+Use Case Name: ReviewClaim  <br>
+Participating Actors: Claimant  <br>
+Goal: Claimant can read over approver comments   <br>
+Trigger: Claimant clicks the "See Comment" option on the **claim page** menu <br>
+Precondition: Claimant has navigated to the desired claim page<br>
+Postcondition: N/A  <br>
+Basic Flow:   <br>
+1)      **Claimant** clicks the "See Comment" option on the **claim page** menu.    <br>
+2)	System opens page with a filled in field containing the **Approver**'s comments, with  the approver's name on the bottom.    <br>
+Exceptions:  N/A     <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A    <br>  
+Notes: N/A  <br>
+Open Issues: N/A<br>
 
-### Add Recipt Photo
+### Add Receipt Photo
 
-##### [add-recipt-photo-001] Prompt user to pick an camera app
+##### [add-receipt-photo-001] Prompt user to pick an camera app
 When clicking on the add photo button, a window pops up and ask user to select an exisiting camera app on the phone. 
 
-##### [add-recipt-photo-002] Re-take photo
+##### [add-receipt-photo-002] Re-take photo
 When clicking on the existing recipt photo, ask user if they want to re-take the photo. If the anwser is yes then promopt user to pick a camera app. 
 
-##### [add-recipt-photo-003] ...
+##### [add-receipt-photo-003] ...
 ......
 
 > The app is going to be divided into sections. 
