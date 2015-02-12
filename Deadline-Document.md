@@ -1,17 +1,17 @@
 # CMPUT 301 Team 12 Project Milestones
 
 ## Section 1: Project Milestones and requirements
-•	1. Milestone 1: Project Part 2 – Design and Documentation
-o	..*Team Due Date: Tuesday February 10, 2015
-o	Milestone Due: Friday February 13, 2015
-o	Deliverables:
-	Story Board
-	Use Cases + appropriate test cases
-	Project Milestones(this document)
-	Competitive/related software 
-	Appropriate LISENCE
-o	Description:
-	This is just the main design documentation and theoretical implementation of the project.   We will build around this to develop the actual software later on.
+* •	Milestone 1: Project Part 2 – Design and Documentation
+* o	Team Due Date: Tuesday February 10, 2015
+* o	Milestone Due: Friday February 13, 2015
+* o	Deliverables:
+* 	Story Board
+* 	Use Cases + appropriate test cases
+* 	Project Milestones(this document)
+* 	Competitive/related software 
+* 	Appropriate LISENCE
+* o	Description:
+* 	This is just the main design documentation and theoretical implementation of the project.   We will build around this to develop the actual software later on.
 ~
 2 weeks
 ~
