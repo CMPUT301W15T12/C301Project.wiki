@@ -228,7 +228,7 @@ Open Issues: N/A<br>
 When clicking on the add photo button, a window pops up and ask user to select an exisiting camera app on the phone. 
 
 ##### [add-receipt-photo-002] Re-take photo
-When clicking on the existing recipt photo, ask user if they want to re-take the photo. If the anwser is yes then promopt user to pick a camera app. 
+When clicking on the existing recipt photo, ask user if they want to re-take the photo. If the anwser is yes then prompt user to pick a camera app. 
 
 ##### [add-receipt-photo-003] ...
 ......
