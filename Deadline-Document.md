@@ -2,9 +2,9 @@
 
 ## Section 1: Project Milestones and requirements
 1.	Milestone 1: Project Part 2 – Design and Documentation
-⋅⋅*.	Team Due Date: Tuesday February 10, 2015
-⋅⋅1.	Milestone Due: Friday February 13, 2015
-⋅⋅1.	Deliverables:
+⋅⋅*	Team Due Date: Tuesday February 10, 2015
+⋅⋅1	Milestone Due: Friday February 13, 2015
+⋅⋅1	Deliverables:
 	Story Board
 	Use Cases + appropriate test cases
 	Project Milestones(this document)
