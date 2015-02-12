@@ -41,16 +41,16 @@ Exceptions:  <br>
 Use Case Name: NewExpenseItem <br>
 Participating Actors: Claimaint <br>
 Goal: Claimant creates a new expense item for a claim <br>
-Trigger: Claimaint chooses Add Item from the Claim info page <br>
-Precondition: The claimant has chosen a claim and is on the claim info page. <br>
+Trigger: Claimaint chooses Add Item from the Claim page <br>
+Precondition: The claimant has chosen a claim and is on the claim page. <br>
 Postcondition:The new expense item is added to the expense items of that particular claim. <br>
 Basic Flow: <br>
 1) System displays details of claim <br>
 2) Claimaint selects add item<br>
-3) System opens page with information about the new item <br>
+3) System opens page with information about the new item to fill in <br>
 4) Claimant fills in all or some of the information requested <br>
 5) Claimant presses done <br>
-6) System adds the item to the claim expense items and returns to claim info page <br>
+6) System adds the item to the claim's expense items and returns to claim info page <br>
 Exceptions: <br>
 2) Claim status is submitted or approved and edits are no longer allowed <br>
 2.1)Toast shows up saying "no edits allowed" (stays on claim info page) <br>
@@ -68,16 +68,16 @@ Open Issues: N/A <p>
 Use Case Name: EditExpenseItem <br>
 Participating Actors: Claimaint <br>
 Goal: Claimant updates any fields associated with an item of a claim. <br>
-Trigger:Claimant chooses the edit option from the expense item info page. <br>
-Precondition: Claimant has chosen a claim and an item in that claim and is on the item info page <br>
-Postcondition: The  expense item's attributes have been updated to match the claimaints changes. <br>
+Trigger:Claimant chooses the edit option from the item page. <br>
+Precondition: Claimant has chosen a claim and an item in that claim and is on the item page <br>
+Postcondition: The expense item's attributes have been updated to match the claimaints changes. <br>
 Basic Flow: <br>
 1) System displays details of expense item <br>
 2) Claimaint selects "edit" <br>
-3) System opens page with the current information about the item <br>
+3) System opens edit page with the current information about the item <br>
 4) Claimant changes all or some of the item attributes <br>
 5) Claimant presses done <br>
-6) System updates the item and returns to the item info page <br>
+6) System updates the item and returns to the item page <br>
 Exceptions: <br>
 2)Claim status is submitted or approved and edits are no longer allowed <br>
 2.1)Toast shows up saying "no edits allowed" (stays on item info page) <br>
