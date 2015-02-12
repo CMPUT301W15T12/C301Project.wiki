@@ -36,7 +36,7 @@ Exceptions:  <br>
 ###Adding
 #####[adding-001]
 Use Case Name: NewClaim <br>
-Participating Actors: Claimaint <br>
+Participating Actors: Claimant <br>
 Goal: Claimant creates a new claim <br>
 Trigger: Claimaint chooses Add claim from the Claim page <br>
 Precondition: None <br>
@@ -82,7 +82,27 @@ Open Issues: N/A <p>
 
 ###Editing
 #####[editing-001]
->edit claim <br>
+Use Case Name: EditClaim <br>
+Participating Actors: Claimant <br>
+Goal: Claimant updates any fields associated with a claim. <br>
+Trigger:Claimant chooses the edit option from the claim page. <br>
+Precondition: Claimant has chosen a claim and is on the claim page <br>
+Postcondition: The claim's attributes have been updated to match the claimaints changes. <br>
+Basic Flow: <br>
+1) System displays details of all claims <br>
+2) Claimaint selects "edit" on certain claim<br>
+3) System opens edit page with the current information about the claim <br>
+4) Claimant changes all or some of the claim attributes <br>
+5) Claimant presses done <br>
+6) System updates the claim and returns to the claim page <br>
+Exceptions: <br>
+2)Claim status is submitted or approved and edits are no longer allowed <br>
+2.1)Toast shows up saying "no edits allowed" (stays on item info page) <br>
+Qualities: N/A <br>
+Includes: N/A <br>
+Extends: N/A <br>
+Notes: N/A <br>
+Open Issues: N/A <br>
 
 #####[editing-002]
 Use Case Name: EditExpenseItem <br>
