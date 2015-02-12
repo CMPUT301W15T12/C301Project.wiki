@@ -17,7 +17,7 @@ When clicking on the existing recipt photo, ask user if they want to re-take the
 
 **NOTE: This is just a rough draft. Let me know what you guys think about this format**
 
-
+##### [delete-claim-001] DeleteClaim
 Use Case Name: DeleteClaim  
 Participating Actors: Claimant  
 Goal: Claimant removes a claim from the list of expense claims   
