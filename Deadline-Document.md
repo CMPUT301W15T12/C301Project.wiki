@@ -1,5 +1,10 @@
 # CMPUT 301 Team 12 Project Milestones
-
+1. First ordered list item
+2. Another item
+⋅⋅* Unordered sub-list. 
+1. Actual numbers don't matter, just that it's a number
+⋅⋅1. Ordered sub-list
+4. And another item.
 ## Section 1: Project Milestones and requirements
 1.	Milestone 1: Project Part 2 – Design and Documentation
 ⋅⋅*	Team Due Date: Tuesday February 10, 2015
