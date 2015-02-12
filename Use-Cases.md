@@ -33,9 +33,29 @@ Exceptions:  <br>
 2.	E-mail address entered is already in use for another account   <br>
 2.1.	Prompt to choose a different email address   <br>
 
-###Adding New
+###Adding
 #####[adding-001]
->add new claim
+Use Case Name: NewClaim <br>
+Participating Actors: Claimaint <br>
+Goal: Claimant creates a new claim <br>
+Trigger: Claimaint chooses Add claim from the Claim page <br>
+Precondition: None <br>
+Postcondition: The new claim is added to the list of claims on the claim page. <br>
+Basic Flow: <br>
+1) System displays details of claims already created <br>
+2) Claimaint selects add claim<br>
+3) System opens page with information about the new claim to fill in <br>
+4) Claimant fills in all or some of the information requested <br>
+5) Claimant presses done <br>
+6) System adds the claim to the list of claims and returns to claim page <br>
+Exceptions: <br>
+2. Vital claim information missing<br>
+2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
+Qualities: N/A <br>
+Includes: N/A <br>
+Extends: N/A <br>
+Notes: N/A <br>
+Open Issues: N/A <p>
 
 #####[adding-002]
 Use Case Name: NewExpenseItem <br>
