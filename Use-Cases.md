@@ -70,7 +70,6 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <p>
 
-
 ###Editing
 #####[editing-002]
 Use Case Name: EditExpenseItem <br>
@@ -110,7 +109,7 @@ Basic Flow:   <br>
 1)      **Claimant** chooses the "email Claim" option.    <br>
 2)	System opens page with a blank field for the email address and subject, with an editable field filled out with the **Claim** information.    <br>
 3)	**Claimant** enters the email address and subject and clicks done   <br> 
-4)	System sends email to the given email adress. System returns to **Claim Page**. <br>      
+4)	System sends email to the given email adress. System returns to **Claim Page**. <br>
 Exceptions:  <br>
 3.	No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
@@ -160,7 +159,7 @@ Exceptions:  <br>
 3.1.	System returns to **Claim Page**   <br>
 Qualities: N/A  <br>
 Includes: N/A  <br>
-Extends: N/A <br>  
+Extends: N/A <br>
 Notes: N/A  <br>
 Open Issues: N/A<br>
 
@@ -200,7 +199,7 @@ Basic Flow:<br>
 Exceptions:  N/A <br>
 Qualities: N/A<br>
 Includes: N/A<br>
-Extends: N/A<br>  
+Extends: N/A<br>
 Notes: N/A <br>
 Open Issues: N/A<br>
  
@@ -218,7 +217,7 @@ Basic Flow:   <br>
 Exceptions:  N/A     <br>
 Qualities: N/A  <br>
 Includes: N/A  <br>
-Extends: N/A    <br>  
+Extends: N/A    <br>
 Notes: N/A  <br>
 Open Issues: N/A<br>
 
