@@ -61,6 +61,8 @@ Notes: N/A <br>
 Open Issues: N/A <p>
 
 ###Editing
+#####[editing-001]
+>edit claim
 #####[editing-002]
 Use Case Name: EditExpenseItem <br>
 Participating Actors: Claimaint <br>
