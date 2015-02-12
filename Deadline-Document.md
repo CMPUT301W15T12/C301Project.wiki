@@ -1,47 +1,50 @@
 # CMPUT 301 Team 12 Project Milestones
 
 ## Section 1: Project Milestones and requirements
-* 	Milestone 1: Project Part 2 – Design and Documentation
-* 	Team Due Date: Tuesday February 10, 2015
-* 	Milestone Due: Friday February 13, 2015
-* 	Deliverables:
-* 	Story Board
-* 	Use Cases + appropriate test cases
-* 	Project Milestones(this document)
-* 	Competitive/related software 
-..* 	Appropriate LISENCE
-..* 	Description:
-* 	This is just the main design documentation and theoretical implementation of the project.   We will build around this to develop the actual software later on.
+1.	Milestone 1: Project Part 2 – Design and Documentation
+     1.	Team Due Date: Tuesday February 10, 2015
+     1.	Milestone Due: Friday February 13, 2015
+     1.	Deliverables:
+          1.	Story Board
+          1.	Use Cases + appropriate test cases
+          1.	Project Milestones(this document)
+          1.	Competitive/related software 
+          1.	Appropriate LISENCE
+     1.	Description:
+	     1. This is just the main design documentation and theoretical implementation of the project.   We will build around this to develop the actual software later on.
+
 ~
 2 weeks
 ~
-•	Milestone 2: Project Part 3 – Object Oriented Analysis and Design
-o	Team Due Date: Tuesday February 17, 2015
-o	Milestone Due Date: Monday February 23, 2015
-o	Deliverables:
-	Address and Feedback from TA from previous project Milestone(milestone 1)
-	UML diagram (Computer Drawn) of project Classes.
-o	Description:
-	This milestone is necessary to determine all required data Classes, as well as provide important framework for project organization and implementation.
-	If we are to use DBMS software, we must gain explicit permission from an instructor, as well as be able to argue our case.
+
+1.	Milestone 2: Project Part 3 – Object Oriented Analysis and Design
+     1.	Team Due Date: Tuesday February 17, 2015
+     1.	Milestone Due Date: Monday February 23, 2015
+     1.	Deliverables:
+          1.	Address and Feedback from TA from previous project Milestone(milestone 1)
+          1.	UML diagram (Computer Drawn) of project Classes.
+     1.	Description:
+          1.	This milestone is necessary to determine all required data Classes, as well as provide important framework for project organization and implementation.
+          1.	If we are to use DBMS software, we must gain explicit permission from an instructor, as well as be able to argue our case.
+
 ~
 3 weeks
 ~
 
-•	Milestone 3: Project part 4 – Application prototype
-o	First Team Due Date: Tuesday March 3, 2015 
-o	Second Team Due Date: Tuesday March 10, 2015
-o	Milestone Due Date: Monday March 16, 2015
-o	Deliverables:
-	Address Feedback from previous milestone(Milestone 2)
-	Source code created by the team that supports at least half the requirements and is synchronized with the Use Cases and UML documentation.
-	Source code will need to be run in lab so it must use appropriate API
-	Each code file must have a short documentation explaining its use and necessity within the context of the application.
-	Provide J-Unit test cases for the implemented source-code.
-	Provide proper credit to any source code used that was not created by team12.
-	Updated Milestone document with any changes 
-o	Description:
-	Half-way prototype of the app. This prototype should be almost complete.  It contains half the requirements which run smoothly and as required.  They must show the user what the application can do, as well as provide enough information to the user so that they may give us feedback on its condition, success, or failure in meeting his requirements.
+1.	Milestone 3: Project part 4 – Application prototype
+    1.	First Team Due Date: Tuesday March 3, 2015 
+    1.	Second Team Due Date: Tuesday March 10, 2015
+    1.	Milestone Due Date: Monday March 16, 2015
+    1.	Deliverables:
+        1.	Address Feedback from previous milestone(Milestone 2)
+        1.	Source code created by the team that supports at least half the requirements and is synchronized with the Use Cases and UML documentation.
+        1.	Source code will need to be run in lab so it must use appropriate API
+        1.	Each code file must have a short documentation explaining its use and necessity within the context of the application.
+        1.	Provide J-Unit test cases for the implemented source-code.
+        1.	Provide proper credit to any source code used that was not created by team12.
+        1.	Updated Milestone document with any changes 
+    1.	Description:
+        1.	Half-way prototype of the app. This prototype should be almost complete.  It contains half the requirements which run smoothly and as required.  They must show the user what the application can do, as well as provide enough information to the user so that they may give us feedback on its condition, success, or failure in meeting his requirements.
 	See Section 2 for specific code deadlines.
  ~
 3.5 weeks
