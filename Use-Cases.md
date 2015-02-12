@@ -1,47 +1,47 @@
 ##Use Case List
 
-###Loging In
-#####[login-001]
-Use Case Name: Login 
-Participating Actors: Claimant  
-Goal: Claimant logs in to previously created account   
-Trigger: Claimant opens the app  
-Precondition: N/A  
-Postcondition: The Claimant object is available to other use cases  
-Basic Flow:  
-1)	System displays a prompt for the user's email address   
-2)	User enters account email address    
-3)      System displys the number of claims awaiting to be approved and waits for user to choose to manage their own claims, or to go approve waiting claims.  
-4)      User chooses to be a **Claimant** or an **Approver**.  
-5)	System retrieves the **Claims** associated to the **Claimant** if they chose to manage their own claims, otherwise System retrieves the **Claims** associated to the **Approver**. System displays summary info of **Claims**.       
-Exceptions:  
-2.	No account registered with that user name   
-2.1.	Prompt to choose a different user name or create a new account   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A    
-Notes: N/A  
-Open Issues: N/A
+###Loging In<br>
+#####[login-001]<br>
+Use Case Name: Login <br>
+Participating Actors: Claimant  <br>
+Goal: Claimant logs in to previously created account   <br>
+Trigger: Claimant opens the app  <br>
+Precondition: N/A  <br>
+Postcondition: The Claimant object is available to other use cases  <br>
+Basic Flow:  <br>
+1)	System displays a prompt for the user name   <br>
+2)	User enters user name   <br>
+3)      System displys the number of claims awaiting to be approved and waits for user to choose to manage their own claims, or to go approve waiting claims.  <br>
+4)      User chooses to be a **Claimant** or an **Approver**.  <br>
+5)	System retrieves the **Claims** associated to the **Claimant** if they choose to manage their own claims, otherwise System retrieves the **Claims** associated to the **Approver**. System displays summary info of **Claims**.  <br>
+Exceptions:  <br>
+2.	No account registered with that user name   <br>
+2.1.	Prompt to choose a different user name or create a new account   <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A    <br>
+Notes: N/A  <br>
+Open Issues: N/A<br>
 
 #####[login-002]
-Use Case Name: AddAccount  
-Participating Actors: Claimant  
-Goal: Claimant creates a new account   
-Trigger: Claimant clicks the "create account" button  
-Precondition: None 
-Postcondition: New Claimant account gets created  
-Basic Flow:  
-1)	System opens page with blank field for username    
-2)	**Claimant** enters email account and clicks enter   
-3)	System proceeds to **claim** list page      
-Exceptions:  
-2.	E-mail address entered is already in use for another account   
-2.1.	Prompt to choose a different email address   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A 
+Use Case Name: AddAccount  <br>
+Participating Actors: Claimant  <br>
+Goal: Claimant creates a new account   <br>
+Trigger: Claimant clicks the "create account" button  <br>
+Precondition: None <br>
+Postcondition: New Claimant account gets created  <br>
+Basic Flow:  <br>
+1)	System opens page with blank field for username    <br>
+2)	**Claimant** enters email account and clicks enter  <br> 
+3)	System proceeds to **claim** list page      <br>
+Exceptions:  <br>
+2.	E-mail address entered is already in use for another account   <br>
+2.1.	Prompt to choose a different email address   <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A  <br>
+Notes: N/A  <br>
+Open Issues: N/A <br>
 
 ###Adding New
 #####[adding-001]
@@ -96,112 +96,112 @@ Open Issues: N/A <br>
 #####[editing-003]
 >flagging
 
-###Emailing a Claim
-#####[emailing-001]
-Use Case Name: EmailClaim  
-Participating Actors: Claimant  
-Goal: Claimant emails a claim   
-Trigger: Claimant chooses the "email claim" option on the **Claim** page
-Precondition: Claimant has navigated to the desired **Claim page**  
-Postcondition: Claim gets emailed  
-Basic Flow:   
-1)      **Claimant** chooses the "email Claim" option.    
-2)	System opens page with a blank field for the email address and subject, with an editable field filled out with the **Claim** information.    
-3)	**Claimant** enters the email address and subject and clicks done    
-4)	System sends email to the given email adress. System returns to **Claim Page**.       
-Exceptions:  
-3.	No account registered with that user name   
-3.1.	Prompt to choose a different user name    
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A      
-Notes: N/A  
-Open Issues: N/A
+###Emailing a Claim<br>
+#####[emailing-001]<br>
+Use Case Name: EmailClaim  <br>
+Participating Actors: Claimant  <br>
+Goal: Claimant emails a claim   <br>
+Trigger: Claimant chooses the "email claim" option on the **Claim** page<br>
+Precondition: Claimant has navigated to the desired **Claim page**  <br>
+Postcondition: Claim gets emailed  <br>
+Basic Flow:   <br>
+1)      **Claimant** chooses the "email Claim" option.    <br>
+2)	System opens page with a blank field for the email address and subject, with an editable field filled out with the **Claim** information.    <br>
+3)	**Claimant** enters the email address and subject and clicks done   <br> 
+4)	System sends email to the given email adress. System returns to **Claim Page**. <br>      
+Exceptions:  <br>
+3.	No account registered with that user name   <br>
+3.1.	Prompt to choose a different user name    <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A <br>
+Notes: N/A  <br>
+Open Issues: N/A<br>
 
 ###Submiting a Claim
 #####[submit-claim-001]
-Use Case Name: SubmitClaim  
-Participating Actors: Claimant  
-Goal: Claimant submits a claim   
-Trigger: Claimant clicks the "submit claim" button on a claim page
-Precondition: Claimant has navigated to the desired claim page
-Postcondition: Claim gets submitted  
-Basic Flow:   
-1)      **Claimant** clicks "Submit Claim" Button.    
-2)	System opens page with a blank field for the user name of the **Approver**    
-3)	**Claimant** enters **Approver** user name and clicks enter    
-4)	System adds **Claim** to **Approver**'s **Claims**. System changes **Claim** Status to "Submitted".       
-Exceptions:  
-3.	No account registered with that user name   
-3.1.	Prompt to choose a different user name    
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A      
-Notes: N/A  
-Open Issues: N/A
+Use Case Name: SubmitClaim  <br>
+Participating Actors: Claimant  <br>
+Goal: Claimant submits a claim   <br>
+Trigger: Claimant clicks the "submit claim" button on a claim page<br>
+Precondition: Claimant has navigated to the desired claim page<br>
+Postcondition: Claim gets submitted  <br>
+Basic Flow:  <br> 
+1)      **Claimant** clicks "Submit Claim" Button.    <br>
+2)	System opens page with a blank field for the user name of the **Approver**   <br> 
+3)	**Claimant** enters **Approver** user name and clicks enter    <br>
+4)	System adds **Claim** to **Approver**'s **Claims**. System changes **Claim** Status to "Submitted".       <br>
+Exceptions:  <br>
+3.	No account registered with that user name   <br>
+3.1.	Prompt to choose a different user name    <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A      <br>
+Notes: N/A  <br>
+Open Issues: N/A<br>
 
 ###Approving a Claim
 #####[approving-001]
-Use Case Name: ApproveClaim  
-Participating Actors: Approver  
-Goal: Approving a claim   
-Trigger: Approver clicks the "approve claim" button on a claim page
-Precondition: Approver has navigated to the desired claim page
-Postcondition: Claim gets Approved  
-Basic Flow:   
-1)      **Approver** clicks "Approve Claim" Button.    
-2)	System opens a confirmation box.    
-3)	**Approver** clicks confirm.     
-4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Approved". System adds **Approver** user name to the list of approvers.         
-Exceptions:  
-3.	User Clicks cancel   
-3.1.	System returns to **Claim Page**   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A      
-Notes: N/A  
-Open Issues: N/A
+Use Case Name: ApproveClaim  <br>
+Participating Actors: Approver  <br>
+Goal: Approving a claim   <br>
+Trigger: Approver clicks the "approve claim" button on a claim page<br>
+Precondition: Approver has navigated to the desired claim page<br>
+Postcondition: Claim gets Approved  <br>
+Basic Flow:   <br>
+1)      **Approver** clicks "Approve Claim" Button.    <br>
+2)	System opens a confirmation box.    <br>
+3)	**Approver** clicks confirm.     <br>
+4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Approved". System adds **Approver** user name to the list of approvers.         <br>
+Exceptions:  <br>
+3.	User Clicks cancel   <br>
+3.1.	System returns to **Claim Page**   <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A    <br>  
+Notes: N/A  <br>
+Open Issues: N/A<br>
 
-#####[approving-002]
-Use Case Name: ReturnClaim  
-Participating Actors: Approver  
-Goal: Returning a claim   
-Trigger: Approver clicks the "return claim" button on a claim page
-Precondition: Approver has navigated to the desired claim page
-Postcondition: Claim gets Returned  
-Basic Flow:   
-1)      **Approver** clicks "Return Claim" Button.    
-2)	System opens a confirmation box.    
-3)	**Approver** clicks confirm.     
-4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Returned". System adds **Approver** user name to the list of approvers.         
-Exceptions:  
-3.	User Clicks cancel   
-3.1.	System returns to **Claim Page**   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A      
-Notes: N/A  
-Open Issues: N/A
+#####[approving-002]<br>
+Use Case Name: ReturnClaim  <br>
+Participating Actors: Approver  <br>
+Goal: Returning a claim   <br>
+Trigger: Approver clicks the "return claim" button on a claim page<br>
+Precondition: Approver has navigated to the desired claim page<br>
+Postcondition: Claim gets Returned  <br>
+Basic Flow:   <br>
+1)      **Approver** clicks "Return Claim" Button.   <br> 
+2)	System opens a confirmation box.    <br>
+3)	**Approver** clicks confirm.    <br> 
+4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Returned". System adds **Approver** user name to the list of approvers.         <br>
+Exceptions:  <br>
+3.	User Clicks cancel   <br>
+3.1.	System returns to **Claim Page**   <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A      <br>
+Notes: N/A  <br>
+Open Issues: N/A<br>
 
 
 #####[approving-003]
-Use Case Name: AddCommentClaim  
-Participating Actors: Claimant  
-Goal: Approver adds a comment   
-Trigger: Approver clicks the "Add Comment" button on the **claim page**    
-Precondition: Approver has navigated to the desired claim page
-Postcondition: Claim gets a comment  
-Basic Flow:   
-1)      **Claimant** clicks "Add Comment" button on the **claim page**.    
-2)	System opens page with a filled in field containing the **Approver**'s user name and an editable field containing any existing comments.    
-3)	**Approver** modifies comments and clicks done.    
-4)	System adds comment to **Claims**.       
-Exceptions:  N/A     
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A      
-Notes: N/A  
-Open Issues: N/A
+Use Case Name: AddCommentClaim  <br>
+Participating Actors: Claimant  <br>
+Goal: Approver adds a comment   <br>
+Trigger: Approver clicks the "Add Comment" button on the **claim page**    <br>
+Precondition: Approver has navigated to the desired claim page<br>
+Postcondition: Claim gets a comment  <br>
+Basic Flow:   <br>
+1)      **Claimant** clicks "Add Comment" button on the **claim page**.    <br>
+2)	System opens page with a filled in field containing the **Approver**'s user name and an editable field containing any existing comments.    <br>
+3)	**Approver** modifies comments and clicks done.    <br>
+4)	System adds comment to **Claims**.       <br>
+Exceptions:  N/A     <br>
+Qualities: N/A  <br>
+Includes: N/A  <br>
+Extends: N/A    <br>  
+Notes: N/A  <br>
+Open Issues: N/A<br>
  
 ###Reviewing a claim
 
