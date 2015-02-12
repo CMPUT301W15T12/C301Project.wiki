@@ -1,7 +1,7 @@
 # CMPUT 301 Team 12 Project Milestones
 
 ## Section 1: Project Milestones and requirements
-•	Milestone 1: Project Part 2 – Design and Documentation
+1.	Milestone 1: Project Part 2 – Design and Documentation
 o	Team Due Date: Tuesday February 10, 2015
 o	Milestone Due: Friday February 13, 2015
 o	Deliverables:
@@ -15,7 +15,7 @@ o	Description:
 ~
 2 weeks
 ~
-•	Milestone 2: Project Part 3 – Object Oriented Analysis and Design
+1.	Milestone 2: Project Part 3 – Object Oriented Analysis and Design
 o	Team Due Date: Tuesday February 17, 2015
 o	Milestone Due Date: Monday February 23, 2015
 o	Deliverables:
@@ -28,7 +28,7 @@ o	Description:
 3 weeks
 ~
 
-•	Milestone 3: Project part 4 – Application prototype
+1.	Milestone 3: Project part 4 – Application prototype
 o	First Team Due Date: Tuesday March 3, 2015 
 o	Second Team Due Date: Tuesday March 10, 2015
 o	Milestone Due Date: Monday March 16, 2015
@@ -47,7 +47,7 @@ o	Description:
 3.5 weeks
 ~
 
-•	Milestone 4 - Project Part 4 : Final Prototype
+1.	Milestone 4 - Project Part 4 : Final Prototype
 o	First Team Due Date: Tuesday March 24, 2015 
 o	Second Team Due Date: Tuesday March 31, 2015
 o	Milestone Due Date: Tuesday April 7, 2015
@@ -68,33 +68,33 @@ o	Description:
 
 
 ## Section 2:  Code Description and Timeframes.
-•	Data Structures:
+1.	Data Structures:
 o	Claim
 o	Expense
 o	User
 	Timeframe: 3-4 week
 	Description: Creating the required classes for the other activities to access.  All the methods for Claims, Expenses and User information will be required in these classes.  This is important for activity access, as well as later editing and modifying claims and expenses.
 
-•	New User/Edit User
+1.	New User/Edit User
 o	Timeframe: 1-2 days
 o	Description: Creating and editing a user. If the user does not have an account, He will be able to create one.  If he does, he can change his password.
 
-•	Adding/Editing/Deleting a claim:
+1.	Adding/Editing/Deleting a claim:
 o	Timeframe: 1-2  days
 o	Description: Accessing appropriate data class that contains the information required to create, edit or delete a claim.   
 
-•	Adding/Editing/Deleting expense:
+1.	Adding/Editing/Deleting expense:
 o	Timeframe:1-2 Days
 o	Description: Accessing appropriate Data Class to delete, edit and add new claims.
 
-•	Taking a picture of receipt:
+1.	Taking a picture of receipt:
 o	Timeframe: 1-2 Days
 o	Description: Taking a picture of the receipt for a particular expense and add it to the specific claim Expense item.
 
-•	Creating Account/Forgotten Password:
+1.	Creating Account/Forgotten Password:
 o	Timeframe: 1-2 Days
 o	Description: Each user class will have attributes for email/password.  If the user forgets their password and requires it, it will be emailed to him.(new password if we have time to implement)
 
-•	Login/User Handling: 		
+1.	Login/User Handling: 		
 o	Timeframe: 1-2 Days
 o	Description: Create a new user and check if the username/email is already in use. If it is, let the user know to select a different username.(MUST BE CONNECTED ONLINE TO CREATE USER to make sure there are no duplicates created offline.)
