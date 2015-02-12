@@ -17,7 +17,8 @@ When clicking on the existing recipt photo, ask user if they want to re-take the
 
 **NOTE: This is just a rough draft. Let me know what you guys think about this format**
 
-##### [delete-claim-001] DeleteClaim
+### Deletions
+##### [delete-001]
 Use Case Name: DeleteClaim  
 Participating Actors: Claimant  
 Goal: Claimant removes a claim from the list of expense claims   
@@ -39,6 +40,7 @@ Extends: N/A
 Notes: N/A  
 Open Issues: N/A  
 
+#####[delete-002]
 Use Case Name: DeleteExpenseItem  
 Participating Actors: Claimant  
 Goal: Claimant removes an expense item from a claim  
@@ -60,6 +62,28 @@ Extends: N/A
 Notes: N/A  
 Open Issues: N/A  
 
+###Loging In
+#####[login-001]
+Use Case Name: Login 
+Participating Actors: Claimant  
+Goal: Claimant logs in to previously created account   
+Trigger: Claimant opens the app  
+Precondition: N/A  
+Postcondition: The Claimant object is available to other use cases  
+Basic Flow:  
+1)	System displays a prompt for the user's email address   
+2)	**Claimant** enters account email address    
+3)	System retrieves the **Claims** associated to the **Claimant**. System displays summary info of **Claims**.       
+Exceptions:  
+2.	No account registered with that email address   
+2.1.	Prompt to choose a different email address or create a new account   
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A    
+Notes: N/A  
+Open Issues: N/A
+
+#####[login-002]
 Use Case Name: AddAccount  
 Participating Actors: Claimant  
 Goal: Claimant creates a new account   
@@ -96,25 +120,6 @@ Exceptions:
 Qualities: N/A  
 Includes: N/A  
 Extends: N/A      
-Notes: N/A  
-Open Issues: N/A
-
-Use Case Name: Login 
-Participating Actors: Claimant  
-Goal: Claimant logs in to previously created account   
-Trigger: Claimant opens the app  
-Precondition: N/A  
-Postcondition: The Claimant object is available to other use cases  
-Basic Flow:  
-1)	System displays a prompt for the user's email address   
-2)	**Claimant** enters account email address    
-3)	System retrieves the **Claims** associated to the **Claimant**. System displays summary info of **Claims**.       
-Exceptions:  
-2.	No account registered with that email address   
-2.1.	Prompt to choose a different email address or create a new account   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A    
 Notes: N/A  
 Open Issues: N/A
 
