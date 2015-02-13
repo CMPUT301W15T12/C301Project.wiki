@@ -478,3 +478,89 @@ Basic flow:
 Exceptions:  
 1. Tag does not exist:  
     1.1 Show empty view 
+
+###Statuses<br>
+#####[US07.01.01] - Submission of claim, allowing no edits thereafter 
+Use Case Name: SubmitStatus  
+Participating Actors: Claimant   
+Goal: Claimaint submits a claim  
+Trigger: Claimaint chooses the submit claim option  
+Precondition: Claimaint has selected a claim (not in submitted status) and is viewing the claim page  
+Postcondition: Selected claim's status is set to "Submitted"   
+Basic Flow:    
+1) System displays details of the claim  
+2) Claimant selects the submit claim option  
+3) System updates the claim in the list of expense items and returns back to the list of expense claims  
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A  
+Notes: N/A  
+Open Issues: N/A  
+
+#####[US07.02.01] - Visual warning of missing values
+Use Case Name: IncompleteClaimPrompt  
+Participating Actors: Claimant   
+Goal: Claimaint submits a claim  
+Trigger: Claimaint chooses the submit claim option  
+Precondition: Claimaint has selected a claim (not in "Submitted" or "Approved" status) and is viewing the claim page with some of the field values missing  
+Postcondition: Prompt is shown
+Basic Flow:    
+1) System displays details of the claim with missing field values  
+2) Claimant selects the submit option  
+3) System prompts Claimant that there are missing field values  
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A  
+Notes: N/A  
+Open Issues: N/A  
+
+#####[US07.03.01] - Returning a claim, allowing edits thereafter
+Use Case Name: ReturnedStatus  
+Participating Actors: Claimant   
+Goal: Claimaint edits a returned claim  
+Trigger: Claimaint selects a claim   
+Precondition: Claimaint is viewing the claim page, and selected claim is in "Returned" status  
+Postcondition: Selected claim is updated 
+Basic Flow:    
+1) System displays details of the claim  
+2) Claimant edits field values and selects save option  
+3) System updates the claim in the list of expense items and returns back to the list of expense claims   
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A  
+Notes: N/A  
+Open Issues: N/A  
+
+#####[US07.04.01] - Approving a claim, allowing no edits thereafter
+Use Case Name: ApprovedStatus  
+Participating Actors: Approver   
+Goal: Claimant views a approved claim which he can't edit    
+Trigger: Claimaint selects a claim  
+Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status 
+Postcondition: N/A  
+Basic Flow:    
+1) System displays details of the claim  
+2) Claimant tries to select edit option  
+3) System prompts user that editing is unavailable   
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A  
+Notes: N/A  
+Open Issues: N/A  
+
+#####[US07.05.01] - Show name and comments of approver
+Use Case Name: ApproverComments  
+Participating Actors: Claimant   
+Goal: Claimaint views the approver and their comments of a claim in "Approved" status  
+Trigger: Claimaint selects a claim  
+Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status 
+Postcondition: Claim approver and their comments are obtained  
+Basic Flow:    
+1) System displays details of the claim  
+2) Claimant selects the show approver and comment option  
+3) System outputs approver info and comment to the Claimant   
+Qualities: N/A  
+Includes: N/A  
+Extends: N/A  
+Notes: N/A  
+Open Issues: N/A  
