@@ -1,5 +1,5 @@
-##Use Case List
-
+#Use Case List
+###Login
 #####[DC01.01]<br>
 Use Case Name: Login <br>
 Participating Actors: Claimant  <br>
@@ -31,6 +31,25 @@ Basic Flow:  <br>
 Exceptions:  <br>
 2.	E-mail address entered is already in use for another account   <br>
 2.1.	Prompt to choose a different email address   <br>
+
+###Expense Claims / Overall
+US01.01.01
+As a claimant, I want make an expense claim that records my name, a starting date of travel, and an ending date of travel.
+
+US01.02.01
+As a claimant, I want an expense claim to record one or more destinations of travel and an associated reason for travel to each destination.
+
+US01.03.01
+As a claimant, I want to view an expense claim and its details.
+
+US01.04.01
+As a claimant, I want to edit an expense claim while changes are allowed.
+
+US01.05.01
+As a claimant, I want to delete an expense claim while changes are allowed.
+
+US01.06.01
+As a claimant, I want entered information to be remembered, so that I do not lose data.
 
 #####[adding-001]
 Use Case Name: NewClaim <br>
@@ -78,22 +97,6 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <br>
 
-#####[DC02-001]<br>
-Use Case Name: EmailClaim  <br>
-Participating Actors: Claimant  <br>
-Goal: Claimant emails a claim   <br>
-Trigger: Claimant chooses the "email claim" option on the **Claim** page<br>
-Precondition: Claimant has navigated to the desired **Claim page**  <br>
-Postcondition: Claim gets emailed  <br>
-Basic Flow:   <br>
-1)      Claimant chooses the "email Claim" option.    <br>
-2)	System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information.    <br>
-3)	Claimant enters the email address and subject and clicks done   <br> 
-4)	System sends email to the given email adress. System returns to Claim Page. <br>
-Exceptions:  <br>
-3.	No account registered with that user name   <br>
-3.1.	Prompt to choose a different user name    <br>
-
 #####[submit-claim-001]
 Use Case Name: SubmitClaim  <br>
 Participating Actors: Claimant  <br>
@@ -110,86 +113,7 @@ Exceptions:  <br>
 3.	No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
 
-#####[US08.01.01, US08.02.01, US08.04.01]
-Use Case Name: OpenApprovingClaim<br>
-Participating Actors: Approverbr>
-Goal: Approver open a claim page<br>
-Trigger: Approver clicks on a Claim from the Claim List<br>
-Precondition: Approver has chosen to view the Approver's Claims
-Postcondition: N/A
-Basic Flow:<br>
-1)      Claimant clicks a Claim from the Claim Page <br>
-2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
 
-#####[US08.03.01]
-Use Case Name: OpenApprovingItem<br>
-Participating Actors: Approverbr>
-Goal: Approver open an Item page<br>
-Trigger: Approver clicks on a Item from the Claim Page<br>
-Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
-Postcondition: N/A <br>
-Basic Flow:<br>
-1)      Claimant clicks a Claim from the Claim Page <br>
-2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
-
-US08.05.01
-As an approver, I want to view any attached photographic receipt for an expense item.
-Use Case Name: OpenPhotoItem<br>
-Participating Actors: Approverbr>
-Goal: Approver open an Item page<br>
-Trigger: Approver clicks on a Item from the Claim Page<br>
-Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
-Postcondition: N/A <br>
-Basic Flow:<br>
-1)      Claimant clicks a Claim from the Claim Page <br>
-2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
-
-#####[US08.06.01]
-Use Case Name: AddComment<br>
-Participating Actors: Claimantbr>
-Goal: Approver adds a comment<br>
-Trigger: Approver clicks the "Add Comment" button on the **claim page**<br>
-Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets a comment<br>
-Basic Flow:<br>
-1)      Claimant clicks "Add Comment" button on the claim page. <br>
-2)	System opens page with a filled in field containing the Approver's user name and an editable field containing any existing comments.<br>
-3)	Approver modifies comments and clicks done.<br>
-4)	System adds comment to Claim.<br>
-
-#####[US08.07.01]<br>
-Use Case Name: ReturnClaim<br>
-Participating Actors: Approver<br>
-Goal: Returning a claim <br>
-Trigger: Approver clicks the "return claim" button on a claim page<br>
-Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets Returned<br>
-Basic Flow:<br>
-1)      Approver clicks "Return Claim" Button.<br> 
-2)	System opens a confirmation box.<br>
-3)	Approver clicks confirm.<br> 
-4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Returned". System adds Approver user name to the list of approvers.<br>
-Exceptions:<br>
-3.	User Clicks cancel<br>
-3.1.	System returns to Claim Page<br>
-
-
-#####[US08.08.01]
-Use Case Name: ApproveClaim  <br>
-Participating Actors: Approver  <br>
-Goal: Approving a claim   <br>
-Trigger: Approver clicks the "approve claim" button on a claim page<br>
-Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets Approved  <br>
-Basic Flow:   <br>
-1)      Approver clicks "Approve Claim" Button.    <br>
-2)	System opens a confirmation box.    <br>
-3)	Approver clicks confirm.     <br>
-4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Approved". System adds Approver user name to the list of approvers.         <br>
-Exceptions:  <br>
-3.	User Clicks cancel   <br>
-3.1.	System returns to Claim Page   <br>
- 
 ###Reviewing a claim
 #####[reviewing-001]
 Use Case Name: ReviewClaim  <br>
@@ -201,23 +125,6 @@ Postcondition: N/A  <br>
 Basic Flow:   <br>
 1)      Claimant clicks the "See Comment" option on the claim page menu.    <br>
 2)	System opens page with a filled in field containing the Approver's comments, with  the approver's name on the bottom.    <br>
-
-### Add Receipt Photo
-
-##### [add-receipt-photo-001] Prompt user to pick an camera app
-When clicking on the add photo button, a window pops up and ask user to select an exisiting camera app on the phone. 
-
-##### [add-receipt-photo-002] Re-take photo
-When clicking on the existing recipt photo, ask user if they want to re-take the photo. If the anwser is yes then prompt user to pick a camera app. 
-
-##### [add-receipt-photo-003] ...
-......
-
-> The app is going to be divided into sections. 
-> Each section contains multiple use cases. 
-> Each use case has an id, a name and a description. The id is formatted as [the-name-of-the-section-xxx]
-
-**NOTE: This is just a rough draft. Let me know what you guys think about this format**
 
 ### Deletions
 ##### [delete-001]
@@ -240,10 +147,117 @@ Qualities: N/A
 Includes: N/A  
 Extends: N/A  
 Notes: N/A  
-Open Issues: N/A  
+Open Issues: N/A 
+
+###Email Claim
+#####[DC02-001]<br>
+Use Case Name: EmailClaim  <br>
+Participating Actors: Claimant  <br>
+Goal: Claimant emails a claim   <br>
+Trigger: Claimant chooses the "email claim" option on the **Claim** page<br>
+Precondition: Claimant has navigated to the desired **Claim page**  <br>
+Postcondition: Claim gets emailed  <br>
+Basic Flow:   <br>
+1)      Claimant chooses the "email Claim" option.    <br>
+2)	System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information.    <br>
+3)	Claimant enters the email address and subject and clicks done   <br> 
+4)	System sends email to the given email adress. System returns to Claim Page. <br>
+Exceptions:  <br>
+3.	No account registered with that user name   <br>
+3.1.	Prompt to choose a different user name    <br>
+
+### Add Receipt Photo
+
+##### [add-receipt-photo-001] Prompt user to pick an camera app
+When clicking on the add photo button, a window pops up and ask user to select an exisiting camera app on the phone. 
+
+##### [add-receipt-photo-002] Re-take photo
+When clicking on the existing recipt photo, ask user if they want to re-take the photo. If the anwser is yes then prompt user to pick a camera app. 
+
+##### [add-receipt-photo-003] ...
+......
+
+> The app is going to be divided into sections. 
+> Each section contains multiple use cases. 
+> Each use case has an id, a name and a description. The id is formatted as [the-name-of-the-section-xxx]
+
+**NOTE: This is just a rough draft. Let me know what you guys think about this format** 
+
+#####[US03.01.01]
+Use Case Name: Adding Tag  
+Participating Actors: Claimant  
+Goal: Claimant creats tags to categorize claim  
+Trigger: Claimant adds Claim  
+Precondition: Claim Existing/In Creation process  
+Postcondition:  Tags are visible on display and can be used for filter  
+Basic Flow:  
+1) System displays prompt to enter Tag  
+2) User enters Tag  
+3) System Checks for existing tag  
+4) If tag not being used, system adds tag to claim  
+5) User is prompted for further addition or return to view  
+Exceptions:  
+2)Tag too long/short  
+2.1)Prompt user to choose a longer/shorter tag  
+2.2)System returns to 2    
+3)Tag Already Exists  
+3.1)Prompt user to choose a different tag  
+3.2)System returns to 2	  
+
+#####[US03.02.01]
+Use Case Name: Customizing Tags  
+Participating Actors: Claimant  
+Goal: Claimant Edit available tags  
+Trigger: Claimant edits tags  
+Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag  
+Basic Flow:  
+1.	System prompts user with option:  
+2.	User selects option:  
+&nbsp;&nbsp;&nbsp;&nbsp;a.	Option = delete:  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System prompts user confirmation  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User confirms  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System deletes tag from system  
+&nbsp;&nbsp;&nbsp;&nbsp;b.	Option = edit  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System shows user tag details  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User makes changes  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System promps user for confirmation  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.	User confirms  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vi.	System applies changes/updates tag  
+&nbsp;&nbsp;&nbsp;&nbsp;c.	Option = add  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	System prompts user with input  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	User fills in required input  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	System creates tag  
+3.	System refreshes and updates to reflect changes  
+
+Exceptions:  
+2.c.ii.a)Tag already exists:  
+2.c.ii.a.2)Prompt user to change name/description  
+2.c.ii.a.3)System returns to 2.c.i  
+2.c.ii.b)Tag name too short/long  
+2.c.ii.b.2)Prompt user to change name length  
+2.c.ii.b.3)System returns to 2.c.i  
+
+#####[US03.03.01]
+use Case name: Filter claim  
+Participating Actors: Claimant    
+Goal: Filter claims by tag    
+Trigger: Input text by user  
+precondition: Existing claims in view  
+Postcondition: Only matching claims in view  
+Basic flow:    
+1. User inputs tag  
+2. System updates view   
+3. user selects desired claim  
+4. view and input reset to default values:  
+
+Exceptions:  
+1. Tag does not exist:  
+    1.1 Show empty view 
+
 
 ###Expense Items / Overall
-
 #####[US04.01.01]
 Use Case Name: NewExpenseItem   
 Participating Actors: Claimaint   
@@ -375,81 +389,6 @@ Exceptions:
 1.1) Toast tells claimant no edits  
 1.2) System stays on claim page  
 
-##TAGS
-
-#####[US03.01.01]
-Use Case Name: Adding Tag  
-Participating Actors: Claimant  
-Goal: Claimant creats tags to categorize claim  
-Trigger: Claimant adds Claim  
-Precondition: Claim Existing/In Creation process  
-Postcondition:  Tags are visible on display and can be used for filter  
-Basic Flow:  
-1) System displays prompt to enter Tag  
-2) User enters Tag  
-3) System Checks for existing tag  
-4) If tag not being used, system adds tag to claim  
-5) User is prompted for further addition or return to view  
-Exceptions:  
-2)Tag too long/short  
-2.1)Prompt user to choose a longer/shorter tag  
-2.2)System returns to 2    
-3)Tag Already Exists  
-3.1)Prompt user to choose a different tag  
-3.2)System returns to 2	  
-
-#####[US03.02.01]
-Use Case Name: Customizing Tags  
-Participating Actors: Claimant  
-Goal: Claimant Edit available tags  
-Trigger: Claimant edits tags  
-Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag  
-Basic Flow:  
-1.	System prompts user with option:  
-2.	User selects option:  
-&nbsp;&nbsp;&nbsp;&nbsp;a.	Option = delete:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System prompts user confirmation  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User confirms  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System deletes tag from system  
-&nbsp;&nbsp;&nbsp;&nbsp;b.	Option = edit  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System shows user tag details  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User makes changes  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System promps user for confirmation  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.	User confirms  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vi.	System applies changes/updates tag  
-&nbsp;&nbsp;&nbsp;&nbsp;c.	Option = add  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	System prompts user with input  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	User fills in required input  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	System creates tag  
-3.	System refreshes and updates to reflect changes  
-
-Exceptions:  
-2.c.ii.a)Tag already exists:  
-2.c.ii.a.2)Prompt user to change name/description  
-2.c.ii.a.3)System returns to 2.c.i  
-2.c.ii.b)Tag name too short/long  
-2.c.ii.b.2)Prompt user to change name length  
-2.c.ii.b.3)System returns to 2.c.i  
-
-#####[US03.03.01]
-use Case name: Filter claim  
-Participating Actors: Claimant    
-Goal: Filter claims by tag    
-Trigger: Input text by user  
-precondition: Existing claims in view  
-Postcondition: Only matching claims in view  
-Basic flow:    
-1. User inputs tag  
-2. System updates view   
-3. user selects desired claim  
-4. view and input reset to default values:  
-
-Exceptions:  
-1. Tag does not exist:  
-    1.1 Show empty view 
-
 ###Expense Items / Receipts
 
 #####[US06.01.01] - Taking photograph of a receipt
@@ -527,13 +466,8 @@ Basic Flow:
 1) System displays details of the claim  
 2) Claimant tries to select edit option  
 3) System prompts user that editing is unavailable   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A  
 
-#####[US07.05.01] - Show name and comments of approver
+#####[US07.05.01]
 Use Case Name: ApproverComments  
 Participating Actors: Claimant   
 Goal: Claimaint views the approver and their comments of a claim in "Approved" status  
@@ -544,8 +478,85 @@ Basic Flow:
 1) System displays details of the claim  
 2) Claimant selects the show approver and comment option  
 3) System outputs approver info and comment to the Claimant   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A  
+
+###Expense Claims / Approval
+#####[US08.01.01, US08.02.01, US08.04.01]
+Use Case Name: OpenApprovingClaim<br>
+Participating Actors: Approverbr>
+Goal: Approver open a claim page<br>
+Trigger: Approver clicks on a Claim from the Claim List<br>
+Precondition: Approver has chosen to view the Approver's Claims
+Postcondition: N/A
+Basic Flow:<br>
+1)      Claimant clicks a Claim from the Claim Page <br>
+2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
+
+#####[US08.03.01]
+Use Case Name: OpenApprovingItem<br>
+Participating Actors: Approverbr>
+Goal: Approver open an Item page<br>
+Trigger: Approver clicks on a Item from the Claim Page<br>
+Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
+Postcondition: N/A <br>
+Basic Flow:<br>
+1)      Claimant clicks a Claim from the Claim Page <br>
+2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
+
+US08.05.01
+As an approver, I want to view any attached photographic receipt for an expense item.
+Use Case Name: OpenPhotoItem<br>
+Participating Actors: Approverbr>
+Goal: Approver open an Item page<br>
+Trigger: Approver clicks on a Item from the Claim Page<br>
+Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
+Postcondition: N/A <br>
+Basic Flow:<br>
+1)      Claimant clicks a Claim from the Claim Page <br>
+2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
+
+#####[US08.06.01]
+Use Case Name: AddComment<br>
+Participating Actors: Claimantbr>
+Goal: Approver adds a comment<br>
+Trigger: Approver clicks the "Add Comment" button on the **claim page**<br>
+Precondition: Approver has navigated to the desired claim page<br>
+Postcondition: Claim gets a comment<br>
+Basic Flow:<br>
+1)      Claimant clicks "Add Comment" button on the claim page. <br>
+2)	System opens page with a filled in field containing the Approver's user name and an editable field containing any existing comments.<br>
+3)	Approver modifies comments and clicks done.<br>
+4)	System adds comment to Claim.<br>
+
+#####[US08.07.01]<br>
+Use Case Name: ReturnClaim<br>
+Participating Actors: Approver<br>
+Goal: Returning a claim <br>
+Trigger: Approver clicks the "return claim" button on a claim page<br>
+Precondition: Approver has navigated to the desired claim page<br>
+Postcondition: Claim gets Returned<br>
+Basic Flow:<br>
+1)      Approver clicks "Return Claim" Button.<br> 
+2)	System opens a confirmation box.<br>
+3)	Approver clicks confirm.<br> 
+4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Returned". System adds Approver user name to the list of approvers.<br>
+Exceptions:<br>
+3.	User Clicks cancel<br>
+3.1.	System returns to Claim Page<br>
+
+
+#####[US08.08.01]
+Use Case Name: ApproveClaim  <br>
+Participating Actors: Approver  <br>
+Goal: Approving a claim   <br>
+Trigger: Approver clicks the "approve claim" button on a claim page<br>
+Precondition: Approver has navigated to the desired claim page<br>
+Postcondition: Claim gets Approved  <br>
+Basic Flow:   <br>
+1)      Approver clicks "Approve Claim" Button.    <br>
+2)	System opens a confirmation box.    <br>
+3)	Approver clicks confirm.     <br>
+4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Approved". System adds Approver user name to the list of approvers.         <br>
+Exceptions:  <br>
+3.	User Clicks cancel   <br>
+3.1.	System returns to Claim Page   <br>
+ 
