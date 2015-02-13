@@ -78,10 +78,6 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <br>
 
-
-#####[editing-003]
->flagging/tagging?
-
 #####[DC02-001]<br>
 Use Case Name: EmailClaim  <br>
 Participating Actors: Claimant  <br>
@@ -383,61 +379,61 @@ Exceptions:
 ##TAGS
 
 ###US03.01.01
-Use Case Name: Adding Tag
-Participating Actors: Claimant
-Goal: Claimant creats tags to categorize claim
-Trigger: Claimant adds Claim
-Precondition: Claim Existing/In Creation process
-Postcondition:  Tags are visible on display and can be used for filter
-Basic Flow:
-1) System displays prompt to enter Tag
-2) User enters Tag
-3) System Checks for existing tag
-4) If tag not being used, system adds tag to claim
-5) User is prompted for further addition or return to view
-Exceptions:
-2)Tag too long/short
-2.1)Prompt user to choose a longer/shorter tag
-2.2)System returns to 2
-3)Tag Already Exists
-3.1)Prompt user to choose a different tag
-3.2)System returns to 2	
+Use Case Name: Adding Tag  
+Participating Actors: Claimant  
+Goal: Claimant creats tags to categorize claim  
+Trigger: Claimant adds Claim  
+Precondition: Claim Existing/In Creation process  
+Postcondition:  Tags are visible on display and can be used for filter  
+Basic Flow:  
+1) System displays prompt to enter Tag  
+2) User enters Tag  
+3) System Checks for existing tag  
+4) If tag not being used, system adds tag to claim  
+5) User is prompted for further addition or return to view  
+Exceptions:  
+2)Tag too long/short  
+2.1)Prompt user to choose a longer/shorter tag  
+2.2)System returns to 2    
+3)Tag Already Exists  
+3.1)Prompt user to choose a different tag  
+3.2)System returns to 2	  
 
 
 ###US03.02.01
-Use Case Name: Customizing Tags
-Participating Actors: Claimant
-Goal: Claimant Edit available tags
-Trigger: Claimant edits tags
-Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag
-Basic Flow:
-1.	System prompts user with option:
-2.	User selects option:
-   a.	Option = delete:
-      i.	User selects tag
-      ii.	System prompts user confirmation
-      iii.	User confirms
-      iv.	System deletes tag from system
-   b.	Option = edit
-      i.	User selects tag
-     ii.	System shows user tag details
-    iii.	User makes changes
-     iv.	System promps user for confirmation
-      v.	User confirms
-     vi.	System applies changes/updates tag
-   c.	Option = add
-      i.	System prompts user with input
-     ii.	User fills in required input
-    iii.	System creates tag
-3.	System refreshes and updates to reflect changes
+Use Case Name: Customizing Tags  
+Participating Actors: Claimant  
+Goal: Claimant Edit available tags  
+Trigger: Claimant edits tags  
+Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag  
+Basic Flow:  
+1.	System prompts user with option:  
+2.	User selects option:  
+   a.	Option = delete:  
+      i.	User selects tag  
+      ii.	System prompts user confirmation  
+      iii.	User confirms  
+      iv.	System deletes tag from system  
+   b.	Option = edit  
+      i.	User selects tag  
+     ii.	System shows user tag details  
+    iii.	User makes changes  
+     iv.	System promps user for confirmation  
+      v.	User confirms  
+     vi.	System applies changes/updates tag  
+   c.	Option = add  
+      i.	System prompts user with input  
+     ii.	User fills in required input  
+    iii.	System creates tag  
+3.	System refreshes and updates to reflect changes  
 
-Exceptions:
+Exceptions:  
 2.c.ii.a)Tag already exists:  
 2.c.ii.a.2)Prompt user to change name/description  
 2.c.ii.a.3)System returns to 2.c.i  
 2.c.ii.b)Tag name too short/long  
 2.c.ii.b.2)Prompt user to change name length  
-2.c.ii.b.3)System returns to 2.c.i
+2.c.ii.b.3)System returns to 2.c.i  
 
 ###US03.03.01
 use Case name: Filter claim  
