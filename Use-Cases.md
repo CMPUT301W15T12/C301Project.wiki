@@ -57,28 +57,6 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <p>
 
-#####[US04.01.01] - As a claimant, I want to make one or more expense items for an expense claim, each of which has a date the expense was incurred, a category, a textual description, amount spent, and unit of currency.  
-Use Case Name: NewExpenseItem <br>
-Participating Actors: Claimaint <br>
-Goal: Claimant creates a new expense item for a claim <br>
-Trigger: Claimaint chooses Add Item from the Claim page <br>
-Precondition: The claimant has chosen a claim and is on the claim page. <br>
-Postcondition:The new expense item is added to the expense items of that particular claim. <br>
-Basic Flow: <br>
-1) System displays details of claim <br>
-2) Claimaint selects add item<br>
-3) System opens page with information about the new item to fill in <br>
-4) Claimant fills in all or some of the information requested <br>
-5) Claimant presses done <br>
-6) System adds the item to the claim's expense items and returns to claim info page <br>
-Exceptions: <br>
-2) Claim status is submitted or approved and edits are no longer allowed <br>
-2.1)Toast shows up saying "no edits allowed" (stays on claim info page) <br>
-Qualities: N/A <br>
-Includes: N/A <br>
-Extends: N/A <br>
-Notes: N/A <br>
-Open Issues: N/A <p>
 
 ###Editing
 #####[editing-001]
@@ -104,28 +82,6 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <br>
 
-#####[US04.06.01] - As a claimant, I want to edit an expense item while changes are allowed.  
-Use Case Name: EditExpenseItem <br>
-Participating Actors: Claimaint <br>
-Goal: Claimant updates any fields associated with an item of a claim. <br>
-Trigger:Claimant chooses the edit option from the item page. <br>
-Precondition: Claimant has chosen a claim and an item in that claim and is on the item page <br>
-Postcondition: The expense item's attributes have been updated to match the claimaints changes. <br>
-Basic Flow: <br>
-1) System displays details of expense item <br>
-2) Claimaint selects "edit" <br>
-3) System opens edit page with the current information about the item <br>
-4) Claimant changes all or some of the item attributes <br>
-5) Claimant presses done <br>
-6) System updates the item and returns to the item page <br>
-Exceptions: <br>
-2)Claim status is submitted or approved and edits are no longer allowed <br>
-2.1)Toast shows up saying "no edits allowed" (stays on item info page) <br>
-Qualities: N/A <br>
-Includes: N/A <br>
-Extends: N/A <br>
-Notes: N/A <br>
-Open Issues: N/A <br>
 
 #####[editing-003]
 >flagging/tagging?
@@ -262,6 +218,107 @@ Extends: N/A
 Notes: N/A  
 Open Issues: N/A  
 
+###Expense Items / Overall
+
+#####[US04.01.01] - As a claimant, I want to make one or more expense items for an expense claim, each of which has a date the expense was incurred, a category, a textual description, amount spent, and unit of currency.  
+Use Case Name: NewExpenseItem   
+Participating Actors: Claimaint   
+Goal: Claimant creates a new expense item for a claim   
+Trigger: Claimaint chooses Add Item from the Claim page  
+Precondition: The claimant has chosen a claim and is on the claim page.   
+Postcondition:The new expense item is added to the expense items of that particular claim.   
+Basic Flow:  
+1) System displays details of claim  
+2) Claimaint selects add item  
+3) System opens page with information about the new item to fill in  
+4) Claimant fills in all or some of the information requested  
+5) Claimant presses done   
+6) System adds the item to the claim's expense items and returns to claim info page  
+Exceptions:   
+2) Claim status is submitted or approved and edits are no longer allowed  
+2.1)Toast shows up saying "no edits allowed" (stays on claim info page)   
+
+#####[US04.02.01] - As a claimant, I want the category for an expense item to be one of air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies.  
+Use Case Name: ExpenseItemCategorySelection  
+Participating Actors: Claimant   
+Goal: Claimaint is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
+Trigger: Claimaint selects the category option for an expense item  
+Precondition:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
+Postcondition: The category of the expense item is now the category that the claimant selected from the possible choices  
+Basic Flow:   
+1) claimaint selects the category option  
+2) system prompts claimant to choose a category from a spinner  
+3) claimant selects category  
+4) system shows the selected category in the view for category  
+Exceptions:   
+3) claimaint does not choose anything from the spinner  
+3.1) system stops showing spinner  
+3.2) category view does not change from what it was previously  
+
+#####[US04.03.01] - As a claimant, I want the currency for an expense amount to be one of CAD, USD, EUR, GBP, CHF, JPY, or CNY.  
+
+Use Case Name: ExpenseItemCurrencySelection  
+Participating Actors: Claimant   
+Goal: Claimaint is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
+Trigger: Claimaint selects the currency option for an expense item  
+Precondition:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
+Postcondition: The currency of the expense item is now the currency that the claimant selected from the possible choices  
+Basic Flow:   
+1) claimaint selects the currency option  
+2) system prompts claimant to choose a currency from a spinner  
+3) claimant selects currency  
+4) system shows the selected currency in the view for currency  
+Exceptions:   
+3) claimaint does not choose anything from the spinner  
+3.1) system stops showing spinner  
+3.2) currency view does not change from what it was previously  
+
+#####[US04.04.01] - As a claimant, I want to manually flag an expense item with an incompleteness indicator, even if all item fields have values, so that I am reminded that the item needs further editing.  
+
+Use Case Name: ExpenseItemFlag  
+Participating Actors: Claimant   
+Goal: Claimaint flags an expense item as incomplete  
+Trigger: Claimaint presses the flag button on the item page  
+Precondition: Claimaint has selected an expense item from a claim and is viewing the item page  
+Postcondition: The expense item has a flag  
+Basic Flow:   
+1) Claimaint presses the flag button  
+2) System updates flag to pressed position - item is flagged (flag is now red)  
+Exceptions:   
+2) flag is already in pressed position  
+2.1) system updates item to unflagged instead of flagged (flag is no longer red)  
+
+#####[US04.05.01] - As a claimant, I want to view an expense item and its details.  
+
+Use Case Name: ExpenseItemView    
+Participating Actors: Claimant     
+Goal: Claimaint can see the details of an expense item  
+Trigger: Claimaint presses the expense item in the expense items for a claim  
+Precondition: Claimaint has selected a claim and is viewing the claim page  
+Postcondition: N/A  
+Basic Flow:   
+1) System goes to item page after trigger   
+2)System has the information of an expense item listed on that page  
+Exceptions: None   
+
+#####[US04.06.01] - As a claimant, I want to edit an expense item while changes are allowed.    
+Use Case Name: EditExpenseItem  
+Participating Actors: Claimaint   
+Goal: Claimant updates any fields associated with an item of a claim.   
+Trigger:Claimant chooses the edit option from the item page.  
+Precondition: Claimant has chosen a claim and an item in that claim and is on the item page   
+Postcondition: The expense item's attributes have been updated to match the claimaints changes.   
+Basic Flow:  
+1) System displays details of expense item   
+2) Claimaint selects "edit"   
+3) System opens edit page with the current information about the item   
+4) Claimant changes all or some of the item attributes   
+5) Claimant presses done   
+6) System updates the item and returns to the item page   
+Exceptions:  
+2)Claim status is submitted or approved and edits are no longer allowed  
+2.1)Toast shows up saying "no edits allowed" (stays on item info page)  
+
 #####[US04.07.01] - As a claimant, I want to delete an expense item while changes are allowed.  
 Use Case Name: DeleteExpenseItem  
 Participating Actors: Claimant  
@@ -278,8 +335,22 @@ Basic Flow:
 Exceptions:   
 4.	Claimant cancels deletion  
 4.1.	Return to step 1  
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A  
+
+
+#####[US04.08.01] - As a claimant, I want the entry of an expense item to have minimal required navigation in the user interface.  
+Use Case Name: ExpenseItemMinimalNavigation   
+Participating Actors: Claimant   
+Goal: Claimaint enters an expense item in minimal (2-4) pages  
+Trigger: Claimaint presses the new expense item button in a claim page  
+Precondition: Claimaint has selected a claim and is viewing the claim page  
+Postcondition: new expense item is added to the claim  
+Basic Flow:    
+1) System shows the necessary info for a new expense item on new page  
+2) Claimant fills in the any or all  of the expense item info  
+3) System prompts user with spinner for category, date, and currency when pressed - not leaving the page  
+4) Claimaint selects done  
+5) System takes claimant to claim page  
+Exceptions:  
+1) Expense item has a not editable status  
+1.1) Toast tells claimant no edits  
+1.2) System stays on claim page  
