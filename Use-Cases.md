@@ -1,6 +1,6 @@
 ##Use Case List
 
-#####[DC01-001]<br>
+#####[DC01.01]<br>
 Use Case Name: Login <br>
 Participating Actors: Claimant  <br>
 Goal: Claimant logs in to previously created account   <br>
@@ -17,7 +17,7 @@ Exceptions:  <br>
 2.	No account registered with that user name   <br>
 2.1.	Prompt to choose a different user name or create a new account   <br>
 
-#####[DC01-002]
+#####[DC01.02]
 Use Case Name: AddAccount  <br>
 Participating Actors: Claimant  <br>
 Goal: Claimant creates a new account   <br>
@@ -248,7 +248,7 @@ Open Issues: N/A
 
 ###Expense Items / Overall
 
-#####[US04.01.01] - As a claimant, I want to make one or more expense items for an expense claim, each of which has a date the expense was incurred, a category, a textual description, amount spent, and unit of currency.  
+#####[US04.01.01]
 Use Case Name: NewExpenseItem   
 Participating Actors: Claimaint   
 Goal: Claimant creates a new expense item for a claim   
@@ -266,7 +266,7 @@ Exceptions:
 2) Claim status is submitted or approved and edits are no longer allowed  
 2.1)Toast shows up saying "no edits allowed" (stays on claim info page)   
 
-#####[US04.02.01] - As a claimant, I want the category for an expense item to be one of air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies.  
+#####[US04.02.01]  
 Use Case Name: ExpenseItemCategorySelection  
 Participating Actors: Claimant   
 Goal: Claimaint is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
@@ -283,8 +283,7 @@ Exceptions:
 3.1) system stops showing spinner  
 3.2) category view does not change from what it was previously  
 
-#####[US04.03.01] - As a claimant, I want the currency for an expense amount to be one of CAD, USD, EUR, GBP, CHF, JPY, or CNY.  
-
+#####[US04.03.01] 
 Use Case Name: ExpenseItemCurrencySelection  
 Participating Actors: Claimant   
 Goal: Claimaint is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
@@ -301,8 +300,7 @@ Exceptions:
 3.1) system stops showing spinner  
 3.2) currency view does not change from what it was previously  
 
-#####[US04.04.01] - As a claimant, I want to manually flag an expense item with an incompleteness indicator, even if all item fields have values, so that I am reminded that the item needs further editing.  
-
+#####[US04.04.01]
 Use Case Name: ExpenseItemFlag  
 Participating Actors: Claimant   
 Goal: Claimaint flags an expense item as incomplete  
@@ -316,8 +314,7 @@ Exceptions:
 2) flag is already in pressed position  
 2.1) system updates item to unflagged instead of flagged (flag is no longer red)  
 
-#####[US04.05.01] - As a claimant, I want to view an expense item and its details.  
-
+#####[US04.05.01] 
 Use Case Name: ExpenseItemView    
 Participating Actors: Claimant     
 Goal: Claimaint can see the details of an expense item  
@@ -329,7 +326,7 @@ Basic Flow:
 2)System has the information of an expense item listed on that page  
 Exceptions: None   
 
-#####[US04.06.01] - As a claimant, I want to edit an expense item while changes are allowed.    
+#####[US04.06.01]     
 Use Case Name: EditExpenseItem  
 Participating Actors: Claimaint   
 Goal: Claimant updates any fields associated with an item of a claim.   
@@ -347,7 +344,7 @@ Exceptions:
 2)Claim status is submitted or approved and edits are no longer allowed  
 2.1)Toast shows up saying "no edits allowed" (stays on item info page)  
 
-#####[US04.07.01] - As a claimant, I want to delete an expense item while changes are allowed.  
+#####[US04.07.01]  
 Use Case Name: DeleteExpenseItem  
 Participating Actors: Claimant  
 Goal: Claimant removes an expense item from a claim  
@@ -365,7 +362,7 @@ Exceptions:
 4.1.	Return to step 1  
 
 
-#####[US04.08.01] - As a claimant, I want the entry of an expense item to have minimal required navigation in the user interface.  
+#####[US04.08.01] 
 Use Case Name: ExpenseItemMinimalNavigation   
 Participating Actors: Claimant   
 Goal: Claimaint enters an expense item in minimal (2-4) pages  
@@ -386,107 +383,63 @@ Exceptions:
 ##TAGS
 
 ###US03.01.01
-
 Use Case Name: Adding Tag
-
 Participating Actors: Claimant
-
 Goal: Claimant creats tags to categorize claim
-
 Trigger: Claimant adds Claim
-
 Precondition: Claim Existing/In Creation process
-
 Postcondition:  Tags are visible on display and can be used for filter
-
 Basic Flow:
-
 1) System displays prompt to enter Tag
-
 2) User enters Tag
-
 3) System Checks for existing tag
-
 4) If tag not being used, system adds tag to claim
-
 5) User is prompted for further addition or return to view
-
 Exceptions:
-
-	Tag Already Exists
-
-		Prompt user to choose a different tag	
-
-Tag too long/short
-
-Prompt user to choose a longer/shorter tag
-
-
+2)Tag too long/short
+2.1)Prompt user to choose a longer/shorter tag
+2.2)System returns to 2
+3)Tag Already Exists
+3.1)Prompt user to choose a different tag
+3.2)System returns to 2	
 
 
 ###US03.02.01
-
 Use Case Name: Customizing Tags
-
 Participating Actors: Claimant
-
 Goal: Claimant Edit available tags
-
 Trigger: Claimant edits tags
-
 Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag
 Basic Flow:
-
 1.	System prompts user with option:
-
 2.	User selects option:
-
-a.	Option = delete:
-
-i.	User selects tag
-
-ii.	System prompts user confirmation
-
-iii.	User confirms
-
-iv.	System deletes tag from system
-
-b.	Option = edit
-
-i.	User selects tag
-
-ii.	System shows user tag details
-
-iii.	User makes changes
-
-iv.	System promps user for confirmation
-
-v.	User confirms
-
-vi.	System applies changes/updates tag
-
-c.	Option = add
-
-i.	System prompts user with input
-
-ii.	User fills in required input
-
-iii.	System creates tag
-
+   a.	Option = delete:
+      i.	User selects tag
+      ii.	System prompts user confirmation
+      iii.	User confirms
+      iv.	System deletes tag from system
+   b.	Option = edit
+      i.	User selects tag
+     ii.	System shows user tag details
+    iii.	User makes changes
+     iv.	System promps user for confirmation
+      v.	User confirms
+     vi.	System applies changes/updates tag
+   c.	Option = add
+      i.	System prompts user with input
+     ii.	User fills in required input
+    iii.	System creates tag
 3.	System refreshes and updates to reflect changes
 
 Exceptions:
-
-	Tag already exists:
-
-		Prompt user to change name/description
-
-	Tag name too short/long
-
-		Prompt user to change name length
+2.c.ii.a)Tag already exists:  
+2.c.ii.a.2)Prompt user to change name/description  
+2.c.ii.a.3)System returns to 2.c.i  
+2.c.ii.b)Tag name too short/long  
+2.c.ii.b.2)Prompt user to change name length  
+2.c.ii.b.3)System returns to 2.c.i
 
 ###US03.03.01
-
 use Case name: Filter claim  
 Participating Actors: Claimant    
 Goal: Filter claims by tag    
