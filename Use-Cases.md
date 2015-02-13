@@ -357,7 +357,6 @@ Exceptions:
 4.	Claimant cancels deletion  
 4.1.	Return to step 1  
 
-
 #####[US04.08.01] 
 Use Case Name: ExpenseItemMinimalNavigation   
 Participating Actors: Claimant   
@@ -378,7 +377,7 @@ Exceptions:
 
 ##TAGS
 
-###US03.01.01
+#####[US03.01.01]
 Use Case Name: Adding Tag  
 Participating Actors: Claimant  
 Goal: Claimant creats tags to categorize claim  
@@ -399,8 +398,7 @@ Exceptions:
 3.1)Prompt user to choose a different tag  
 3.2)System returns to 2	  
 
-
-###US03.02.01
+#####[US03.02.01]
 Use Case Name: Customizing Tags  
 Participating Actors: Claimant  
 Goal: Claimant Edit available tags  
@@ -435,7 +433,7 @@ Exceptions:
 2.c.ii.b.2)Prompt user to change name length  
 2.c.ii.b.3)System returns to 2.c.i  
 
-###US03.03.01
+#####[US03.03.01]
 use Case name: Filter claim  
 Participating Actors: Claimant    
 Goal: Filter claims by tag    
