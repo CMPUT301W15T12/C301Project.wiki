@@ -389,19 +389,70 @@ Exceptions:
 1.1) Toast tells claimant no edits  
 1.2) System stays on claim page  
 
+
 ###Expense Items / Receipts
 
-#####[US06.01.01] - Taking photograph of a receipt
-Users need to be able to take a photograh of a receipt for each editable expense item. There needs to be an button that leads user to an camera app inside the "expense item page".
+#####[US06.01.01]
+**Use Case Name**: Taking photograph of a receipt  
+**Participating Actors**: Claimant  
+**Goal**: Being able to save the photo of the receipt for every expense item  
+**Trigger**: Claimaint presses an empty imageButton inside expense item page   
+**Precondition**: Claimaint has selected a expense item and is currently viewing (or creating) the expense item   
+**Postcondition**: A photo of the receipt is taken, and shown inside the expense item page  
+**Basic Flow**:
+- User click on an empty ImageButton.
+- User is asked to select a camera app
+- User takes a photo using the selected camera app
+- User click accept, and the photo shows up on the expnese item page 
 
-#####[US06.02.01] - Viewing photograph of a receipt
-The app needs to give indication that a photo has already been taken for one particular expense item. The app also needs a way for user to view the attached receipt photo.
+**Exceptions**:
+- No image is returned from the camera app
 
-#####[US06.03.01] - Retaking photograph of a receipt
-Once a photo has been taken, a "re-take" button should show up inside the UI of "expense item page". This button will empty any exisiting photo, and change the UI to the stage before any photo was added.
+#####[US06.02.01] 
+**Use Case Name**: Viewing photograph of a receipt  
+**Participating Actors**: Claimant  
+**Goal**: Being able to view the photo of the receipt for every expense item  
+**Trigger**: Claimaint presses a imageButton "loaded" with a receipt photo inside expense item page  
+**Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
+**Postcondition**: A maximized receipt photo is shown on the screen   
+**Basic Flow**:
+- User click on an ImageButton loaded with an exisiting receipt photo
+- User is sent to another activity, and a maximized receipt photo is shown on the screen 
 
-#####[US06.04.01] - Limiting image file size
-Every receipt photo saved on the device should be less then 65536 bytes. If any photo fails to pass this condition, a toast will be shown, and the app will ask the user to re-take the photo.
+**Exceptions**:
+- No image is sent to the ViewingPhotoActivity
+
+#####[US06.03.01]
+**Use Case Name**: Retaking photograph of a receipt  
+**Participating Actors**: Claimant  
+**Goal**: be able to retake the photo of the receipt   
+**Trigger**: Claimaint presses the retake photo button  
+**Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
+**Postcondition**: The exisiting photo is removed. Re-assign the ImageButton's onclick listener from viewing photo to taking photo  
+**Basic Flow**:
+- User click on the re-take photo button
+- The exisiting photo is deleted
+- User click on the ImageButton to start the camera
+
+**Exceptions**:
+- None
+
+#####[US06.04.01]
+**Use Case Name**: Limiting image file size  
+**Participating Actors**: System backend     
+**Goal**: Ensure the size of the receipt photo is controlled under an reasonable size     
+**Trigger**: When a photo is returned from the camera     
+**Precondition**: A photo is taken with the camera    
+**Postcondition**: Accept the photo if it's size is under 65536 bytes otherwise reject the photo and promot an error message  
+**Basic Flow**:
+- User click accept photo inside camera app
+- Check photo size 
+- Delete the photo and show error message if the photo's size is over 65536 bytes
+
+
+**Exceptions**:
+- No image is returned from the camera app (a null point) 
+
 
 ###Expense Claims / Statuses
 #####[US07.01.01] - Submission of claim, allowing no edits thereafter 
