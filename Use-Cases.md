@@ -503,16 +503,17 @@ Basic Flow:<br>
 2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
 
 US08.05.01
-As an approver, I want to view any attached photographic receipt for an expense item.
 Use Case Name: OpenPhotoItem<br>
 Participating Actors: Approverbr>
-Goal: Approver open an Item page<br>
+Goal: Approver opens photo<br>
 Trigger: Approver clicks on a Item from the Claim Page<br>
 Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
 Postcondition: N/A <br>
 Basic Flow:<br>
-1)      Claimant clicks a Claim from the Claim Page <br>
-2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
+1)      Approver clicks a Item from the Claim Page <br>
+2)	System opens Item Page with all the summary info of the expense item.<br>
+3)      Approver click on the photo. <br>
+4)      System opens page with the enlarged photo.
 
 #####[US08.06.01]
 Use Case Name: AddComment<br>
