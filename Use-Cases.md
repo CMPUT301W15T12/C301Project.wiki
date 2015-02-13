@@ -1,7 +1,6 @@
 ##Use Case List
 
-###Logging In<br>
-#####[login-001]<br>
+#####[DC01-001]<br>
 Use Case Name: Login <br>
 Participating Actors: Claimant  <br>
 Goal: Claimant logs in to previously created account   <br>
@@ -18,7 +17,7 @@ Exceptions:  <br>
 2.	No account registered with that user name   <br>
 2.1.	Prompt to choose a different user name or create a new account   <br>
 
-#####[login-002]
+#####[DC01-002]
 Use Case Name: AddAccount  <br>
 Participating Actors: Claimant  <br>
 Goal: Claimant creates a new account   <br>
@@ -33,7 +32,6 @@ Exceptions:  <br>
 2.	E-mail address entered is already in use for another account   <br>
 2.1.	Prompt to choose a different email address   <br>
 
-###Adding
 #####[adding-001]
 Use Case Name: NewClaim <br>
 Participating Actors: Claimant <br>
@@ -57,8 +55,6 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <p>
 
-
-###Editing
 #####[editing-001]
 Use Case Name: EditClaim <br>
 Participating Actors: Claimant <br>
@@ -86,8 +82,7 @@ Open Issues: N/A <br>
 #####[editing-003]
 >flagging/tagging?
 
-###Emailing a Claim<br>
-#####[emailing-001]<br>
+#####[DC02-001]<br>
 Use Case Name: EmailClaim  <br>
 Participating Actors: Claimant  <br>
 Goal: Claimant emails a claim   <br>
@@ -103,7 +98,6 @@ Exceptions:  <br>
 3.	No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
 
-###Submiting a Claim
 #####[submit-claim-001]
 Use Case Name: SubmitClaim  <br>
 Participating Actors: Claimant  <br>
@@ -120,24 +114,54 @@ Exceptions:  <br>
 3.	No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
 
-###Approving a Claim
-#####[approving-001]
-Use Case Name: ApproveClaim  <br>
-Participating Actors: Approver  <br>
-Goal: Approving a claim   <br>
-Trigger: Approver clicks the "approve claim" button on a claim page<br>
-Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets Approved  <br>
-Basic Flow:   <br>
-1)      **Approver** clicks "Approve Claim" Button.    <br>
-2)	System opens a confirmation box.    <br>
-3)	**Approver** clicks confirm.     <br>
-4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Approved". System adds **Approver** user name to the list of approvers.         <br>
-Exceptions:  <br>
-3.	User Clicks cancel   <br>
-3.1.	System returns to **Claim Page**   <br>
+#####[US08.01.01, US08.02.01, US08.04.01]
+Use Case Name: OpenApprovingClaim<br>
+Participating Actors: Approverbr>
+Goal: Approver open a claim page<br>
+Trigger: Approver clicks on a Claim from the Claim List<br>
+Precondition: Approver has chosen to view the Approver's Claims
+Postcondition: N/A
+Basic Flow:<br>
+1)      Claimant clicks a Claim from the Claim Page <br>
+2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
 
-#####[approving-002]<br>
+#####[US08.03.01]
+Use Case Name: OpenApprovingItem<br>
+Participating Actors: Approverbr>
+Goal: Approver open an Item page<br>
+Trigger: Approver clicks on a Item from the Claim Page<br>
+Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
+Postcondition: N/A <br>
+Basic Flow:<br>
+1)      Claimant clicks a Claim from the Claim Page <br>
+2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
+
+US08.05.01
+As an approver, I want to view any attached photographic receipt for an expense item.
+Use Case Name: OpenPhotoItem<br>
+Participating Actors: Approverbr>
+Goal: Approver open an Item page<br>
+Trigger: Approver clicks on a Item from the Claim Page<br>
+Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
+Postcondition: N/A <br>
+Basic Flow:<br>
+1)      Claimant clicks a Claim from the Claim Page <br>
+2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
+
+#####[US08.06.01]
+Use Case Name: AddComment<br>
+Participating Actors: Claimantbr>
+Goal: Approver adds a comment<br>
+Trigger: Approver clicks the "Add Comment" button on the **claim page**<br>
+Precondition: Approver has navigated to the desired claim page<br>
+Postcondition: Claim gets a comment<br>
+Basic Flow:<br>
+1)      Claimant clicks "Add Comment" button on the claim page. <br>
+2)	System opens page with a filled in field containing the Approver's user name and an editable field containing any existing comments.<br>
+3)	Approver modifies comments and clicks done.<br>
+4)	System adds comment to Claim.<br>
+
+#####[US08.07.01]<br>
 Use Case Name: ReturnClaim<br>
 Participating Actors: Approver<br>
 Goal: Returning a claim <br>
@@ -153,18 +177,22 @@ Exceptions:<br>
 3.	User Clicks cancel<br>
 3.1.	System returns to **Claim Page**<br>
 
-#####[approving-003]
-Use Case Name: AddComment<br>
-Participating Actors: Claimantbr>
-Goal: Approver adds a comment<br>
-Trigger: Approver clicks the "Add Comment" button on the **claim page**<br>
+
+#####[US08.08.01]
+Use Case Name: ApproveClaim  <br>
+Participating Actors: Approver  <br>
+Goal: Approving a claim   <br>
+Trigger: Approver clicks the "approve claim" button on a claim page<br>
 Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets a comment<br>
-Basic Flow:<br>
-1)      **Claimant** clicks "Add Comment" button on the **claim page**. <br>
-2)	System opens page with a filled in field containing the **Approver**'s user name and an editable field containing any existing comments.<br>
-3)	**Approver** modifies comments and clicks done.<br>
-4)	System adds comment to **Claims**.<br>
+Postcondition: Claim gets Approved  <br>
+Basic Flow:   <br>
+1)      **Approver** clicks "Approve Claim" Button.    <br>
+2)	System opens a confirmation box.    <br>
+3)	**Approver** clicks confirm.     <br>
+4)	System returns **Claim** to **Claimant**'s **Claims**. System changes **Claim** Status to "Approved". System adds **Approver** user name to the list of approvers.         <br>
+Exceptions:  <br>
+3.	User Clicks cancel   <br>
+3.1.	System returns to **Claim Page**   <br>
  
 ###Reviewing a claim
 #####[reviewing-001]
@@ -391,11 +419,7 @@ Exceptions:
 
 Tag too long/short
 
-		Prompt user to choose a longer/shorter tag
-
-
-
-
+Prompt user to choose a longer/shorter tag
 
 
 
