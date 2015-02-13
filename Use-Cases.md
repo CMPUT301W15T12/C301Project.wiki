@@ -57,7 +57,7 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <p>
 
-#####[adding-002]
+#####[US04.01.01] - As a claimant, I want to make one or more expense items for an expense claim, each of which has a date the expense was incurred, a category, a textual description, amount spent, and unit of currency.  
 Use Case Name: NewExpenseItem <br>
 Participating Actors: Claimaint <br>
 Goal: Claimant creates a new expense item for a claim <br>
@@ -104,7 +104,7 @@ Extends: N/A <br>
 Notes: N/A <br>
 Open Issues: N/A <br>
 
-#####[editing-002]
+#####[US04.06.01] - As a claimant, I want to edit an expense item while changes are allowed.  
 Use Case Name: EditExpenseItem <br>
 Participating Actors: Claimaint <br>
 Goal: Claimant updates any fields associated with an item of a claim. <br>
@@ -262,7 +262,7 @@ Extends: N/A
 Notes: N/A  
 Open Issues: N/A  
 
-#####[delete-002]
+#####[US04.07.01] - As a claimant, I want to delete an expense item while changes are allowed.  
 Use Case Name: DeleteExpenseItem  
 Participating Actors: Claimant  
 Goal: Claimant removes an expense item from a claim  
