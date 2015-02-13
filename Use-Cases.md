@@ -409,22 +409,22 @@ Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag
 Basic Flow:  
 1.	System prompts user with option:  
 2.	User selects option:  
-   a.	Option = delete:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System prompts user confirmation  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User confirms  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System deletes tag from system  
-   b.	Option = edit  
-      i.	User selects tag  
-     ii.	System shows user tag details  
-    iii.	User makes changes  
-     iv.	System promps user for confirmation  
-      v.	User confirms  
-     vi.	System applies changes/updates tag  
-   c.	Option = add  
-      i.	System prompts user with input  
-     ii.	User fills in required input  
-    iii.	System creates tag  
+&nbsp;&nbsp;&nbsp;&nbsp;a.	Option = delete:  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System prompts user confirmation  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User confirms  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System deletes tag from system  
+&nbsp;&nbsp;&nbsp;&nbsp;b.	Option = edit  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System shows user tag details  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User makes changes  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System promps user for confirmation  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.	User confirms  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vi.	System applies changes/updates tag  
+&nbsp;&nbsp;&nbsp;&nbsp;c.	Option = add  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	System prompts user with input  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	User fills in required input  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	System creates tag  
 3.	System refreshes and updates to reflect changes  
 
 Exceptions:  
