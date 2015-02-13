@@ -1,1 +1,13 @@
-Welcome to the C301Project wiki!
+# Wiki Navigation
+
+### [Release Plan](https://github.com/CMPUT301W15T12/C301Project/wiki/Release-Plan)
+Plan for the major use cases and user stories that need to be done
+
+### [Use Cases](https://github.com/CMPUT301W15T12/C301Project/wiki/Use-Cases)
+A detailed textual description of interactions between users and the app
+
+### [User Interface Mockup and Storyboard](https://github.com/CMPUT301W15T12/C301Project/wiki/User-Interface-Mockup-and-Storyboard)
+Layout of the UI and all possible sequences between all the pages
+
+### [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)
+Special terminology 
