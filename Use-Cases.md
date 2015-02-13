@@ -490,7 +490,7 @@ The app needs to give indication that a photo has already been taken for one par
 #####[US06.03.01] - Retaking photograph of a receipt
 Once a photo has been taken, a "re-take" button should show up inside the UI of "expense item page". This button will empty any exisiting photo, and change the UI to the stage before any photo was added.
 
-#####[US06.03.01] - Limiting image file size
+#####[US06.04.01] - Limiting image file size
 Every receipt photo saved on the device should be less then 65536 bytes. If any photo fails to pass this condition, a toast will be shown, and the app will ask the user to re-take the photo.
 
 ###Statuses<br>
