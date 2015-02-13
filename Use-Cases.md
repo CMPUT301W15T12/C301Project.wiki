@@ -541,10 +541,13 @@ Basic Flow:<br>
 3)	Approver clicks confirm.<br> 
 4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Returned". System adds Approver user name to the list of approvers.<br>
 Exceptions:<br>
+1.      Approver is also Claimant
+1.1     Error Message, cannot approve own claim
+1.2     System returns to Claim Page
 3.	User Clicks cancel<br>
 3.1.	System returns to Claim Page<br>
 
-#####[US08.08.01]
+#####[US08.08.01,US08.09.01]
 Use Case Name: ApproveClaim  <br>
 Participating Actors: Approver  <br>
 Goal: Approving a claim   <br>
@@ -557,8 +560,13 @@ Basic Flow:   <br>
 3)	Approver clicks confirm.     <br>
 4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Approved". System adds Approver user name to the list of approvers.         <br>
 Exceptions:  <br>
+1.      Approver is also Claimant
+1.1     Error Message, cannot approve own claim
+1.2     System returns to Claim Page
 3.	User Clicks cancel   <br>
 3.1.	System returns to Claim Page   <br>
+
+As an approver, I want to ensure I cannot return or approve an expense claim for which I am the claimant.
 
 ###Expense Claims / Offline
 US09.01.01
