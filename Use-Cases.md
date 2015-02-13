@@ -518,7 +518,7 @@ Open Issues: N/A
 Use Case Name: ReturnedStatus  
 Participating Actors: Claimant   
 Goal: Claimaint edits a returned claim  
-Trigger: Claimaint selects a claim   
+Trigger: Claimaint selects edit option   
 Precondition: Claimaint is viewing the claim page, and selected claim is in "Returned" status  
 Postcondition: Selected claim is updated 
 Basic Flow:    
@@ -535,8 +535,8 @@ Open Issues: N/A
 Use Case Name: ApprovedStatus  
 Participating Actors: Approver   
 Goal: Claimant views a approved claim which he can't edit    
-Trigger: Claimaint selects a claim  
-Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status 
+Trigger: Claimaint selects edit option  
+Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status  
 Postcondition: N/A  
 Basic Flow:    
 1) System displays details of the claim  
@@ -552,8 +552,8 @@ Open Issues: N/A
 Use Case Name: ApproverComments  
 Participating Actors: Claimant   
 Goal: Claimaint views the approver and their comments of a claim in "Approved" status  
-Trigger: Claimaint selects a claim  
-Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status 
+Trigger: Claimaint selects show approver and comment option  
+Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status  
 Postcondition: Claim approver and their comments are obtained  
 Basic Flow:    
 1) System displays details of the claim  
