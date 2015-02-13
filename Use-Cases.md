@@ -354,3 +354,127 @@ Exceptions:
 1) Expense item has a not editable status  
 1.1) Toast tells claimant no edits  
 1.2) System stays on claim page  
+
+##TAGS
+
+###US03.01.01
+
+Use Case Name: Adding Tag
+
+Participating Actors: Claimant
+
+Goal: Claimant creats tags to categorize claim
+
+Trigger: Claimant adds Claim
+
+Precondition: Claim Existing/In Creation process
+
+Postcondition:  Tags are visible on display and can be used for filter
+
+Basic Flow:
+
+1) System displays prompt to enter Tag
+
+2) User enters Tag
+
+3) System Checks for existing tag
+
+4) If tag not being used, system adds tag to claim
+
+5) User is prompted for further addition or return to view
+
+Exceptions:
+
+	Tag Already Exists
+
+		Prompt user to choose a different tag	
+
+Tag too long/short
+
+		Prompt user to choose a longer/shorter tag
+
+
+
+
+
+
+
+
+###US03.02.01
+
+Use Case Name: Customizing Tags
+
+Participating Actors: Claimant
+
+Goal: Claimant Edit available tags
+
+Trigger: Claimant edits tags
+
+Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag
+Basic Flow:
+
+1.	System prompts user with option:
+
+2.	User selects option:
+
+a.	Option = delete:
+
+i.	User selects tag
+
+ii.	System prompts user confirmation
+
+iii.	User confirms
+
+iv.	System deletes tag from system
+
+b.	Option = edit
+
+i.	User selects tag
+
+ii.	System shows user tag details
+
+iii.	User makes changes
+
+iv.	System promps user for confirmation
+
+v.	User confirms
+
+vi.	System applies changes/updates tag
+
+c.	Option = add
+
+i.	System prompts user with input
+
+ii.	User fills in required input
+
+iii.	System creates tag
+
+3.	System refreshes and updates to reflect changes
+
+Exceptions:
+
+	Tag already exists:
+
+		Prompt user to change name/description
+
+	Tag name too short/long
+
+		Prompt user to change name length
+
+###US03.03.01
+
+use Case name: Filter claim  
+Participating Actors: Claimant    
+Goal: Filter claims by tag    
+Trigger: Input text by user  
+precondition: Existing claims in view  
+Postcondition: Only matching claims in view  
+Basic flow:    
+1. User inputs tag  
+2. System updates view   
+3. user selects desired claim  
+4. view and input reset to default values:  
+
+Exceptions:  
+1. Tag does not exist:  
+    1.1 Show empty view 
