@@ -1,5 +1,3 @@
-# Menu
-
 ### [Release Plan](https://github.com/CMPUT301W15T12/C301Project/wiki/Release-Plan)
 Plan for the major use cases and user stories that need to be done
 
