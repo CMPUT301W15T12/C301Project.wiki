@@ -182,7 +182,7 @@ When clicking on the existing recipt photo, ask user if they want to re-take the
 > Each use case has an id, a name and a description. The id is formatted as [the-name-of-the-section-xxx]
 
 **NOTE: This is just a rough draft. Let me know what you guys think about this format** 
-
+###Expense Claims / Tags
 #####[US03.01.01]
 Use Case Name: Adding Tag  
 Participating Actors: Claimant  
@@ -403,7 +403,7 @@ Once a photo has been taken, a "re-take" button should show up inside the UI of 
 #####[US06.04.01] - Limiting image file size
 Every receipt photo saved on the device should be less then 65536 bytes. If any photo fails to pass this condition, a toast will be shown, and the app will ask the user to re-take the photo.
 
-###Statuses<br>
+###Expense Claims / Statuses
 #####[US07.01.01] - Submission of claim, allowing no edits thereafter 
 Use Case Name: SubmitStatus  
 Participating Actors: Claimant   
@@ -543,7 +543,6 @@ Exceptions:<br>
 3.	User Clicks cancel<br>
 3.1.	System returns to Claim Page<br>
 
-
 #####[US08.08.01]
 Use Case Name: ApproveClaim  <br>
 Participating Actors: Approver  <br>
@@ -559,4 +558,8 @@ Basic Flow:   <br>
 Exceptions:  <br>
 3.	User Clicks cancel   <br>
 3.1.	System returns to Claim Page   <br>
+
+###Expense Claims / Offline
+US09.01.01
+As a claimant, I want to make and work on expense claims and items while offline, and push application and expense information online once I get connectivity.
  
