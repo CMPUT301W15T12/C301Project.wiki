@@ -479,6 +479,20 @@ Exceptions:
 1. Tag does not exist:  
     1.1 Show empty view 
 
+###Expense Items / Receipts
+
+#####[US06.01.01] - Taking photograph of a receipt
+Users need to be able to take a photograh of a receipt for each editable expense item. There needs to be an button that leads user to an camera app inside the "expense item page".
+
+#####[US06.02.01] - Viewing photograph of a receipt
+The app needs to give indication that a photo has already been taken for one particular expense item. The app also needs a way for user to view the attached receipt photo.
+
+#####[US06.03.01] - Retaking photograph of a receipt
+Once a photo has been taken, a "re-take" button should show up inside the UI of "expense item page". This button will empty any exisiting photo, and change the UI to the stage before any photo was added.
+
+#####[US06.03.01] - Limiting image file size
+Every receipt photo saved on the device should be less then 65536 bytes. If any photo fails to pass this condition, a toast will be shown, and the app will ask the user to re-take the photo.
+
 ###Statuses<br>
 #####[US07.01.01] - Submission of claim, allowing no edits thereafter 
 Use Case Name: SubmitStatus  
