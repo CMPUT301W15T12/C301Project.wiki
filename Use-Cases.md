@@ -437,7 +437,7 @@ c.	Option = add
 **Goal**: Claimaint submits a claim  
 **Trigger**: Claimaint chooses the submit claim option  
 **Precondition**: Claimaint has selected a claim (not in "Submitted" or "Approved" status) and is viewing the claim page with some of the field values missing  
-**Postcondition**: Prompt is shown
+**Postcondition**: Prompt is shown  
 **Basic Flow**:    
 1. System displays details of the claim with missing field values  
 2. Claimant selects the submit option  
@@ -449,7 +449,7 @@ c.	Option = add
 **Goal**: Claimaint edits a returned claim  
 **Trigger**: Claimaint selects edit option   
 **Precondition**: Claimaint is viewing the claim page, and selected claim is in "Returned" status  
-**Postcondition**: Selected claim is updated 
+**Postcondition**: Selected claim is updated  
 **Basic Flow**:    
 1. System displays details of the claim  
 2. Claimant edits field values and selects save option  
