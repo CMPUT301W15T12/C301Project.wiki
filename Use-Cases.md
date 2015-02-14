@@ -96,18 +96,6 @@ As a claimant, I want to view an expense claim and its details.
 
 #####[US01.06.01]
 As a claimant, I want entered information to be remembered, so that I do not lose data.
-###Reviewing a claim
-#####[reviewing-001]
-**Use Case Name**: ReviewClaim  <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant can read over approver comments   <br>
-**Trigger**: Claimant clicks the "See Comment" option on the claim page menu <br>
-**Precondition**: Claimant has navigated to the desired claim page<br>
-**Postcondition**: N/A  <br>
-**Basic Flow**:   <br>
-1.      Claimant clicks the "See Comment" option on the claim page menu.    <br>
-2.	System opens page with a filled in field containing the Approver's comments, with  the approver's name on the bottom.    <br>
-
 ###Email Claim
 #####[DC02-001]<br>
 **Use Case Name**: EmailClaim  <br>
@@ -455,13 +443,13 @@ c.	Option = add
 **Use Case Name**: ApproverComments  
 **Participating Actors**: Claimant   
 **Goal**: Claimaint views the approver and their comments of a claim in "Approved" status  
-**Trigger**: Claimaint selects show approver and comment option  
+**Trigger**: Claimaint selects the see comments option  
 **Precondition**: Claimaint is viewing the claim page and selected claim is in "Approved" status  
 **Postcondition**: Claim approver and their comments are obtained  
 **Basic Flow**:    
 1. System displays details of the claim  
-2. Claimant selects the show approver and comment option  
-3. System outputs approver info and comment to the Claimant   
+2. Claimant selects the see comments option  on the claim page menu   
+3. System outputs approver info and comment of the Claimant   
 
 ###Expense Claims / Approval
 #####[US08.01.01, US08.02.01, US08.04.01]
