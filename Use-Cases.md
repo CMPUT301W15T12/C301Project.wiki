@@ -55,7 +55,23 @@
 2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
 
 #####[US01.03.01]
-As a claimant, I want to view an expense claim and its details.
+**Use Case Name**: ViewClaim <br>
+**Participating Actors**: Claimant <br>
+**Goal**: Claimant views any fields associated with a claim. <br>
+**Trigger**:Claimant chooses a claim from the claim list page. <br>
+**Precondition**: Claimant has chosen a claim <br>
+**Postcondition**: The claim's attributes appear on the screen. <br>
+**Basic Flow**: <br>
+1. Claimant is on the claim list page <br>
+2. Claimant clicks the claim they want to view <br>
+3. System sends claimant to the claim page <br>
+4. Claimaint views the details of the claim <br>
+
+6. System updates the claim and returns to the claim page <br>
+
+**Exceptions**: <br>
+2.Claim status is submitted or approved and edits are no longer allowed <br>
+2.1 Toast shows up saying "no edits allowed" (stays on item info page) <br>
 
 #####[US01.04.01]
 **Use Case Name**: EditClaim <br>
@@ -71,10 +87,6 @@ As a claimant, I want to view an expense claim and its details.
 4. Claimant changes all or some of the claim attributes <br>
 5. Claimant presses done <br>
 6. System updates the claim and returns to the claim page <br>
-
-**Exceptions**: <br>
-2.Claim status is submitted or approved and edits are no longer allowed <br>
-2.1 Toast shows up saying "no edits allowed" (stays on item info page) <br>
 
 #####[US01.05.01]
 **Use Case Name**: DeleteClaim  
@@ -96,6 +108,21 @@ As a claimant, I want to view an expense claim and its details.
 
 #####[US01.06.01]
 As a claimant, I want entered information to be remembered, so that I do not lose data.
+**Use Case Name**: SaveClaim  <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant saves a claim   <br>
+**Trigger**: Claimant chooses the "save claim" option on the Claim page<br>
+**Precondition**: Claimant has navigated to the desired Claim page  <br>
+**Postcondition**: Claim gets saved  <br>
+**Basic Flow**:   <br>
+1.      Claimant chooses the "save Claim" option.    <br>
+2.	System stores data in a file to be saved for later    <br>
+3.	Claimant is taken back to the claim list page  <br> 
+
+**Exceptions**:  <br>
+3.Not all required information filled out  <br>
+3.1.	Prompt them to fill the rest out    <br>
+
 ###Email Claim
 #####[DC02-001]<br>
 **Use Case Name**: EmailClaim  <br>
@@ -113,6 +140,7 @@ As a claimant, I want entered information to be remembered, so that I do not los
 **Exceptions**:  <br>
 3.No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
+
 ###Expense Claims / Tags
 #####[US03.01.01]
 **Use Case Name**: Adding Tag  
@@ -543,4 +571,18 @@ c.	Option = add
 ###Expense Claims / Offline
 US09.01.01
 As a claimant, I want to make and work on expense claims and items while offline, and push application and expense information online once I get connectivity.
- 
+ **Use Case Name**: OfflineClaim  <br>
+**Participating Actors**: Claimaint  <br>
+**Goal**: Making offline claims <br>
+**Trigger**: The claimant has no internet connection and chooses the option to work offline<br>
+**Precondition**: Claimant has no internet<br>
+**Postcondition**: Claim gets internet connection again <br>
+**Basic Flow**:   <br>
+1.      Claimant clicks offline mode button.    <br>
+2.	System toasts confirmation.    <br>
+3.	Claimant clicks online mode button.     <br>
+4.	System saves the information updated when connection back up         <br>
+
+**Exceptions**:  <br>
+1. Claimant has internet connection <br>
+1.1     Toast cannot go to offline mode<br>
