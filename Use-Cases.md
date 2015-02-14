@@ -8,11 +8,12 @@
 **Precondition**: N/A  <br>
 **Postcondition**: The Claimant object is available to other use cases  <br>
 **Basic Flow**:  <br>
-1)	System displays a prompt for the user name   <br>
-2)	User enters user name   <br>
-3)      System displys the number of claims awaiting to be approved and waits for user to choose to manage their own claims, or to go approve waiting claims.  <br>
-4)      User chooses to be a Claimant or an Approver.  <br>
-5)	System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims.  <br>
+1. System displays a prompt for the user name   <br>
+2.	User enters user name   <br>
+3.      System displys the number of claims awaiting to be approved and waits for user to choose to manage their own claims, or to go approve waiting claims.  <br>
+4.      User chooses to be a Claimant or an Approver.  <br>
+5. System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims.  <br>
+
 **Exceptions**: <br>
 2.No account registered with that user name   <br>
 2.1.	Prompt to choose a different user name or create a new account   <br>
@@ -25,9 +26,10 @@
 **Precondition**: None <br>
 **Postcondition**: New Claimant account gets created  <br>
 **Basic Flow**:  <br>
-1)	System opens page with blank field for username    <br>
-2)	Claimant enters email account and clicks enter  <br> 
-3)	System proceeds to claim list page      <br>
+1.	System opens page with blank field for username    <br>
+2.	Claimant enters email account and clicks enter  <br> 
+3.	System proceeds to claim list page  <br>
+
 **Exceptions**:  <br>
 2.E-mail address entered is already in use for another account   <br>
 2.1.Prompt to choose a different email address   <br>
@@ -41,12 +43,13 @@
 **Precondition**: None <br>
 **Postcondition**: The new claim is added to the list of claims on the claim page. <br>
 **Basic Flow**: <br>
-1) System displays details of claims already created <br>
-2) Claimaint selects add claim<br>
-3) System opens page with information about the new claim to fill in <br>
-4) Claimant fills in all or some of the information requested <br>
-5) Claimant presses done <br>
-6) System adds the claim to the list of claims and returns to claim page <br>
+1. System displays details of claims already created <br>
+2. Claimaint selects add claim<br>
+3. System opens page with information about the new claim to fill in <br>
+4. Claimant fills in all or some of the information requested <br>
+5. Claimant presses done <br>
+6. System adds the claim to the list of claims and returns to claim page
+
 **Exceptions**: <br>
 2.Vital claim information missing<br>
 2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
@@ -62,152 +65,117 @@ As a claimant, I want to view an expense claim and its details.
 **Precondition**: Claimant has chosen a claim, is on the claim page, and editing is allowed <br>
 **Postcondition**: The claim's attributes have been updated to match the claimaints changes. <br>
 **Basic Flow**: <br>
-1) System displays details of all claims <br>
-2) Claimaint selects "edit" on certain claim<br>
-3) System opens edit page with the current information about the claim <br>
-4) Claimant changes all or some of the claim attributes <br>
-5) Claimant presses done <br>
-6) System updates the claim and returns to the claim page <br>
+1. System displays details of all claims <br>
+2. Claimaint selects "edit" on certain claim<br>
+3. System opens edit page with the current information about the claim <br>
+4. Claimant changes all or some of the claim attributes <br>
+5. Claimant presses done <br>
+6. System updates the claim and returns to the claim page <br>
+
 **Exceptions**: <br>
-2)Claim status is submitted or approved and edits are no longer allowed <br>
-2.1)Toast shows up saying "no edits allowed" (stays on item info page) <br>
+2.Claim status is submitted or approved and edits are no longer allowed <br>
+2.1 Toast shows up saying "no edits allowed" (stays on item info page) <br>
 
 #####[US01.05.01]
-Use Case Name: DeleteClaim  
-Participating Actors: Claimant  
-Goal: Claimant removes a claim from the list of expense claims   
-Trigger: Claimant chooses the delete claim option  
-Precondition: Claimant selected a claim and changes are allowed to it  
-Postcondition: Claim gets removed from list of expense claims  
-Basic Flow:  
-1)	System displays details of the claim  
-2)	Claimant selects delete claim option  
-3)	System prompts user if they want to delete the claim  
-4)	Claimant confirms deletion  
-5)	System removes the claim from the list of expense items and returns back to the list of expense claims  
-Exceptions:  
-4.	Claimant cancels deletion  
+**Use Case Name**: DeleteClaim  
+**Participating Actors**: Claimant  
+**Goal**: Claimant removes a claim from the list of expense claims   
+**Trigger**: Claimant chooses the delete claim option  
+**Precondition**: Claimant selected a claim and changes are allowed to it  
+**Postcondition**: Claim gets removed from list of expense claims  
+**Basic Flow**:  
+1.System displays details of the claim  
+2.	Claimant selects delete claim option  
+3.	System prompts user if they want to delete the claim  
+4.	Claimant confirms deletion  
+5.	System removes the claim from the list of expense items and returns back to the list of expense claims  
+
+**Exceptions**:  
+4.Claimant cancels deletion  
 4.1.	Return to step 1  
 
 #####[US01.06.01]
 As a claimant, I want entered information to be remembered, so that I do not lose data.
-
-#####[submit-claim-001]
-Use Case Name: SubmitClaim  <br>
-Participating Actors: Claimant  <br>
-Goal: Claimant submits a claim   <br>
-Trigger: Claimant clicks the "submit claim" button on a claim page<br>
-Precondition: Claimant has navigated to the desired claim page<br>
-Postcondition: Claim gets submitted  <br>
-Basic Flow:  <br> 
-1)      Claimant clicks "Submit Claim" Button.    <br>
-2)	System opens page with a blank field for the user name of the Approver   <br>
-3)	Claimant enters Approver user name and clicks enter    <br>
-4)	System adds Claim to Approver's Claims. System changes Claim Status to "Submitted".       <br>
-Exceptions:  <br>
-3.	No account registered with that user name   <br>
-3.1.	Prompt to choose a different user name    <br>
-
-
 ###Reviewing a claim
 #####[reviewing-001]
-Use Case Name: ReviewClaim  <br>
-Participating Actors: Claimant  <br>
-Goal: Claimant can read over approver comments   <br>
-Trigger: Claimant clicks the "See Comment" option on the **claim page** menu <br>
-Precondition: Claimant has navigated to the desired claim page<br>
-Postcondition: N/A  <br>
-Basic Flow:   <br>
-1)      Claimant clicks the "See Comment" option on the claim page menu.    <br>
-2)	System opens page with a filled in field containing the Approver's comments, with  the approver's name on the bottom.    <br>
-
-### Deletions
-##### [delete-001]
-
+**Use Case Name**: ReviewClaim  <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant can read over approver comments   <br>
+**Trigger**: Claimant clicks the "See Comment" option on the claim page menu <br>
+**Precondition**: Claimant has navigated to the desired claim page<br>
+**Postcondition**: N/A  <br>
+**Basic Flow**:   <br>
+1.      Claimant clicks the "See Comment" option on the claim page menu.    <br>
+2.	System opens page with a filled in field containing the Approver's comments, with  the approver's name on the bottom.    <br>
 
 ###Email Claim
 #####[DC02-001]<br>
-Use Case Name: EmailClaim  <br>
-Participating Actors: Claimant  <br>
-Goal: Claimant emails a claim   <br>
-Trigger: Claimant chooses the "email claim" option on the **Claim** page<br>
-Precondition: Claimant has navigated to the desired **Claim page**  <br>
-Postcondition: Claim gets emailed  <br>
-Basic Flow:   <br>
-1)      Claimant chooses the "email Claim" option.    <br>
-2)	System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information.    <br>
-3)	Claimant enters the email address and subject and clicks done   <br> 
-4)	System sends email to the given email adress. System returns to Claim Page. <br>
-Exceptions:  <br>
-3.	No account registered with that user name   <br>
+**Use Case Name**: EmailClaim  <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant emails a claim   <br>
+**Trigger**: Claimant chooses the "email claim" option on the Claim page<br>
+**Precondition**: Claimant has navigated to the desired Claim page  <br>
+**Postcondition**: Claim gets emailed  <br>
+**Basic Flow**:   <br>
+1.      Claimant chooses the "email Claim" option.    <br>
+2.	System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information.    <br>
+3.	Claimant enters the email address and subject and clicks done   <br> 
+4.	System sends email to the given email adress. System returns to Claim Page. <br>
+
+**Exceptions**:  <br>
+3.No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
-
-### Add Receipt Photo
-
-##### [add-receipt-photo-001] Prompt user to pick an camera app
-When clicking on the add photo button, a window pops up and ask user to select an exisiting camera app on the phone. 
-
-##### [add-receipt-photo-002] Re-take photo
-When clicking on the existing recipt photo, ask user if they want to re-take the photo. If the anwser is yes then prompt user to pick a camera app. 
-
-##### [add-receipt-photo-003] ...
-......
-
-> The app is going to be divided into sections. 
-> Each section contains multiple use cases. 
-> Each use case has an id, a name and a description. The id is formatted as [the-name-of-the-section-xxx]
-
-**NOTE: This is just a rough draft. Let me know what you guys think about this format** 
 ###Expense Claims / Tags
 #####[US03.01.01]
-Use Case Name: Adding Tag  
-Participating Actors: Claimant  
-Goal: Claimant creats tags to categorize claim  
-Trigger: Claimant adds Claim  
-Precondition: Claim Existing/In Creation process  
-Postcondition:  Tags are visible on display and can be used for filter  
-Basic Flow:  
-1) System displays prompt to enter Tag  
-2) User enters Tag  
-3) System Checks for existing tag  
-4) If tag not being used, system adds tag to claim  
-5) User is prompted for further addition or return to view  
-Exceptions:  
-2)Tag too long/short  
-2.1)Prompt user to choose a longer/shorter tag  
-2.2)System returns to 2    
-3)Tag Already Exists  
-3.1)Prompt user to choose a different tag  
-3.2)System returns to 2	  
+**Use Case Name**: Adding Tag  
+**Participating Actors**: Claimant  
+**Goal**: Claimant creats tags to categorize claim  
+**Trigger**: Claimant adds Claim  
+**Precondition**: Claim Existing/In Creation process  
+**Postcondition**:  Tags are visible on display and can be used for filter  
+**Basic Flow**:  
+1. System displays prompt to enter Tag  
+2. User enters Tag  
+3. System Checks for existing tag  
+4. If tag not being used, system adds tag to claim  
+5. User is prompted for further addition or return to view  
+
+**Exceptions**:  
+2.Tag too long/short  
+2.1 Prompt user to choose a longer/shorter tag  
+2.2 System returns to 2    
+3 Tag Already Exists  
+3.1 Prompt user to choose a different tag  
+3.2 System returns to 2	  
 
 #####[US03.02.01]
-Use Case Name: Customizing Tags  
-Participating Actors: Claimant  
-Goal: Claimant Edit available tags  
-Trigger: Claimant edits tags  
-Precondition: Existing claim/ claim creation in progress/ exits at least 1 tag  
-Basic Flow:  
-1.	System prompts user with option:  
-2.	User selects option:  
-&nbsp;&nbsp;&nbsp;&nbsp;a.	Option = delete:  
+**Use Case Name**: Customizing Tags  
+**Participating Actors**: Claimant  
+**Goal**: Claimant Edit available tags  
+**Trigger**: Claimant edits tags  
+**Precondition**: Existing claim/ claim creation in progress/ exits at least 1 tag  
+**Basic Flow**:  
+1. System prompts user with option  
+2. User selects option:  
+a.	Option = delete:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System prompts user confirmation  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User confirms  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System deletes tag from system  
-&nbsp;&nbsp;&nbsp;&nbsp;b.	Option = edit  
+b.	Option = edit  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System shows user tag details  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User makes changes  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System promps user for confirmation  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.	User confirms  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vi.	System applies changes/updates tag  
-&nbsp;&nbsp;&nbsp;&nbsp;c.	Option = add  
+c.	Option = add  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	System prompts user with input  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	User fills in required input  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	System creates tag  
 3.	System refreshes and updates to reflect changes  
 
-Exceptions:  
+**Exceptions**:  
 2.c.ii.a)Tag already exists:  
 2.c.ii.a.2)Prompt user to change name/description  
 2.c.ii.a.3)System returns to 2.c.i  
@@ -216,151 +184,157 @@ Exceptions:
 2.c.ii.b.3)System returns to 2.c.i  
 
 #####[US03.03.01]
-use Case name: Filter claim  
-Participating Actors: Claimant    
-Goal: Filter claims by tag    
-Trigger: Input text by user  
-precondition: Existing claims in view  
-Postcondition: Only matching claims in view  
-Basic flow:    
+**Use Case name**: Filter claim  
+**Participating Actors**: Claimant    
+**Goal**: Filter claims by tag    
+**Trigger**: Input text by user  
+**Precondition**: Existing claims in view  
+**Postcondition**: Only matching claims in view  
+**Basic flow**:    
 1. User inputs tag  
 2. System updates view   
 3. user selects desired claim  
 4. view and input reset to default values:  
 
-Exceptions:  
-1. Tag does not exist:  
-    1.1 Show empty view 
+**Exceptions**:  
+1.Tag does not exist:    
+1.1 Show empty view 
 
 
 ###Expense Items / Overall
 #####[US04.01.01]
-Use Case Name: NewExpenseItem   
-Participating Actors: Claimaint   
-Goal: Claimant creates a new expense item for a claim   
-Trigger: Claimaint chooses Add Item from the Claim page  
-Precondition: The claimant has chosen a claim and is on the claim page.   
-Postcondition:The new expense item is added to the expense items of that particular claim.   
-Basic Flow:  
-1) System displays details of claim  
-2) Claimaint selects add item  
-3) System opens page with information about the new item to fill in  
-4) Claimant fills in all or some of the information requested  
-5) Claimant presses done   
-6) System adds the item to the claim's expense items and returns to claim info page  
-Exceptions:   
-2) Claim status is submitted or approved and edits are no longer allowed  
-2.1)Toast shows up saying "no edits allowed" (stays on claim info page)   
+**Use Case Name**: NewExpenseItem   
+**Participating Actors**: Claimaint   
+**Goal**: Claimant creates a new expense item for a claim   
+**Trigger**: Claimaint chooses Add Item from the Claim page  
+**Precondition**: The claimant has chosen a claim and is on the claim page.   
+**Postcondition**:The new expense item is added to the expense items of that particular claim.   
+**Basic Flow**:  
+1. System displays details of claim  
+2. Claimaint selects add item  
+3. System opens page with information about the new item to fill in  
+4. Claimant fills in all or some of the information requested  
+5. Claimant presses done   
+6. System adds the item to the claim's expense items and returns to claim info page  
+
+**Exceptions**:   
+2.Claim status is submitted or approved and edits are no longer allowed  
+2.1 Toast shows up saying "no edits allowed" (stays on claim info page)   
 
 #####[US04.02.01]  
-Use Case Name: ExpenseItemCategorySelection  
-Participating Actors: Claimant   
-Goal: Claimaint is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
-Trigger: Claimaint selects the category option for an expense item  
-Precondition:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
-Postcondition: The category of the expense item is now the category that the claimant selected from the possible choices  
-Basic Flow:   
-1) claimaint selects the category option  
-2) system prompts claimant to choose a category from a spinner  
-3) claimant selects category  
-4) system shows the selected category in the view for category  
-Exceptions:   
+**Use Case Name**: ExpenseItemCategorySelection  
+**Participating Actors**: Claimant   
+**Goal**: Claimaint is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
+**Trigger**: Claimaint selects the category option for an expense item  
+**Precondition**:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
+**Postcondition**: The category of the expense item is now the category that the claimant selected from the possible choices  
+**Basic Flow**:   
+1. claimaint selects the category option  
+2. system prompts claimant to choose a category from a spinner  
+3. claimant selects category  
+4. system shows the selected category in the view for category  
+
+**Exceptions**:   
 3) claimaint does not choose anything from the spinner  
 3.1) system stops showing spinner  
 3.2) category view does not change from what it was previously  
 
 #####[US04.03.01] 
-Use Case Name: ExpenseItemCurrencySelection  
-Participating Actors: Claimant   
-Goal: Claimaint is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
-Trigger: Claimaint selects the currency option for an expense item  
-Precondition:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
-Postcondition: The currency of the expense item is now the currency that the claimant selected from the possible choices  
-Basic Flow:   
-1) claimaint selects the currency option  
-2) system prompts claimant to choose a currency from a spinner  
-3) claimant selects currency  
-4) system shows the selected currency in the view for currency  
-Exceptions:   
+**Use Case Name**: ExpenseItemCurrencySelection  
+**Participating Actors**: Claimant   
+**Goal**: Claimaint is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
+**Trigger**: Claimaint selects the currency option for an expense item  
+**Precondition**:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
+**Postcondition**: The currency of the expense item is now the currency that the claimant selected from the possible choices  
+**Basic Flow**:   
+1. claimaint selects the currency option  
+2. system prompts claimant to choose a currency from a spinner  
+3. claimant selects currency  
+4. system shows the selected currency in the view for currency  
+
+**Exceptions**:   
 3) claimaint does not choose anything from the spinner  
 3.1) system stops showing spinner  
 3.2) currency view does not change from what it was previously  
 
 #####[US04.04.01]
-Use Case Name: ExpenseItemFlag  
-Participating Actors: Claimant   
-Goal: Claimaint flags an expense item as incomplete  
-Trigger: Claimaint presses the flag button on the item page  
-Precondition: Claimaint has selected an expense item from a claim and is viewing the item page  
-Postcondition: The expense item has a flag  
-Basic Flow:   
-1) Claimaint presses the flag button  
-2) System updates flag to pressed position - item is flagged (flag is now red)  
-Exceptions:   
+**Use Case Name**: ExpenseItemFlag  
+**Participating Actors**: Claimant   
+**Goal**: Claimaint flags an expense item as incomplete  
+**Trigger**: Claimaint presses the flag button on the item page  
+**Precondition**: Claimaint has selected an expense item from a claim and is viewing the item page  
+**Postcondition**: The expense item has a flag  
+**Basic Flow**:   
+1. Claimaint presses the flag button  
+2. System updates flag to pressed position - item is flagged (flag is now red)  
+
+**Exceptions**:   
 2) flag is already in pressed position  
 2.1) system updates item to unflagged instead of flagged (flag is no longer red)  
 
 #####[US04.05.01] 
-Use Case Name: ExpenseItemView    
-Participating Actors: Claimant     
-Goal: Claimaint can see the details of an expense item  
-Trigger: Claimaint presses the expense item in the expense items for a claim  
-Precondition: Claimaint has selected a claim and is viewing the claim page  
-Postcondition: N/A  
-Basic Flow:   
-1) System goes to item page after trigger   
-2)System has the information of an expense item listed on that page  
-Exceptions: None   
+**Use Case Name**: ExpenseItemView    
+**Participating Actors**: Claimant     
+**Goal**: Claimaint can see the details of an expense item  
+**Trigger**: Claimaint presses the expense item in the expense items for a claim  
+**Precondition**: Claimaint has selected a claim and is viewing the claim page  
+**Postcondition**: N/A  
+**Basic Flow**:   
+1. System goes to item page after trigger   
+2. System has the information of an expense item listed on that page  
 
 #####[US04.06.01]     
-Use Case Name: EditExpenseItem  
-Participating Actors: Claimaint   
-Goal: Claimant updates any fields associated with an item of a claim.   
-Trigger:Claimant chooses the edit option from the item page.  
-Precondition: Claimant has chosen a claim and an item in that claim and is on the item page   
-Postcondition: The expense item's attributes have been updated to match the claimaints changes.   
-Basic Flow:  
-1) System displays details of expense item   
-2) Claimaint selects "edit"   
-3) System opens edit page with the current information about the item   
-4) Claimant changes all or some of the item attributes   
-5) Claimant presses done   
-6) System updates the item and returns to the item page   
-Exceptions:  
+**Use Case Name**: EditExpenseItem  
+**Participating Actors**: Claimaint   
+**Goal**: Claimant updates any fields associated with an item of a claim.   
+**Trigger**:Claimant chooses the edit option from the item page.  
+**Precondition**: Claimant has chosen a claim and an item in that claim and is on the item page   
+**Postcondition**: The expense item's attributes have been updated to match the claimaints changes.   
+**Basic Flow**:  
+1. System displays details of expense item   
+2. Claimaint selects "edit"   
+3. System opens edit page with the current information about the item   
+4. Claimant changes all or some of the item attributes   
+5. Claimant presses done   
+6. System updates the item and returns to the item page   
+
+**Exceptions**:  
 2)Claim status is submitted or approved and edits are no longer allowed  
 2.1)Toast shows up saying "no edits allowed" (stays on item info page)  
 
 #####[US04.07.01]  
-Use Case Name: DeleteExpenseItem  
-Participating Actors: Claimant  
-Goal: Claimant removes an expense item from a claim  
-Trigger: Claimant chooses the delete expense item option  
-Precondition: Claimant selected an expense item and changes are allowed to the claim it belongs to  
-Postcondition: Expense item gets removed from the list of expense items of the claim it belongs to  
-Basic Flow:  
-1)	System displays details of the expense item  
-2)	Claimant selects delete expense item option  
-3)	System prompts user if they want to delete the expense item  
-4)	Claimant confirms deletion  
-5)	System removes the expense item from the list of expense items of the claim it belongs to and returns back to display of claim details  
-Exceptions:   
-4.	Claimant cancels deletion  
+**Use Case Name**: DeleteExpenseItem  
+**Participating Actors**: Claimant  
+**Goal**: Claimant removes an expense item from a claim  
+**Trigger**: Claimant chooses the delete expense item option  
+**Precondition**: Claimant selected an expense item and changes are allowed to the claim it belongs to  
+**Postcondition**: Expense item gets removed from the list of expense items of the claim it belongs to  
+**Basic Flow**:  
+1.	System displays details of the expense item  
+2.	Claimant selects delete expense item option  
+3.	System prompts user if they want to delete the expense item  
+4.	Claimant confirms deletion  
+5.	System removes the expense item from the list of expense items of the claim it belongs to and returns back to display of claim details  
+
+**Exceptions**:   
+4.Claimant cancels deletion  
 4.1.	Return to step 1  
 
 #####[US04.08.01] 
-Use Case Name: ExpenseItemMinimalNavigation   
-Participating Actors: Claimant   
-Goal: Claimaint enters an expense item in minimal (2-4) pages  
-Trigger: Claimaint presses the new expense item button in a claim page  
-Precondition: Claimaint has selected a claim and is viewing the claim page  
-Postcondition: new expense item is added to the claim  
-Basic Flow:    
-1) System shows the necessary info for a new expense item on new page  
-2) Claimant fills in the any or all  of the expense item info  
-3) System prompts user with spinner for category, date, and currency when pressed - not leaving the page  
-4) Claimaint selects done  
-5) System takes claimant to claim page  
-Exceptions:  
+**Use Case Name**: ExpenseItemMinimalNavigation   
+**Participating Actors**: Claimant   
+**Goal**: Claimaint enters an expense item in minimal (2-4) pages  
+**Trigger**: Claimaint presses the new expense item button in a claim page  
+**Precondition**: Claimaint has selected a claim and is viewing the claim page  
+**Postcondition**: new expense item is added to the claim  
+**Basic Flow**:    
+1. System shows the necessary info for a new expense item on new page  
+2. Claimant fills in the any or all  of the expense item info  
+3. System prompts user with spinner for category, date, and currency when pressed - not leaving the page  
+4. Claimaint selects done  
+5. System takes claimant to claim page  
+
+**Exceptions**:  
 1) Expense item has a not editable status  
 1.1) Toast tells claimant no edits  
 1.2) System stays on claim page  
@@ -376,13 +350,14 @@ Exceptions:
 **Precondition**: Claimaint has selected a expense item and is currently viewing (or creating) the expense item   
 **Postcondition**: A photo of the receipt is taken, and shown inside the expense item page  
 **Basic Flow**:
-- User click on an empty ImageButton.
-- User is asked to select a camera app
-- User takes a photo using the selected camera app
-- User click accept, and the photo shows up on the expnese item page 
+1. User click on an empty ImageButton.
+2. User is asked to select a camera app
+3. User takes a photo using the selected camera app
+4. User click accept, and the photo shows up on the expnese item page 
 
-**Exceptions**:
-- No image is returned from the camera app
+**Exceptions**:  
+4.No image is returned from the camera app
+4.1 System returns to 2
 
 #####[US06.02.01] 
 **Use Case Name**: Viewing photograph of a receipt  
@@ -392,11 +367,12 @@ Exceptions:
 **Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
 **Postcondition**: A maximized receipt photo is shown on the screen   
 **Basic Flow**:
-- User click on an ImageButton loaded with an exisiting receipt photo
-- User is sent to another activity, and a maximized receipt photo is shown on the screen 
+1. User click on an ImageButton loaded with an exisiting receipt photo
+2. User is sent to another activity, and a maximized receipt photo is shown on the screen 
 
-**Exceptions**:
-- No image is sent to the ViewingPhotoActivity
+**Exceptions**:  
+2.No image is sent to the ViewingPhotoActivity  
+2.1 System prints error message
 
 #####[US06.03.01]
 **Use Case Name**: Retaking photograph of a receipt  
@@ -406,12 +382,9 @@ Exceptions:
 **Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
 **Postcondition**: The exisiting photo is removed. Re-assign the ImageButton's onclick listener from viewing photo to taking photo  
 **Basic Flow**:
-- User click on the re-take photo button
-- The exisiting photo is deleted
-- User click on the ImageButton to start the camera
-
-**Exceptions**:
-- None
+1. User click on the re-take photo button
+2. The exisiting photo is deleted
+3. User click on the ImageButton to start the camera
 
 #####[US06.04.01]
 **Use Case Name**: Limiting image file size  
@@ -420,180 +393,164 @@ Exceptions:
 **Trigger**: When a photo is returned from the camera     
 **Precondition**: A photo is taken with the camera    
 **Postcondition**: Accept the photo if it's size is under 65536 bytes otherwise reject the photo and promot an error message  
-**Basic Flow**:
-- User click accept photo inside camera app
-- Check photo size 
-- Delete the photo and show error message if the photo's size is over 65536 bytes
+**Basic Flow**:  
+1. User clicks accept photo inside camera app
+2. Check photo size 
+3. Delete the photo and show error message if the photo's size is over 65536 bytes
 
-
-**Exceptions**:
-- No image is returned from the camera app (a null point) 
+**Exceptions**:  
+1.No image is returned from the camera app (a null point) 
 
 
 ###Expense Claims / Statuses
-#####[US07.01.01] - Submission of claim, allowing no edits thereafter 
-Use Case Name: SubmitStatus  
-Participating Actors: Claimant   
-Goal: Claimaint submits a claim  
-Trigger: Claimaint chooses the submit claim option  
-Precondition: Claimaint has selected a claim (not in submitted status) and is viewing the claim page  
-Postcondition: Selected claim's status is set to "Submitted"   
-Basic Flow:    
-1) System displays details of the claim  
-2) Claimant selects the submit claim option  
-3) System updates the claim in the list of expense items and returns back to the list of expense claims  
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A  
+#####[US07.01.01]
+**Use Case Name**: SubmitStatus  
+**Participating Actors**: Claimant   
+**Goal**: Claimant submits a claim  
+**Trigger**: Claimant chooses the submit claim option  
+**Precondition**: Claimant has selected a claim (not in submitted status) and is viewing the claim page  
+**Postcondition**: Selected claim's status is set to "Submitted"   
+**Basic Flow**:    
+1. System displays details of the claim  
+2. Claimant selects the submit claim option  
+3. System updates the claim in the list of expense items and returns back to the list of expense claims, and adds claim to an approver's claim list.
 
-#####[US07.02.01] - Visual warning of missing values
-Use Case Name: IncompleteClaimPrompt  
-Participating Actors: Claimant   
-Goal: Claimaint submits a claim  
-Trigger: Claimaint chooses the submit claim option  
-Precondition: Claimaint has selected a claim (not in "Submitted" or "Approved" status) and is viewing the claim page with some of the field values missing  
-Postcondition: Prompt is shown
-Basic Flow:    
-1) System displays details of the claim with missing field values  
-2) Claimant selects the submit option  
-3) System prompts Claimant that there are missing field values  
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A  
+#####[US07.02.01]
+**Use Case Name**: IncompleteClaimPrompt  
+**Participating Actors**: Claimant   
+**Goal**: Claimaint submits a claim  
+**Trigger**: Claimaint chooses the submit claim option  
+**Precondition**: Claimaint has selected a claim (not in "Submitted" or "Approved" status) and is viewing the claim page with some of the field values missing  
+**Postcondition**: Prompt is shown
+**Basic Flow**:    
+1. System displays details of the claim with missing field values  
+2. Claimant selects the submit option  
+3. System prompts Claimant that there are missing field values  
 
-#####[US07.03.01] - Returning a claim, allowing edits thereafter
-Use Case Name: ReturnedStatus  
-Participating Actors: Claimant   
-Goal: Claimaint edits a returned claim  
-Trigger: Claimaint selects edit option   
-Precondition: Claimaint is viewing the claim page, and selected claim is in "Returned" status  
-Postcondition: Selected claim is updated 
-Basic Flow:    
-1) System displays details of the claim  
-2) Claimant edits field values and selects save option  
-3) System updates the claim in the list of expense items and returns back to the list of expense claims   
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A  
+#####[US07.03.01]
+**Use Case Name**: ReturnedStatus  
+**Participating Actors**: Claimant   
+**Goal**: Claimaint edits a returned claim  
+**Trigger**: Claimaint selects edit option   
+**Precondition**: Claimaint is viewing the claim page, and selected claim is in "Returned" status  
+**Postcondition**: Selected claim is updated 
+**Basic Flow**:    
+1. System displays details of the claim  
+2. Claimant edits field values and selects save option  
+3. System updates the claim in the list of expense items and returns back to the list of expense claims   
 
 #####[US07.04.01] - Approving a claim, allowing no edits thereafter
-Use Case Name: ApprovedStatus  
-Participating Actors: Approver   
-Goal: Claimant views a approved claim which he can't edit    
-Trigger: Claimaint selects edit option  
-Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status  
-Postcondition: N/A  
-Basic Flow:    
-1) System displays details of the claim  
-2) Claimant tries to select edit option  
-3) System prompts user that editing is unavailable   
+**Use Case Name**: ApprovedStatus  
+**Participating Actors**: Approver   
+**Goal**: Claimant views a approved claim which he can't edit    
+**Trigger**: Claimaint selects edit option  
+**Precondition**: Claimaint is viewing the claim page and selected claim is in "Approved" status  
+**Postcondition**: N/A  
+**Basic Flow**:    
+1. System displays details of the claim  
+2. Claimant tries to select edit option  
+3. System prompts user that editing is unavailable   
 
 #####[US07.05.01]
-Use Case Name: ApproverComments  
-Participating Actors: Claimant   
-Goal: Claimaint views the approver and their comments of a claim in "Approved" status  
-Trigger: Claimaint selects show approver and comment option  
-Precondition: Claimaint is viewing the claim page and selected claim is in "Approved" status  
-Postcondition: Claim approver and their comments are obtained  
-Basic Flow:    
-1) System displays details of the claim  
-2) Claimant selects the show approver and comment option  
-3) System outputs approver info and comment to the Claimant   
+**Use Case Name**: ApproverComments  
+**Participating Actors**: Claimant   
+**Goal**: Claimaint views the approver and their comments of a claim in "Approved" status  
+**Trigger**: Claimaint selects show approver and comment option  
+**Precondition**: Claimaint is viewing the claim page and selected claim is in "Approved" status  
+**Postcondition**: Claim approver and their comments are obtained  
+**Basic Flow**:    
+1. System displays details of the claim  
+2. Claimant selects the show approver and comment option  
+3. System outputs approver info and comment to the Claimant   
 
 ###Expense Claims / Approval
 #####[US08.01.01, US08.02.01, US08.04.01]
-Use Case Name: OpenApprovingClaim<br>
-Participating Actors: Approverbr>
-Goal: Approver open a claim page<br>
-Trigger: Approver clicks on a Claim from the Claim List<br>
-Precondition: Approver has chosen to view the Approver's Claims
-Postcondition: N/A
-Basic Flow:<br>
-1)      Claimant clicks a Claim from the Claim Page <br>
-2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
+**Use Case Name**: OpenApprovingClaim<br>
+**Participating Actors**: Approver <br>
+**Goal**: Approver open a claim page<br>
+**Trigger**: Approver clicks on a Claim from the Claim List<br>
+**Precondition**: Approver has chosen to view the Approver's Claims <br>
+**Postcondition**: N/A <br>
+**Basic Flow**:<br>
+1.      Claimant clicks a Claim from the Claim Page <br>
+2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
 
 #####[US08.03.01]
-Use Case Name: OpenApprovingItem<br>
-Participating Actors: Approverbr>
-Goal: Approver open an Item page<br>
-Trigger: Approver clicks on a Item from the Claim Page<br>
-Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
-Postcondition: N/A <br>
-Basic Flow:<br>
-1)      Claimant clicks a Claim from the Claim Page <br>
-2)	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
+**Use Case Name**: OpenApprovingItem<br>
+**Participating Actors**: Approver<br>
+**Goal**: Approver open an Item page<br>
+**Trigger**: Approver clicks on a Item from the Claim Page<br>
+**Precondition**: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
+**Postcondition**: N/A <br>
+**Basic Flow**:<br>
+1.      Claimant clicks a Claim from the Claim Page <br>
+2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
 
-US08.05.01
-Use Case Name: OpenPhotoItem<br>
-Participating Actors: Approverbr>
-Goal: Approver opens photo<br>
-Trigger: Approver clicks on a Item from the Claim Page<br>
-Precondition: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
-Postcondition: N/A <br>
-Basic Flow:<br>
-1)      Approver clicks a Item from the Claim Page <br>
-2)	System opens Item Page with all the summary info of the expense item.<br>
-3)      Approver click on the photo. <br>
-4)      System opens page with the enlarged photo.
+#####[US08.05.01]
+**Use Case Name**: OpenPhotoItem  <br>
+**Participating Actors**: Approver  <br>
+**Goal**: Approver opens photo <br>
+**Trigger**: Approver clicks on a Item from the Claim Page<br>
+**Precondition**: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
+**Postcondition**: N/A <br>
+**Basic Flow**:<br>
+1.      Approver clicks a Item from the Claim Page <br>
+2.	    System opens Item Page with all the summary info of the expense item.<br>
+3.      Approver click on the photo. <br>
+4.      System opens page with the enlarged photo.
 
 #####[US08.06.01]
-Use Case Name: AddComment<br>
-Participating Actors: Claimantbr>
-Goal: Approver adds a comment<br>
-Trigger: Approver clicks the "Add Comment" button on the **claim page**<br>
-Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets a comment<br>
-Basic Flow:<br>
-1)      Claimant clicks "Add Comment" button on the claim page. <br>
-2)	System opens page with a filled in field containing the Approver's user name and an editable field containing any existing comments.<br>
-3)	Approver modifies comments and clicks done.<br>
-4)	System adds comment to Claim.<br>
+**Use Case Name**: AddComment<br>
+**Participating Actors**: Claimant<br>
+**Goal**: Approver adds a comment<br>
+**Trigger**: Approver clicks the "Add Comment" button on the claim page<br>
+**Precondition**: Approver has navigated to the desired claim page<br>
+**Postcondition**: Claim gets a comment<br>
+**Basic Flow**:<br>
+1.      Claimant clicks "Add Comment" button on the claim page. <br>
+2.	System opens page with a filled in field containing the Approver's user name and an editable field containing any existing comments.<br>
+3.	Approver modifies comments and clicks done.<br>
+4.	System adds comment to Claim.<br>
 
-#####[US08.07.01]<br>
-Use Case Name: ReturnClaim<br>
-Participating Actors: Approver<br>
-Goal: Returning a claim <br>
-Trigger: Approver clicks the "return claim" button on a claim page<br>
-Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets Returned<br>
-Basic Flow:<br>
-1)      Approver clicks "Return Claim" Button.<br> 
-2)	System opens a confirmation box.<br>
-3)	Approver clicks confirm.<br> 
-4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Returned". System adds Approver user name to the list of approvers.<br>
-Exceptions:<br>
-1.      Approver is also Claimant
-1.1     Error Message, cannot approve own claim
+#####[US08.07.01]
+**Use Case Name**: ReturnClaim<br>
+**Participating Actors**: Approver<br>
+**Goal**: Returning a claim <br>
+**Trigger**: Approver clicks the "return claim" button on a claim page<br>
+**Precondition**: Approver has navigated to the desired claim page<br>
+**Postcondition**: Claim gets Returned<br>
+**Basic Flow**:<br>
+1.  Approver clicks "Return Claim" Button.<br> 
+2.	System opens a confirmation box.<br>
+3.	Approver clicks confirm.<br> 
+4.	System returns Claim to Claimant's Claims. System changes Claim Status to "Returned". System adds Approver user name to the list of approvers.<br>
+
+**Exceptions**:<br>
+1.Approver is also Claimant <br>
+1.1     Error Message, cannot approve own claim <br>
 1.2     System returns to Claim Page
-3.	User Clicks cancel<br>
+3.User Clicks cancel<br>
 3.1.	System returns to Claim Page<br>
 
 #####[US08.08.01,US08.09.01]
-Use Case Name: ApproveClaim  <br>
-Participating Actors: Approver  <br>
-Goal: Approving a claim   <br>
-Trigger: Approver clicks the "approve claim" button on a claim page<br>
-Precondition: Approver has navigated to the desired claim page<br>
-Postcondition: Claim gets Approved  <br>
-Basic Flow:   <br>
-1)      Approver clicks "Approve Claim" Button.    <br>
-2)	System opens a confirmation box.    <br>
-3)	Approver clicks confirm.     <br>
-4)	System returns Claim to Claimant's Claims. System changes Claim Status to "Approved". System adds Approver user name to the list of approvers.         <br>
-Exceptions:  <br>
-1.      Approver is also Claimant
-1.1     Error Message, cannot approve own claim
-1.2     System returns to Claim Page
-3.	User Clicks cancel   <br>
-3.1.	System returns to Claim Page   <br>
+**Use Case Name**: ApproveClaim  <br>
+**Participating Actors**: Approver  <br>
+**Goal**: Approving a claim   <br>
+**Trigger**: Approver clicks the "approve claim" button on a claim page<br>
+**Precondition**: Approver has navigated to the desired claim page<br>
+**Postcondition**: Claim gets Approved  <br>
+**Basic Flow**:   <br>
+1.      Approver clicks "Approve Claim" Button.    <br>
+2.	System opens a confirmation box.    <br>
+3.	Approver clicks confirm.     <br>
+4.	System returns Claim to Claimant's Claims. System changes Claim Status to "Approved". System adds Approver user name to the list of approvers.         <br>
 
-As an approver, I want to ensure I cannot return or approve an expense claim for which I am the claimant.
+**Exceptions**:  <br>
+1.Approver is also Claimant <br>
+1.1     Error Message, cannot approve own claim<br>
+1.2     System returns to Claim Page<br>
+3.User Clicks cancel   <br>
+3.1.	System returns to Claim Page   <br>
 
 ###Expense Claims / Offline
 US09.01.01
