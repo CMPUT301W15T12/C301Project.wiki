@@ -1,101 +1,96 @@
 #Use Case List
 ###Login
 #####[DC01.01]<br>
-Use Case Name: Login <br>
-Participating Actors: Claimant  <br>
-Goal: Claimant logs in to previously created account   <br>
-Trigger: Claimant opens the app  <br>
-Precondition: N/A  <br>
-Postcondition: The Claimant object is available to other use cases  <br>
-Basic Flow:  <br>
+**Use Case Name**: Login <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant logs in to previously created account   <br>
+**Trigger**: Claimant opens the app  <br>
+**Precondition**: N/A  <br>
+**Postcondition**: The Claimant object is available to other use cases  <br>
+**Basic Flow**:  <br>
 1)	System displays a prompt for the user name   <br>
 2)	User enters user name   <br>
 3)      System displys the number of claims awaiting to be approved and waits for user to choose to manage their own claims, or to go approve waiting claims.  <br>
 4)      User chooses to be a Claimant or an Approver.  <br>
 5)	System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims.  <br>
-Exceptions:  <br>
-2.	No account registered with that user name   <br>
+**Exceptions**: <br>
+2.No account registered with that user name   <br>
 2.1.	Prompt to choose a different user name or create a new account   <br>
 
 #####[DC01.02]
-Use Case Name: AddAccount  <br>
-Participating Actors: Claimant  <br>
-Goal: Claimant creates a new account   <br>
-Trigger: Claimant clicks the "create account" button  <br>
-Precondition: None <br>
-Postcondition: New Claimant account gets created  <br>
-Basic Flow:  <br>
+**Use Case Name**: AddAccount  <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant creates a new account   <br>
+**Trigger**: Claimant clicks the "create account" button  <br>
+**Precondition**: None <br>
+**Postcondition**: New Claimant account gets created  <br>
+**Basic Flow**:  <br>
 1)	System opens page with blank field for username    <br>
 2)	Claimant enters email account and clicks enter  <br> 
 3)	System proceeds to claim list page      <br>
-Exceptions:  <br>
-2.	E-mail address entered is already in use for another account   <br>
-2.1.	Prompt to choose a different email address   <br>
+**Exceptions**:  <br>
+2.E-mail address entered is already in use for another account   <br>
+2.1.Prompt to choose a different email address   <br>
 
 ###Expense Claims / Overall
-US01.01.01
-As a claimant, I want make an expense claim that records my name, a starting date of travel, and an ending date of travel.
-
-US01.02.01
-As a claimant, I want an expense claim to record one or more destinations of travel and an associated reason for travel to each destination.
-
-US01.03.01
-As a claimant, I want to view an expense claim and its details.
-
-US01.04.01
-As a claimant, I want to edit an expense claim while changes are allowed.
-
-US01.05.01
-As a claimant, I want to delete an expense claim while changes are allowed.
-
-US01.06.01
-As a claimant, I want entered information to be remembered, so that I do not lose data.
-
-#####[adding-001]
-Use Case Name: NewClaim <br>
-Participating Actors: Claimant <br>
-Goal: Claimant creates a new claim <br>
-Trigger: Claimaint chooses Add claim from the Claim page <br>
-Precondition: None <br>
-Postcondition: The new claim is added to the list of claims on the claim page. <br>
-Basic Flow: <br>
+#####[US01.01.01,US01.02.01]
+**Use Case Name**: NewClaim <br>
+**Participating Actors**: Claimant <br>
+**Goal**: Claimant creates a new claim <br>
+**Trigger**: Claimaint chooses Add claim from the Claim page <br>
+**Precondition**: None <br>
+**Postcondition**: The new claim is added to the list of claims on the claim page. <br>
+**Basic Flow**: <br>
 1) System displays details of claims already created <br>
 2) Claimaint selects add claim<br>
 3) System opens page with information about the new claim to fill in <br>
 4) Claimant fills in all or some of the information requested <br>
 5) Claimant presses done <br>
 6) System adds the claim to the list of claims and returns to claim page <br>
-Exceptions: <br>
-2. Vital claim information missing<br>
+**Exceptions**: <br>
+2.Vital claim information missing<br>
 2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
-Qualities: N/A <br>
-Includes: N/A <br>
-Extends: N/A <br>
-Notes: N/A <br>
-Open Issues: N/A <p>
 
-#####[editing-001]
-Use Case Name: EditClaim <br>
-Participating Actors: Claimant <br>
-Goal: Claimant updates any fields associated with a claim. <br>
-Trigger:Claimant chooses the edit option from the claim page. <br>
-Precondition: Claimant has chosen a claim and is on the claim page <br>
-Postcondition: The claim's attributes have been updated to match the claimaints changes. <br>
-Basic Flow: <br>
+#####[US01.03.01]
+As a claimant, I want to view an expense claim and its details.
+
+#####[US01.04.01]
+**Use Case Name**: EditClaim <br>
+**Participating Actors**: Claimant <br>
+**Goal**: Claimant updates any fields associated with a claim. <br>
+**Trigger**:Claimant chooses the edit option from the claim page. <br>
+**Precondition**: Claimant has chosen a claim, is on the claim page, and editing is allowed <br>
+**Postcondition**: The claim's attributes have been updated to match the claimaints changes. <br>
+**Basic Flow**: <br>
 1) System displays details of all claims <br>
 2) Claimaint selects "edit" on certain claim<br>
 3) System opens edit page with the current information about the claim <br>
 4) Claimant changes all or some of the claim attributes <br>
 5) Claimant presses done <br>
 6) System updates the claim and returns to the claim page <br>
-Exceptions: <br>
+**Exceptions**: <br>
 2)Claim status is submitted or approved and edits are no longer allowed <br>
 2.1)Toast shows up saying "no edits allowed" (stays on item info page) <br>
-Qualities: N/A <br>
-Includes: N/A <br>
-Extends: N/A <br>
-Notes: N/A <br>
-Open Issues: N/A <br>
+
+#####[US01.05.01]
+Use Case Name: DeleteClaim  
+Participating Actors: Claimant  
+Goal: Claimant removes a claim from the list of expense claims   
+Trigger: Claimant chooses the delete claim option  
+Precondition: Claimant selected a claim and changes are allowed to it  
+Postcondition: Claim gets removed from list of expense claims  
+Basic Flow:  
+1)	System displays details of the claim  
+2)	Claimant selects delete claim option  
+3)	System prompts user if they want to delete the claim  
+4)	Claimant confirms deletion  
+5)	System removes the claim from the list of expense items and returns back to the list of expense claims  
+Exceptions:  
+4.	Claimant cancels deletion  
+4.1.	Return to step 1  
+
+#####[US01.06.01]
+As a claimant, I want entered information to be remembered, so that I do not lose data.
 
 #####[submit-claim-001]
 Use Case Name: SubmitClaim  <br>
@@ -106,7 +101,7 @@ Precondition: Claimant has navigated to the desired claim page<br>
 Postcondition: Claim gets submitted  <br>
 Basic Flow:  <br> 
 1)      Claimant clicks "Submit Claim" Button.    <br>
-2)	System opens page with a blank field for the user name of the Approver   <br> 
+2)	System opens page with a blank field for the user name of the Approver   <br>
 3)	Claimant enters Approver user name and clicks enter    <br>
 4)	System adds Claim to Approver's Claims. System changes Claim Status to "Submitted".       <br>
 Exceptions:  <br>
@@ -128,26 +123,7 @@ Basic Flow:   <br>
 
 ### Deletions
 ##### [delete-001]
-Use Case Name: DeleteClaim  
-Participating Actors: Claimant  
-Goal: Claimant removes a claim from the list of expense claims   
-Trigger: Claimant chooses the delete claim option  
-Precondition: Claimant selected a claim and changes are allowed to it  
-Postcondition: Claim gets removed from list of expense claims  
-Basic Flow:  
-1)	System displays details of the claim  
-2)	Claimant selects delete claim option  
-3)	System prompts user if they want to delete the claim  
-4)	Claimant confirms deletion  
-5)	System removes the claim from the list of expense items and returns back to the list of expense claims  
-Exceptions:  
-4.	Claimant cancels deletion  
-4.1.	Return to step 1  
-Qualities: N/A  
-Includes: N/A  
-Extends: N/A  
-Notes: N/A  
-Open Issues: N/A 
+
 
 ###Email Claim
 #####[DC02-001]<br>
