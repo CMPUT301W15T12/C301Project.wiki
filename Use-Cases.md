@@ -486,7 +486,7 @@ c.	Option = add
 **Goal**: Approver open a claim page<br>
 **Trigger**: Approver clicks on a Claim from the Claim List<br>
 **Precondition**: Approver has chosen to view the Approver's Claims <br>
-**Postcondition**: N/A <br>
+**Postcondition**: System opens Claim page <br>
 **Basic Flow**:<br>
 1.      Claimant clicks a Claim from the Claim Page <br>
 2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
@@ -497,7 +497,7 @@ c.	Option = add
 **Goal**: Approver open an Item page<br>
 **Trigger**: Approver clicks on a Item from the Claim Page<br>
 **Precondition**: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
-**Postcondition**: N/A <br>
+**Postcondition**: System opens Item Page <br>
 **Basic Flow**:<br>
 1.      Claimant clicks a Claim from the Claim Page <br>
 2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
@@ -553,7 +553,7 @@ c.	Option = add
 **Participating Actors**: Approver  <br>
 **Goal**: Approving a claim   <br>
 **Trigger**: Approver clicks the "approve claim" button on a claim page<br>
-**Precondition**: Approver has navigated to the desired claim page<br>
+**Precondition**: Approver has navigated to the desired claim page and Approver is not the Claimant<br>
 **Postcondition**: Claim gets Approved  <br>
 **Basic Flow**:   <br>
 1.      Approver clicks "Approve Claim" Button.    <br>
@@ -562,9 +562,6 @@ c.	Option = add
 4.	System returns Claim to Claimant's Claims. System changes Claim Status to "Approved". System adds Approver user name to the list of approvers.         <br>
 
 **Exceptions**:  <br>
-1.Approver is also Claimant <br>
-1.1     Error Message, cannot approve own claim<br>
-1.2     System returns to Claim Page<br>
 3.User Clicks cancel   <br>
 3.1.	System returns to Claim Page   <br>
 
@@ -575,7 +572,7 @@ US09.01.01
 **Goal**: Making offline claims <br>
 **Trigger**: The claimant has no internet connection and chooses the option to work offline<br>
 **Precondition**: Claimant has no internet<br>
-**Postcondition**: Claim gets internet connection again <br>
+**Postcondition**: Expense/item is saved locally and will be uploaded automatically after getting an internet connection. <br>
 **Basic Flow**:   <br>
 1.      Claimant clicks offline mode button.    <br>
 2.	System toasts confirmation.    <br>
