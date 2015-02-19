@@ -497,6 +497,24 @@ c.	Option = add
 3. System outputs approver info and comment of the Claimant   
 
 ###Expense Claims / Approval
+    //US08.01.01
+    public void testclaimUI() {
+        ApproverActivity activity = startApproverActivity();
+        TextView nameView = (TextView) activity.findViewById(R.id.textApproverClaimName);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),nameView);
+        TextView dateView = (TextView) activity.findViewById(R.id.textApproverStarttoEndDate);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),dateView);
+        TextView descriptionView = (TextView) activity.findViewById(R.id.textApproverClaimDescription);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descriptionView);
+        ListView totalSumView = (ListView) activity.findViewById(R.id.ApproverlistTotalSum);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),totalSumView);
+        ListView expenseView = (ListView) activity.findViewById(R.id.ApproverlistExpenseItems);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),expenseView);}
+    private ApproverActivity startApproverActivity(){
+        Intent intent = new Intent();
+        setActivityIntent(intent);
+        return (ApproverActivity) getActivity();}
+
 #####[US08.01.01, US08.02.01, US08.04.01]
 **Use Case Name**: OpenApprovingClaim<br>
 **Participating Actors**: Approver <br>
@@ -509,6 +527,23 @@ c.	Option = add
 2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
 
 #####[US08.03.01]
+    public void testitemUI() {
+        ApproverItemActivity activity = startApproverItemActivity();
+        TextView nameView = (TextView) activity.findViewById(R.id.textApproverItemName);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),nameView);
+        TextView categoryView = (TextView) activity.findViewById(R.id.textApproverCategory);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),categoryView);
+        TextView descriptionView = (TextView) activity.findViewById(R.id.textApproverItemDescription);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descriptionView);
+        TextView currencyView = (TextView) activity.findViewById(R.id.textApproverItemCurrency);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),currencyView);
+        TextView dateView = (TextView) activity.findViewById(R.id.textApproverDate);
+        ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),dateView);}
+    private ApproverItemActivity startApproverItemActivity(){
+        Intent intent = new Intent();
+        setActivityIntent(intent);
+        return (ApproverItemActivity) getActivity();}
+        
 **Use Case Name**: OpenApprovingItem<br>
 **Participating Actors**: Approver<br>
 **Goal**: Approver open an Item page<br>
