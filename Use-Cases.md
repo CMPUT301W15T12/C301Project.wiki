@@ -1,12 +1,11 @@
 #Use Case List
 ###Login
 #####[DC01.01]<br>
-	public void testlogin() throws AlreadyExistsException {
-User user = new User("Sarah");
-UserList users = new UserList();
-users.add(user);
-assertTrue("Can retrieve accounts", users.getUsers().contains(user));
-}
+    public void testlogin() throws AlreadyExistsException {
+        User user = new User("Sarah");
+        UserList users = new UserList();
+        users.add(user);
+        assertTrue("Can retrieve accounts", users.getUsers().contains(user));}
 **Use Case Name**: Login <br>
 **Participating Actors**: Claimant  <br>
 **Goal**: Claimant logs in to previously created account   <br>
@@ -25,6 +24,18 @@ assertTrue("Can retrieve accounts", users.getUsers().contains(user));
 2.1.	Prompt to choose a different user name or create a new account   <br>
 
 #####[DC01.02]
+    public void testaddAccount() throws AlreadyExistsException{
+        boolean thrown = false;
+        UserList users = new UserList();
+        User user = new User("Sarah");
+        users.add(user);
+        assertTrue("User Added", users.getUsers().get(0).equals(user));
+        try {
+            users.add(user);
+        } catch (AlreadyExistsException e){
+            thrown = true;
+        }
+        assertTrue("Cannot create two accounts with the same email", thrown);}
 **Use Case Name**: AddAccount  <br>
 **Participating Actors**: Claimant  <br>
 **Goal**: Claimant creates a new account   <br>
