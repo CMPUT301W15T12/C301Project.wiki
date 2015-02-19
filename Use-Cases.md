@@ -538,6 +538,7 @@ c.	Option = add
         assertTrue("first item is claim 2",user.getToApprove().getClaims().get(1).equals(claim2));
         assertTrue("first item is claim 3",user.getToApprove().getClaims().get(2).equals(claim3));
         }
+    //US08.04.01 test case - see US05.01.01 test case
 
 #####[US08.01.01, US08.02.01, US08.04.01]
 **Use Case Name**: OpenApprovingClaim<br>
@@ -579,6 +580,7 @@ c.	Option = add
 2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
 
 #####[US08.05.01]
+    //for US08.05.01 test case - see US06.02.01 test case
 **Use Case Name**: OpenPhotoItem  <br>
 **Participating Actors**: Approver  <br>
 **Goal**: Approver opens photo <br>
