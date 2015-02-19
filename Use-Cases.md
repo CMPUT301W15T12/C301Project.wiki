@@ -618,6 +618,20 @@ c.	Option = add
 4.	System adds comment to Claim.<br>
 
 #####[US08.07.01]
+    public void testapproveClaim() throws ParseException, CantApproveOwnClaimException {
+        String n = "leah";
+        String name = "Sarah";
+        User user = new User(name);
+        Date d1 = format.parse("01-02-1233");
+        Date d2 = format.parse("01-02-2134");
+        Claim claim = new Claim("c1", d1, d2, "Blah", "Submitted", n);
+        ClaimList list = new ClaimList();
+        list.add(claim);
+        user.setToApprove(list);
+        user.getToApprove().approveClaim(claim, name);
+        assertTrue("Status = Approved?",claim.getStatus().equals("Approved"));
+        assertTrue("Name is set?",claim.getApprovers().contains(name));
+    }
 **Use Case Name**: ReturnClaim<br>
 **Participating Actors**: Approver<br>
 **Goal**: Returning a claim <br>
@@ -638,6 +652,46 @@ c.	Option = add
 3.1.	System returns to Claim Page<br>
 
 #####[US08.08.01,US08.09.01]
+    // US08.08.01
+    public void testreturnClaim() throws ParseException, CantApproveOwnClaimException {
+        String n = "leah";
+        String name = "Sarah";
+        User user = new User(name);
+        Date d1 = format.parse("01-02-1233");
+        Date d2 = format.parse("01-02-2134");
+        Claim claim = new Claim("c1", d1, d2, "Blah", "Submitted", n);
+        ClaimList list = new ClaimList();
+        list.add(claim);
+        user.setToApprove(list);
+        user.getToApprove().returnClaim(claim, name);
+        assertTrue("Status = returned?",claim.getStatus().equals("Returned"));
+        assertTrue("Name is set?",claim.getApprovers().contains(name));
+    }
+    // US08.09.01
+    public void testrestrictions() throws ParseException, CantApproveOwnClaimException{
+        boolean thrown1 = false;
+        boolean thrown2 = false;
+        String approver = "Sarah";
+        User user = new User(approver);
+        Date d1 = format.parse("01-02-1233");
+        Date d2 = format.parse("01-02-2134");
+        Claim claim = new Claim("c1", d1, d2, "Blah", "Submitted", approver);
+        ClaimList list = new ClaimList();
+        list.add(claim);
+        user.setToApprove(list);
+        try {
+            user.getToApprove().returnClaim(claim, approver);
+        } catch (CantApproveOwnClaimException e) {
+            thrown1 = true;
+        }
+        try {
+            user.getToApprove().approveClaim(claim, approver);
+        } catch (CantApproveOwnClaimException e) {
+            thrown2 = true;
+        }
+        assertTrue("exception thrown", thrown1);
+        assertTrue("exception thrown", thrown2);
+    }  
 **Use Case Name**: ApproveClaim  <br>
 **Participating Actors**: Approver  <br>
 **Goal**: Approving a claim   <br>
