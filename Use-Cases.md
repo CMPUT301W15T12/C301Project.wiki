@@ -1,6 +1,12 @@
 #Use Case List
 ###Login
 #####[DC01.01]<br>
+    public void testlogin() throws AlreadyExistsException {
+    User user = new User("Sarah");
+    UserList users = new UserList();
+    users.add(user);
+    assertTrue("Can retrieve accounts", users.getUsers().contains(user));
+    }
 **Use Case Name**: Login <br>
 **Participating Actors**: Claimant  <br>
 **Goal**: Claimant logs in to previously created account   <br>
