@@ -236,6 +236,17 @@ c.	Option = add
 
 ###Expense Items / Overall
 #####[US04.01.01]
+    public void testExpenseItem(){
+	Date date = new Date();
+	BigDecimal amount = new BigDecimal(45.50);
+	ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+	assertNotNull("date not initialized",expenseItem.getDate());
+	assertNotNull("category not initialized",expenseItem.getCategory());
+	assertNotNull("description not initialized",expenseItem.getDescription());
+	assertNotNull("amount not initialized",expenseItem.getAmount());
+	assertNotNull("currency not initialized",expenseItem.getCurrency());
+	assertNotNull("name not initialized",expenseItem.getName()); }
+
 **Use Case Name**: NewExpenseItem   
 **Participating Actors**: Claimaint   
 **Goal**: Claimant creates a new expense item for a claim   
@@ -255,6 +266,25 @@ c.	Option = add
 2.1 Toast shows up saying "no edits allowed" (stays on claim info page)   
 
 #####[US04.02.01]  
+	public void testCategory(){
+		Date date = new Date();
+		BigDecimal amount = new BigDecimal(45.50);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		boolean i = false;
+		if (expenseItem.getCategory().equals("air fare") || 
+				expenseItem.getCategory().equals("round transport") || 
+				expenseItem.getCategory().equals("vehicle rental") || 
+				expenseItem.getCategory().equals("private automobile") || 
+				expenseItem.getCategory().equals("fuel") || 
+				expenseItem.getCategory().equals("parking") || 
+				expenseItem.getCategory().equals("registration") || 
+				expenseItem.getCategory().equals("accomodation") || 
+				expenseItem.getCategory().equals("meal") || 
+				expenseItem.getCategory().equals("supplies")) { 
+			i=true;
+		}
+		assertTrue("Category is not one of the required categories",i);
+	}
 **Use Case Name**: ExpenseItemCategorySelection  
 **Participating Actors**: Claimant   
 **Goal**: Claimaint is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
@@ -273,6 +303,22 @@ c.	Option = add
 3.2) category view does not change from what it was previously  
 
 #####[US04.03.01] 
+	public void testCurrency(){
+		Date date = new Date();
+		BigDecimal amount = new BigDecimal(45.50);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		boolean i = false;
+		if (expenseItem.getCurrency().equals("CAD") || 
+				expenseItem.getCurrency().equals("USD") || 
+				expenseItem.getCurrency().equals("EUR") || 
+				expenseItem.getCurrency().equals("GBP") || 
+				expenseItem.getCurrency().equals("CHF") || 
+				expenseItem.getCurrency().equals("JPY") || 
+				expenseItem.getCurrency().equals("CNY")) { 
+			i=true;
+		}
+		assertTrue("currency is not one of the required currencies",i);
+	}
 **Use Case Name**: ExpenseItemCurrencySelection  
 **Participating Actors**: Claimant   
 **Goal**: Claimaint is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
@@ -291,6 +337,16 @@ c.	Option = add
 3.2) currency view does not change from what it was previously  
 
 #####[US04.04.01]
+	public void testFlag(){
+		Date date = new Date();
+		BigDecimal amount = new BigDecimal(45.50);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		//passes if item has a flag
+		assertFalse("Item does have a flag",expenseItem.isFlag());
+		
+		//passes if item does not have a flag
+		//assertTrue("Item does not have a flag",expenseItem.isFlag());
+	}
 **Use Case Name**: ExpenseItemFlag  
 **Participating Actors**: Claimant   
 **Goal**: Claimaint flags an expense item as incomplete  
@@ -306,6 +362,22 @@ c.	Option = add
 2.1) system updates item to unflagged instead of flagged (flag is no longer red)  
 
 #####[US04.05.01] 
+	public void testViewItem(){
+		ExpenseItemActivity activity = startExpenseItemActivity();
+		
+		TextView nameView = (TextView) activity.findViewById(R.id.textItemName);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),nameView);
+		TextView categoryView = (TextView) activity.findViewById(R.id.textCategory);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),categoryView);
+		TextView descriptionView = (TextView) activity.findViewById(R.id.textItemDescription);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descriptionView);
+		TextView currencyView = (TextView) activity.findViewById(R.id.textItemCurrency);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),currencyView);
+		TextView dateView = (TextView) activity.findViewById(R.id.textDate);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),dateView);
+		CheckBox flagView = (CheckBox) activity.findViewById(R.id.checkBox1);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),flagView);	
+	}
 **Use Case Name**: ExpenseItemView    
 **Participating Actors**: Claimant     
 **Goal**: Claimaint can see the details of an expense item  
@@ -317,6 +389,27 @@ c.	Option = add
 2. System has the information of an expense item listed on that page  
 
 #####[US04.06.01]     
+	public void testEditItem(){
+		Date date = new Date();
+		BigDecimal amount = new BigDecimal(45.50);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		Date date2 = new Date();
+		BigDecimal amount2 = new BigDecimal(800.23);
+		expenseItem.setName("name2");
+		expenseItem.setCategory("parking");
+		expenseItem.setDescription("description2");
+		expenseItem.setCurrency("CAD");
+		expenseItem.setAmount(amount2);
+		expenseItem.setDate(date2);
+		expenseItem.setFlag(true);
+		
+		assertEquals("date not initialized",date2,expenseItem.getDate());
+		assertEquals("category not initialized","parking",expenseItem.getCategory());
+		assertEquals("description not initialized","description2",expenseItem.getDescription());
+		assertEquals("amount not initialized",amount2,expenseItem.getAmount());
+		assertEquals("currency not initialized","CAD",expenseItem.getCurrency());
+		assertEquals("name not initialized","name2",expenseItem.getName());
+	}
 **Use Case Name**: EditExpenseItem  
 **Participating Actors**: Claimaint   
 **Goal**: Claimant updates any fields associated with an item of a claim.   
@@ -336,6 +429,21 @@ c.	Option = add
 2.1)Toast shows up saying "no edits allowed" (stays on item info page)  
 
 #####[US04.07.01]  
+	public void testdeleteExpense() throws AlreadyExistsException {
+		Date date = new Date();
+		BigDecimal amount = new BigDecimal(45.50);
+		Date date1 = new Date();
+		Date date2 = new Date();
+		ExpenseItem expense = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		Claim claim = new Claim("Claim",date1,date2,"description","Submitted", "Leah");
+		ExpenseList expenseList = claim.getExpenses(claim.getExpenseItems());
+		
+		expenseList.add(expense);
+		assertTrue("Expense was not added to expense list", expenseList.size() > 0 && expenseList.contains(expense));
+		
+		expenseList.removeItem(expense.getName());
+		assertTrue("Expense was not removed from expense list", expenseList.size() == 0 && !expenseList.contains(expense));
+	}
 **Use Case Name**: DeleteExpenseItem  
 **Participating Actors**: Claimant  
 **Goal**: Claimant removes an expense item from a claim  
@@ -353,25 +461,25 @@ c.	Option = add
 4.Claimant cancels deletion  
 4.1.	Return to step 1  
 
-#####[US04.08.01] 
+#####[US04.08.01]  
+Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=463550  
+-->press claim from the list of claims, press add expense item.   
 **Use Case Name**: ExpenseItemMinimalNavigation   
 **Participating Actors**: Claimant   
-**Goal**: Claimaint enters an expense item in minimal (2-4) pages  
-**Trigger**: Claimaint presses the new expense item button in a claim page  
-**Precondition**: Claimaint has selected a claim and is viewing the claim page  
-**Postcondition**: new expense item is added to the claim  
+**Goal**: Claimant enters an expense item in minimal (2-4) pages  
+**Trigger**: Claimant wants to add an item to a claim
+**Precondition**: Claimant has logged in an is on claims page
+**Postcondition**: Claimant has reached add an expense item in minimal pages
 **Basic Flow**:    
-1. System shows the necessary info for a new expense item on new page  
-2. Claimant fills in the any or all  of the expense item info  
-3. System prompts user with spinner for category, date, and currency when pressed - not leaving the page  
-4. Claimaint selects done  
-5. System takes claimant to claim page  
+1. System shows the claims page
+2. Claimant selects the claim the expense item is to be added to
+3. System shows claim info page
+4. Claimant presses new expense item
 
 **Exceptions**:  
-1) Expense item has a not editable status  
-1.1) Toast tells claimant no edits  
-1.2) System stays on claim page  
-
+4. An expense item cannot be added to the claim because of the claim's status  
+4.1. Toast pops up saying claim is not editable  
+4.1.2. System stays on claim info page  
 
 ###Expense Items / Receipts
 
