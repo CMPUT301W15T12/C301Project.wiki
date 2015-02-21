@@ -522,10 +522,6 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 1. User click on an ImageButton loaded with an exisiting receipt photo
 2. User is sent to another activity, and a maximized receipt photo is shown on the screen 
 
-**Exceptions**:  
-2.No image is sent to the ViewingPhotoActivity  
-2.1 System prints error message
-
 #####[US06.03.01]
     public void testDeleteImage(){
 		ExpenseItemActivity activity = startExpenseItemActivity();
