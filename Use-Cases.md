@@ -484,6 +484,11 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 ###Expense Items / Receipts
 
 #####[US06.01.01]
+    public void testImageButton(){
+		ExpenseItemActivity activity = startExpenseItemActivity();
+		View buttonImage=activity.findViewById(R.id.buttonImage);
+		assertTrue("receiptImageView should be an instanceof ImageButton",buttonImage.getClass() == ImageButton.class);
+	}
 **Use Case Name**: Taking photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: Being able to save the photo of the receipt for every expense item  
@@ -501,6 +506,12 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 4.1 System returns to 2
 
 #####[US06.02.01] 
+    public void testImageView(){
+		ViewPhotoActivity activity = startViewPhotoActivity();
+		View receiptImageView = (ImageView)activity.findViewById(R.id.receiptImageView);
+		assertNotNull("Fail to allocate image view",receiptImageView);
+		assertTrue("receiptImageView should be an instanceof ImageView",receiptImageView.getClass() == ImageView.class);
+	}
 **Use Case Name**: Viewing photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: Being able to view the photo of the receipt for every expense item  
@@ -516,6 +527,11 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 2.1 System prints error message
 
 #####[US06.03.01]
+    public void testDeleteImage(){
+		ExpenseItemActivity activity = startExpenseItemActivity();
+		activity.deleteReceiptPhoto();
+		assertTrue("After deleting the receiptphoto, getReceiptPhoto() should return null",activity.getReceiptPhoto()==null);
+	}
 **Use Case Name**: Retaking photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: be able to retake the photo of the receipt   
@@ -528,6 +544,16 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3. User click on the ImageButton to start the camera
 
 #####[US06.04.01]
+    public void testImageSize(){
+		ViewPhotoActivity activity = startViewPhotoActivity();
+		ImageView receiptImageView = (ImageView)activity.findViewById(R.id.receiptImageView);
+		if((BitmapDrawable)receiptImageView.getDrawable()==null){
+			fail("Receipt photo is not loaded inside the image view");
+			return;
+		}
+		Bitmap imageBitMap = ((BitmapDrawable)receiptImageView.getDrawable()).getBitmap();
+		assertTrue("photo should be smaller then 65536 bytes",imageBitMap.getByteCount()<65536);
+	}
 **Use Case Name**: Limiting image file size  
 **Participating Actors**: System backend     
 **Goal**: Ensure the size of the receipt photo is controlled under an reasonable size     
