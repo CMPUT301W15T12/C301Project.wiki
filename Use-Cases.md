@@ -548,6 +548,43 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 4.1. Toast pops up saying claim is not editable  
 4.1.2. System stays on claim info page  
 
+###Expense Items / Listing  
+#####[US05.01.01]  
+	public void testExpenseOrder() throws AlreadyExistsException{
+		ExpenseList expenseList = new ExpenseList();
+		Date date1 = new Date();
+		BigDecimal amount1 = new BigDecimal(45.50);
+		Date date2 = new Date();
+		BigDecimal amount2 = new BigDecimal(600.34);
+		Date date3 = new Date();
+		BigDecimal amount3 = new BigDecimal(12.45);
+		ExpenseItem expenseItem1 = new ExpenseItem("name1","air fare","description1","USD",amount1,date1,false);
+		ExpenseItem expenseItem2 = new ExpenseItem("name2","ground transport","description2","USD",amount2,date2,false);
+		ExpenseItem expenseItem3 = new ExpenseItem("name3","accomodation","description3","USD",amount3,date3,false);
+		expenseList.add(expenseItem1);
+		expenseList.add(expenseItem2);
+		expenseList.add(expenseItem3);
+		
+		
+		assertEquals("not in order of entry",expenseItem1,expenseList.getItems().get(0));
+		assertEquals("not in order of entry",expenseItem2,expenseList.getItems().get(1));
+		assertEquals("not in order of entry",expenseItem3,expenseList.getItems().get(2));
+	}
+
+**Use Case Name**: ViewExpenseItems   
+**Participating Actors**: Claimant   
+**Goal**: Claimant can see the list of expense items associated with a claim  
+**Trigger**: Claimant presses a claim in the list of claims  
+**Precondition**: At least one claim must exist.
+**Postcondition**: Claimant can see the expense items on the claim info page.  
+**Basic Flow**:    
+1. Claimant selects a claim from their list of claims  
+2. System displays the claim info page, including the list of all items associated to that claim.  
+
+**Exceptions**:  
+2. There are no items in the selected claim  
+2.1. The claim info page shows an empty list  
+
 ###Expense Items / Receipts
 
 #####[US06.01.01]
