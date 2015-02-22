@@ -53,6 +53,16 @@
 
 ###Expense Claims / Overall
 #####[US01.01.01,US01.02.01]
+	public void testClaim()
+        {
+		Date date1 = new Date();
+		Date date2 = new Date();
+		Claim claim = new Claim("name1",  date1, date2, "description1", "Approved", "Leah");
+		assertNotNull("Name not initialized", claim.getName());
+		assertNotNull("Start Date not initialized", claim.getStartDate());
+		assertNotNull("End Date not initialized", claim.getEndDate());
+
+	}
 **Use Case Name**: NewClaim <br>
 **Participating Actors**: Claimant <br>
 **Goal**: Claimant creates a new claim <br>
@@ -72,6 +82,18 @@
 2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
 
 #####[US01.03.01]
+	public void testViewClaim(){
+//		Date date1 = new Date();
+//		Date date2 = new Date();
+//		Claim claim = new Claim("name1",date1, date2);
+		ClaimActivity activity = startClaimActivity();
+		TextView viewName = (TextView) activity.findViewById(R.id.textViewName);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(), viewName);
+		TextView viewStartDate = (TextView) activity.findViewById(R.id.textViewStartDate);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(), viewStartDate);
+		TextView viewEndDate = (TextView) activity.findViewById(R.id.textViewEndDate);
+		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(), viewEndDate);
+	}
 **Use Case Name**: ViewClaim <br>
 **Participating Actors**: Claimant <br>
 **Goal**: Claimant views any fields associated with a claim. <br>
@@ -91,6 +113,19 @@
 2.1 Toast shows up saying "no edits allowed" (stays on item info page) <br>
 
 #####[US01.04.01]
+	public void testEditClaim(){
+		Date date1 = new Date();
+		Date date2 = new Date();
+		Date date3 = new Date();
+		Date date4 = new Date();
+		Claim claim = new Claim("name1",  date1, date2, "description1", "Approved", "Leah");
+		claim.setName("name2");
+		claim.setStartDate(date3);
+		claim.setEndDate(date4);
+		assertEquals("Name not initialized", "name2", claim.getName());
+		assertEquals("Start Date not initialized",date3, claim.getStartDate());
+		assertEquals("End Date not initialized", date4, claim.getEndDate());
+	}
 **Use Case Name**: EditClaim <br>
 **Participating Actors**: Claimant <br>
 **Goal**: Claimant updates any fields associated with a claim. <br>
@@ -157,6 +192,41 @@ As a claimant, I want entered information to be remembered, so that I do not los
 **Exceptions**:  <br>
 3.No account registered with that user name   <br>
 3.1.	Prompt to choose a different user name    <br>
+
+###Expense Claims  / Listings
+#####[US02.01.01]
+	public void testListClaims(){
+		ClaimList claimList = new ClaimList();
+		Date date1 = new Date();
+		Date date2 = new Date();
+		Claim claim = new Claim("name1",  date1, date2, "description1", "Approved", "Megan");
+		claimList.add(claim);
+	}
+**Use Case Name**: ListClaim
+**Participating Actors**: Claimant  
+**Goal**: Claimant can view list of all claims  
+**Trigger**: Claimant is on claim list page  
+**Precondition**: Claims must exist 
+**Postcondition**:  Claims are viewable  
+**Basic Flow**:  
+1. System display shows the list of claims, along with its' attributes 
+
+#####[US02.02.01]
+**Use Case Name**: SortClaims
+**Participating Actors**: Claimant  
+**Goal**: ClaimList will be organized by start date 
+**Trigger**: There are at least 2 claims in the claim list  
+**Precondition**: There are at least 2 claims in the claim list  
+**Postcondition**:  Claims are sorted by start date 
+**Basic Flow**:  
+1. New claim created (save claim pressed) 
+2. System checks existing claims by start date
+3. System adds new claim to appropriate place in claims
+
+**Exceptions**:  
+2.Only one tag
+2.1 Do not need to sort
+3 Tag Already Exists   
 
 ###Expense Claims / Tags
 #####[US03.01.01]
