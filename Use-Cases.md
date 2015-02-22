@@ -83,9 +83,6 @@
 
 #####[US01.03.01]
 	public void testViewClaim(){
-//		Date date1 = new Date();
-//		Date date2 = new Date();
-//		Claim claim = new Claim("name1",date1, date2);
 		ClaimActivity activity = startClaimActivity();
 		TextView viewName = (TextView) activity.findViewById(R.id.textViewName);
 		ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(), viewName);
