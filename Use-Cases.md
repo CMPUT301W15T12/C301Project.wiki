@@ -319,6 +319,45 @@ c.	Option = add
 2.c.ii.b.3)System returns to 2.c.i  
 
 #####[US03.03.01]
+
+public void testDoubleTag(){
+		Claim claim = new Claim("hello", null, null, null, null, null);
+		// testing for double tags.  does it work. I am assuming my ADD TAG works at this point.//
+		int testSize = activity.getTagList(claim).size();
+		Tags tag2 = new Tags("tag2","testTag description2");
+		Tags tag3 = new Tags("tag3","testTag description3");
+		activity.addTag(claim,tag2);
+		activity.addTag(claim,tag2);
+		Boolean testPresence = activity.checkTag(claim,tag2);
+		Boolean testPresence2 = activity.checkTag(claim,tag3);
+		assertTrue("Added the tag twice", activity.getTagList(claim).size() == testSize+1);
+		assertTrue("Added the tag again", testPresence == true);
+		assertTrue("Contains tag 3", testPresence2 == false);
+	}
+	
+	public void testEditTag(){
+		Claim claim = new Claim("hello", null, null, null, null, null);
+		Tags editTag = activity.getTagList(claim).get(0); 
+		//Assume add and present work// now we use them to edit the tags
+		activity.removeTag(claim, 0);
+		assertTrue("No longer there", activity.checkTag(claim,editTag) == false);
+		String old_name = editTag.getName();
+		String new_name = "hahaha";
+		editTag.setName(new_name);
+		assertTrue("name is the same", editTag.getName() != old_name);
+		activity.addTagAt(claim,0,editTag);
+		assertTrue("is at 0", activity.getTagList(claim).get(0).getName() == new_name);
+	}
+	
+	public void testDeleteTag(){
+		//ASSUME ALL ELSE WORKS> this deletes as tag and checks if it is still in the list
+		Claim claim = new Claim("hello", null, null, null, null, null);
+		int not_there = activity.getTagList(claim).size();
+		Tags to_remove = activity.getTagList(claim).get(0);
+		activity.removeTag(claim,0);
+		assertTrue("stil there", activity.checkTag(claim,to_remove) == false);
+		assertTrue("not there any more????", activity.getTagList(claim).size() == not_there-1);
+	}
 **Use Case name**: Filter claim  
 **Participating Actors**: Claimant    
 **Goal**: Filter claims by tag    
