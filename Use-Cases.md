@@ -208,31 +208,29 @@ As a claimant, I want entered information to be remembered, so that I do not los
 		Claim claim = new Claim("name1",  date1, date2, "description1", "Approved", "Megan");
 		claimList.add(claim);
 	}
-**Use Case Name**: ListClaim
-**Participating Actors**: Claimant  
-**Goal**: Claimant can view list of all claims  
-**Trigger**: Claimant is on claim list page  
-**Precondition**: Claims must exist 
-**Postcondition**:  Claims are viewable  
-**Basic Flow**:  
-1. System display shows the list of claims, along with its' attributes 
+**Use Case Name**: ListClaim<br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant can view list of all claims  <br>
+**Trigger**: Claimant is on claim list page  <br>
+**Precondition**: Claims must exist <br>
+**Postcondition**:  Claims are viewable <br> 
+**Basic Flow**:  <br>
+1. System display shows the list of claims, along with its' attributes <br>
 
 #####[US02.02.01]
-**Use Case Name**: SortClaims
-**Participating Actors**: Claimant  
-**Goal**: ClaimList will be organized by start date 
-**Trigger**: There are at least 2 claims in the claim list  
-**Precondition**: There are at least 2 claims in the claim list  
-**Postcondition**:  Claims are sorted by start date 
-**Basic Flow**:  
-1. New claim created (save claim pressed) 
-2. System checks existing claims by start date
-3. System adds new claim to appropriate place in claims
-
-**Exceptions**:  
-2.Only one tag
-2.1 Do not need to sort
-3 Tag Already Exists   
+**Use Case Name**: SortClaims<br>
+**Participating Actors**: Claimant  <br>
+**Goal**: ClaimList will be organized by start date <br>
+**Trigger**: There are at least 2 claims in the claim list  <br>
+**Precondition**: There are at least 2 claims in the claim list  <br>
+**Postcondition**:  Claims are sorted by start date <br>
+**Basic Flow**:  <br>
+1. New claim created (save claim pressed) <br>
+2. System checks existing claims by start date <br>
+3. System adds new claim to appropriate place in claims<br>
+**Exceptions**:  <br>
+2.Only one tag<br>
+2.1 Do not need to sort<br>
 
 ###Expense Claims / Tags
 #####[US03.01.01]
