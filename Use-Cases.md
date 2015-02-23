@@ -257,14 +257,20 @@ As a claimant, I want entered information to be remembered, so that I do not los
 ###Expense Claims / Tags
 #####[US03.01.01]
 	public void testAddTag(){
+		Claim claim = new Claim("hello", null, null, null, null, null);
+		//Testing adding a tag.  assume redundancy check works.//tested below...
 		Tags three = new Tags("test","testTag description");
-		int test = activity.getTagList().size();
-		if (activity.checkTag(three)){
-		activity.addTag(three);
-		assertTrue("check if something adds",activity.getTagList().size()>0);
-		assertTrue("add works too well. too many items added",activity.getTagList().size() == 1);
+		
+		int test = activity.getTagList(claim).size();
+		if (!activity.checkTag(claim,three)){
+			activity.addTag(claim,three);
+			assertTrue("check if something adds",activity.getTagList(claim).size()>0);
+			assertTrue("add works too well. too many items added",activity.getTagList(claim).size() == 1);
+			activity.addListTag(claim,three);
+			assertTrue("check if something adds",activity.getTagListList().size()>0);
+			
 		}
-		assertTrue("this tag is already in list",activity.getTagList().size() == test);
+		assertTrue("this tag is already in list",activity.getTagList(claim).size() == test);
 	}
 **Use Case Name**: Adding Tag  
 **Participating Actors**: Claimant  
