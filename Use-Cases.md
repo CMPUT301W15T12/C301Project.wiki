@@ -1113,8 +1113,8 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3.1.	System returns to Claim Page   <br>
 
 ###Expense Claims / Offline
-US09.01.01
- **Use Case Name**: OfflineClaim  <br>
+#####US09.01.01
+**Use Case Name**: OfflineClaim  <br>
 **Participating Actors**: Claimaint  <br>
 **Goal**: Making offline claims <br>
 **Trigger**: The claimant has no internet connection and chooses the option to work offline<br>
