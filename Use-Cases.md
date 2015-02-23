@@ -256,6 +256,16 @@ As a claimant, I want entered information to be remembered, so that I do not los
 
 ###Expense Claims / Tags
 #####[US03.01.01]
+	public void testAddTag(){
+		Tags three = new Tags("test","testTag description");
+		int test = activity.getTagList().size();
+		if (activity.checkTag(three)){
+		activity.addTag(three);
+		assertTrue("check if something adds",activity.getTagList().size()>0);
+		assertTrue("add works too well. too many items added",activity.getTagList().size() == 1);
+		}
+		assertTrue("this tag is already in list",activity.getTagList().size() == test);
+	}
 **Use Case Name**: Adding Tag  
 **Participating Actors**: Claimant  
 **Goal**: Claimant creats tags to categorize claim  
@@ -989,4 +999,4 @@ US09.01.01
 
 **Exceptions**:  <br>
 1. Claimant has internet connection <br>
-1.1     Toast cannot go to offline mode<br>
+1.1     Toast cannot go to offline mode<br>	
