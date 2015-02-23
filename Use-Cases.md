@@ -10,7 +10,7 @@
 **Participating Actors**: Claimant  <br>
 **Goal**: Claimant logs in to previously created account   <br>
 **Trigger**: Claimant opens the app  <br>
-**Precondition**: N/A  <br>
+**Precondition**: Program is opened  <br>
 **Postcondition**: The Claimant object is available to other use cases  <br>
 **Basic Flow**:  <br>
 1. System displays a prompt for the user name   <br>
@@ -40,7 +40,7 @@
 **Participating Actors**: Claimant  <br>
 **Goal**: Claimant creates a new account   <br>
 **Trigger**: Claimant clicks the "create account" button  <br>
-**Precondition**: None <br>
+**Precondition**: Claimant has clicked the "create account" button <br>
 **Postcondition**: New Claimant account gets created  <br>
 **Basic Flow**:  <br>
 1.	System opens page with blank field for username    <br>
@@ -66,8 +66,8 @@
 **Use Case Name**: NewClaim <br>
 **Participating Actors**: Claimant <br>
 **Goal**: Claimant creates a new claim <br>
-**Trigger**: Claimaint chooses Add claim from the Claim page <br>
-**Precondition**: None <br>
+**Trigger**: Claimaint chooses Add claim from the ClaimList page <br>
+**Precondition**: Claimant successfully logged in <br>
 **Postcondition**: The new claim is added to the list of claims on the claim page. <br>
 **Basic Flow**: <br>
 1. System displays details of claims already created <br>
@@ -75,8 +75,7 @@
 3. System opens page with information about the new claim to fill in <br>
 4. Claimant fills in all or some of the information requested <br>
 5. Claimant presses done <br>
-6. System adds the claim to the list of claims and returns to claim page
-
+6. System adds the claim to the list of claims and returns to claim page<br>
 **Exceptions**: <br>
 2.Vital claim information missing<br>
 2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
