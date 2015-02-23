@@ -322,18 +322,16 @@ c.	Option = add
 **Use Case name**: Filter claim  
 **Participating Actors**: Claimant    
 **Goal**: Filter claims by tag    
-**Trigger**: Input text by user  
-**Precondition**: Existing claims in view  
+**Trigger**: Claimant clicks on the search field  
+**Precondition**: Existing claims in view and Claimant has navigated to the Claim List Page    
 **Postcondition**: Only matching claims in view  
 **Basic flow**:    
-1. User inputs tag  
+1. Claimant clicks on the search field
+2. System displays a list of tags for the User to choose from
+1. User can select one or more tags from the list  
 2. System updates view   
-3. user selects desired claim  
+3. User selects desired claim  
 4. view and input reset to default values:  
-**Exceptions**:  
-1.Tag does not exist:    
-1.1 Show empty view 
-
 
 ###Expense Items / Overall
 #####[US04.01.01]
