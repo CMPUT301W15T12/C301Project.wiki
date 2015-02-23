@@ -305,7 +305,7 @@ b.	Option = edit
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User selects tag  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System shows user tag details  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	User makes changes  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System promps user for confirmation  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System prompts user for confirmation  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.	User confirms  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vi.	System applies changes/updates tag  
 c.	Option = add  
@@ -313,13 +313,12 @@ c.	Option = add
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	User fills in required input  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii.	System creates tag  
 3.	System refreshes and updates to reflect changes  
-
 **Exceptions**:  
 2.c.ii.a)Tag already exists:  
-2.c.ii.a.2)Prompt user to change name/description  
+2.c.ii.a.2)Prompt user to change tag name 
 2.c.ii.a.3)System returns to 2.c.i  
 2.c.ii.b)Tag name too short/long  
-2.c.ii.b.2)Prompt user to change name length  
+2.c.ii.b.2)Prompt user to change tag length  
 2.c.ii.b.3)System returns to 2.c.i  
 
 #####[US03.03.01]
@@ -334,7 +333,6 @@ c.	Option = add
 2. System updates view   
 3. user selects desired claim  
 4. view and input reset to default values:  
-
 **Exceptions**:  
 1.Tag does not exist:    
 1.1 Show empty view 
@@ -404,9 +402,9 @@ c.	Option = add
 4. system shows the selected category in the view for category  
 
 **Exceptions**:   
-3) claimaint does not choose anything from the spinner  
-3.1) system stops showing spinner  
-3.2) category view does not change from what it was previously  
+3.claimaint does not choose anything from the spinner  
+3.1 system stops showing spinner  
+3.2 category view does not change from what it was previously  
 
 #####[US04.03.01] 
 	public void testCurrency(){
@@ -438,7 +436,7 @@ c.	Option = add
 4. system shows the selected currency in the view for currency  
 
 **Exceptions**:   
-3) claimaint does not choose anything from the spinner  
+3.) claimant does not choose anything from the spinner  
 3.1) system stops showing spinner  
 3.2) currency view does not change from what it was previously  
 
@@ -573,14 +571,14 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Use Case Name**: ExpenseItemMinimalNavigation   
 **Participating Actors**: Claimant   
 **Goal**: Claimant enters an expense item in minimal (2-4) pages  
-**Trigger**: Claimant wants to add an item to a claim
-**Precondition**: Claimant has logged in an is on claims page
-**Postcondition**: Claimant has reached add an expense item in minimal pages
-**Basic Flow**:    
-1. System shows the claims page
-2. Claimant selects the claim the expense item is to be added to
-3. System shows claim info page
-4. Claimant presses new expense item
+**Trigger**: Claimant wants to add an item to a claim  
+**Precondition**: Claimant has logged in an is on claims page  
+**Postcondition**: Claimant has reached add an expense item in minimal pages  
+**Basic Flow**:     
+1. System shows the claims page  
+2. Claimant selects the claim the expense item is to be added to  
+3. System shows claim info page  
+4. Claimant presses new expense item  
 
 **Exceptions**:  
 4. An expense item cannot be added to the claim because of the claim's status  
@@ -614,7 +612,7 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Participating Actors**: Claimant   
 **Goal**: Claimant can see the list of expense items associated with a claim  
 **Trigger**: Claimant presses a claim in the list of claims  
-**Precondition**: At least one claim must exist.
+**Precondition**: At least one claim must exist.  
 **Postcondition**: Claimant can see the expense items on the claim info page.  
 **Basic Flow**:    
 1. Claimant selects a claim from their list of claims  
@@ -625,7 +623,6 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 2.1. The claim info page shows an empty list  
 
 ###Expense Items / Receipts
-
 #####[US06.01.01]
     public void testImageButton(){
 		ExpenseItemActivity activity = startExpenseItemActivity();
@@ -638,15 +635,15 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Trigger**: Claimaint presses an empty imageButton inside expense item page   
 **Precondition**: Claimaint has selected a expense item and is currently viewing (or creating) the expense item   
 **Postcondition**: A photo of the receipt is taken, and shown inside the expense item page  
-**Basic Flow**:
-1. User click on an empty ImageButton.
-2. User is asked to select a camera app
-3. User takes a photo using the selected camera app
-4. User click accept, and the photo shows up on the expnese item page 
+**Basic Flow**:  
+1. User click on an empty ImageButton.  
+2. User is asked to select a camera app  
+3. User takes a photo using the selected camera app  
+4. User click accept, and the photo shows up on the expnese item page   
 
 **Exceptions**:  
-4.No image is returned from the camera app
-4.1 System returns to 2
+4.No image is returned from the camera app  
+4.1 System returns to 2  
 
 #####[US06.02.01] 
     public void testImageView(){
@@ -662,8 +659,8 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
 **Postcondition**: A maximized receipt photo is shown on the screen   
 **Basic Flow**:
-1. User click on an ImageButton loaded with an exisiting receipt photo
-2. User is sent to another activity, and a maximized receipt photo is shown on the screen 
+1. User click on an ImageButton loaded with an exisiting receipt photo  
+2. User is sent to another activity, and a maximized receipt photo is shown on the screen   
 
 #####[US06.03.01]
     public void testDeleteImage(){
@@ -678,9 +675,9 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
 **Postcondition**: The exisiting photo is removed. Re-assign the ImageButton's onclick listener from viewing photo to taking photo  
 **Basic Flow**:
-1. User click on the re-take photo button
-2. The exisiting photo is deleted
-3. User click on the ImageButton to start the camera
+1. User click on the re-take photo button  
+2. The exisiting photo is deleted  
+3. User click on the ImageButton to start the camera  
 
 #####[US06.04.01]
     public void testImageSize(){
@@ -700,16 +697,44 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Precondition**: A photo is taken with the camera    
 **Postcondition**: Accept the photo if it's size is under 65536 bytes otherwise reject the photo and promot an error message  
 **Basic Flow**:  
-1. User clicks accept photo inside camera app
-2. Check photo size 
-3. Delete the photo and show error message if the photo's size is over 65536 bytes
+1. User clicks accept photo inside camera app  
+2. Check photo size  
+3. Delete the photo and show error message if the photo's size is over 65536 bytes  
 
 **Exceptions**:  
 1.No image is returned from the camera app (a null point) 
 
-
 ###Expense Claims / Statuses
 #####[US07.01.01]
+	// US07.01.01 - Submission of claim, allowing no edits thereafter
+	public void testSubmitStatus() throws AlreadyExistsException {
+		// Make new claim and add to claims list
+		ClaimList claimList = new ClaimList();
+		Date date1 = new Date();
+		Date date2 = new Date();
+		Claim claim = new Claim("name1", date1, date2, "description1", "Approved", "Megan");
+		claimList.addClaim(claim);
+		// Note: setStatus automatically handles valid changes to status
+		// If a call is not valid, nothing happens, and the status remains the same
+		// Set status to submitted
+		claim.setStatus("Submitted");
+		assertTrue("Status was not changed to submitted", claim.getStatus() == "Submitted");
+		// Select the claim via controller
+		claimList.setSelected(claim);
+		// Start ClaimActivity and make it output data from claim
+		ClaimActivity activity = getActivity();
+		activity.showSelectedClaim();
+		// Make sure status was changed to submitted
+		String claimStatus = activity.getFormFragment().getStatus();
+		assertEquals("Claim doesn't show as submitted, even though it is", "Submitted", claimStatus);
+		// Try editing the claim, should fail since claim is in submitted status
+		try {
+			claim.setDescription("Hello world!");
+			assertTrue("Not supposed to be able to edit submitted status", false);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 **Use Case Name**: SubmitStatus  
 **Participating Actors**: Claimant   
 **Goal**: Claimant submits a claim  
