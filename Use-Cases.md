@@ -326,12 +326,12 @@ c.	Option = add
 **Precondition**: Existing claims in view and Claimant has navigated to the Claim List Page    
 **Postcondition**: Only matching claims in view  
 **Basic flow**:    
-1. Claimant clicks on the search field
-2. System displays a list of tags for the User to choose from
-1. User can select one or more tags from the list  
-2. System updates view   
-3. User selects desired claim  
-4. view and input reset to default values:  
+1. Claimant clicks on the search field  
+2. System displays a list of tags for the User to choose from  
+3. User can select one or more tags from the list  
+4. System updates view   
+5. User selects desired claim  
+6. view and input reset to default values:  
 
 ###Expense Items / Overall
 #####[US04.01.01]
