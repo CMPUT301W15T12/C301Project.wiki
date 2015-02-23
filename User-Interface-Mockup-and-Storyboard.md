@@ -1,3 +1,4 @@
+##Story Board
 Claimant makes a new claim and adds an expense item to the new claim (claimant has already created an account previously and is only a claimant):  
 ![](https://cloud.githubusercontent.com/assets/8978512/6335915/19bec9ce-bb5c-11e4-996b-11d8282a588d.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6335921/29c17bc8-bb5c-11e4-9f8e-53c656f3dd3a.png)
@@ -13,7 +14,7 @@ Claimant makes a new claim and adds an expense item to the new claim (claimant h
 ![](https://cloud.githubusercontent.com/assets/8978512/6336006/d40b979e-bb5c-11e4-9571-a119c719bd64.png)    
 
 ---------------------------------------------------------------------------------------------------------  
-###Previous Versions of the Storyboard
+##Mockup
 ![](https://cloud.githubusercontent.com/assets/8978512/6336103/87df6aa2-bb5d-11e4-8ef6-f4efea01c6a2.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336104/895bec16-bb5d-11e4-8c05-39dfdee0666e.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336108/8b6bad5c-bb5d-11e4-878f-4986ae99eb01.png)
@@ -23,6 +24,8 @@ Claimant makes a new claim and adds an expense item to the new claim (claimant h
 ![](https://cloud.githubusercontent.com/assets/8978512/6336117/97e48c7a-bb5d-11e4-9265-9e6cdce0a69f.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336118/991e8f96-bb5d-11e4-8bc8-7e7650933eb6.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336119/9a47525e-bb5d-11e4-80ec-f044da4ef6b2.png)
+---------------------------------------------------------------------------------------------------------  
+##Previous Versions of the Story Board
 ![](https://cloud.githubusercontent.com/assets/8978512/6336120/9c930e5e-bb5d-11e4-9852-515dc7e2d0f1.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336123/9f0f1f6a-bb5d-11e4-8036-469229d1342e.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336124/a0a20464-bb5d-11e4-8bd1-a5c7edf8cad2.png)
