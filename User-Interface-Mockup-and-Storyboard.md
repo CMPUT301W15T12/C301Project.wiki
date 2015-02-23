@@ -15,7 +15,7 @@ Claimant makes a new claim and adds an expense item to the new claim (claimant h
 
 ---------------------------------------------------------------------------------------------------------  
 ##Mockup
-![](https://cloud.githubusercontent.com/assets/8978512/6336103/87df6aa2-bb5d-11e4-8ef6-f4efea01c6a2.png)
+![](https://cloud.githubusercontent.com/assets/8978512/6337195/77ba2088-bb65-11e4-9e35-14f40077873a.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336104/895bec16-bb5d-11e4-8c05-39dfdee0666e.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336108/8b6bad5c-bb5d-11e4-878f-4986ae99eb01.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336110/8f5a18a4-bb5d-11e4-98e4-9b2229b56bef.png)
@@ -29,6 +29,7 @@ Claimant makes a new claim and adds an expense item to the new claim (claimant h
 ![](https://cloud.githubusercontent.com/assets/8978512/6336120/9c930e5e-bb5d-11e4-9852-515dc7e2d0f1.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336123/9f0f1f6a-bb5d-11e4-8036-469229d1342e.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336124/a0a20464-bb5d-11e4-8bd1-a5c7edf8cad2.png)
+![](https://cloud.githubusercontent.com/assets/8978512/6337194/7654db20-bb65-11e4-92f5-d606d8309ace.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336126/a210379e-bb5d-11e4-8943-cb7320cda8c6.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336128/a410a722-bb5d-11e4-8233-dbe63a95b2f4.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6336130/a55bd53e-bb5d-11e4-8275-8f16b495fe53.png)
