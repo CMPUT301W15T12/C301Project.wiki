@@ -6,5 +6,8 @@ Claims: List of Claim Objects corresponding to a particular Claimant and/or Appr
 ExpenseItem: Expense Item Object   <br>
 ExpenseItems: List of Expense Item Objects for a particular Claim  <br>
 Item Page: Page of summary info for a given expense item <br>
+Tag List: List of all possible tags that a claimant could assign to a claim <br>
+
+>all terms are discussed and created by the team, based on how we agree to use the terms <br>
 
 Internet Ressources
