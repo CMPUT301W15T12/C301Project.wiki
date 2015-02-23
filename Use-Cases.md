@@ -811,7 +811,34 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 2. Claimant edits field values and selects save option  
 3. System updates the claim in the list of expense items and returns back to the list of expense claims   
 
-#####[US07.04.01] - Approving a claim, allowing no edits thereafter
+#####[US07.04.01]
+	public void testApprovedStatus() throws AlreadyExistsException {
+		// Make new claim and add to claims list
+		Date date1 = new Date();
+		Date date2 = new Date();
+		ClaimList claimList = new ClaimList();
+		Claim claim = new Claim("name1", date1, date2, "description1", "Approved", "Megan");
+		claimList.addClaim(claim);
+		// Make sure claim is in submitted status
+		claim.setStatus("Submitted");
+		assertTrue("Status was not changed to submitted", claim.getStatus() == "Submitted");
+		// Set status to approved
+		claim.setStatus("Approved");
+		assertTrue("Status was not changed to approved", claim.getStatus() == "Approved");
+		// Start ClaimActivity and make it output data from claim
+		ClaimActivity activity = getActivity();
+		activity.showSelectedClaim();
+		// Make sure status was changed to approved
+		String claimStatus = activity.getFormFragment().getStatus();
+		assertEquals("Claim doesn't show as submitted, even though it is", "Approved", claimStatus);
+		// Try editing the claim, should fail since claim is in approved status
+		try {
+			claim.setDescription("Hello world!");
+			assertTrue("Not supposed to be able to edit approved status", false);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 **Use Case Name**: ApprovedStatus  
 **Participating Actors**: Approver   
 **Goal**: Claimant views a approved claim which he can't edit    
@@ -824,6 +851,42 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3. System prompts user that editing is unavailable   
 
 #####[US07.05.01]
+	public void testApproverComments() {
+		// Make new claim
+		Date date1 = new Date();
+		Date date2 = new Date();
+		Claim claim = new Claim("name1", date1, date2, "description1", "Approved", "Megan");
+		// Make new user who will act as approver, and his comments
+		User approver = new User("Megan");
+		String comment = "";
+		// Make sure claim is in submitted status
+		claim.setStatus("Submitted");
+		assertTrue("Status was not changed to submitted", claim.getStatus() == "Submitted");
+		// Claimant approves the claim
+		// Set status to approved
+		claim.setStatus("Approved");
+		assertTrue("Status was not changed to approved", claim.getStatus() == "Approved");
+		claim.setApprover(approver);
+		comment = "Looking good!";
+		claim.setComment(comment);
+		// Make sure approver and his comments are correct
+		assertTrue("Not the right approver", claim.getApprovers().equals(approver));
+		assertTrue("Comment is not correct", claim.getComment().matches(comment));
+		claim = new Claim("name1", date1, date2, "description1", "Approved", "Megan");
+		// Make sure claim is in submitted status
+		claim.setStatus("Submitted");
+		assertTrue("Status was not changed to submitted", claim.getStatus() == "Submitted");
+		// Claimant returns the claim
+		// Set status to returned
+		claim.setStatus("Returned");
+		assertTrue("Status was not changed to returned", claim.getStatus() == "Returned");
+		claim.setApprover(approver);
+		comment = "Needs some fixing...";
+		claim.setComment(comment);
+		// Make sure approver and his comments are correct
+		assertTrue("Not the right approver", claim.getApprovers().equals(approver));
+		assertTrue("Comment is not correct", claim.getComment().matches(comment));
+	}
 **Use Case Name**: ApproverComments  
 **Participating Actors**: Claimant   
 **Goal**: Claimaint views the approver and their comments of a claim in "Approved" status  
