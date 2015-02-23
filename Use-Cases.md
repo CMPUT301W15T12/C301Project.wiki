@@ -218,6 +218,28 @@ As a claimant, I want entered information to be remembered, so that I do not los
 1. System display shows the list of claims, along with its' attributes <br>
 
 #####[US02.02.01]
+	public void testSorted() throws ParseException{
+		String claimant = "Sarah";
+		User user = new User(claimant);
+		Date d1 = format.parse("01-02-1232");
+		Date d2 = format.parse("01-02-2134");
+		Claim claim1 = new Claim("c1", d1, d2, "Blah", "Submitted","Leah");
+		Date d3 = format.parse("01-02-1233");
+		Date d4 = format.parse("01-02-2134");
+		Claim claim2 = new Claim("c1", d3, d4, "Blah", "Submitted","Leah");
+		Date d5 = format.parse("01-02-1234");
+		Date d6 = format.parse("01-02-2134");
+		Claim claim3 = new Claim("c1", d5, d6, "Blah", "Submitted","Leah");
+		ClaimList list = new ClaimList();
+		list.add(claim3);
+		list.add(claim1);
+		list.add(claim2);
+		user.setToClaim(list);
+		user.getToClaim().sort();
+		assertTrue("first item is claim 1",user.getToApprove().getClaims().get(0).equals(claim1));
+		assertTrue("first item is claim 2",user.getToApprove().getClaims().get(1).equals(claim2));
+		assertTrue("first item is claim 3",user.getToApprove().getClaims().get(2).equals(claim3));
+	}
 **Use Case Name**: SortClaims<br>
 **Participating Actors**: Claimant  <br>
 **Goal**: ClaimList will be organized by start date <br>
