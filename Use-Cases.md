@@ -697,7 +697,7 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 		assertTrue("photo should be smaller then 65536 bytes",imageBitMap.getByteCount()<65536);
 	}
 **Use Case Name**: Limiting image file size  
-**Participating Actors**: None
+**Participating Actors**: None   
 **Goal**: Ensure the size of the receipt photo is controlled under an reasonable size     
 **Trigger**: When a photo is returned from the camera     
 **Precondition**: A photo is taken with the camera    
