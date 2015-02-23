@@ -75,7 +75,7 @@
 3. System opens page with information about the new claim to fill in <br>
 4. Claimant fills in all or some of the information requested <br>
 5. Claimant presses done <br>
-6.System adds the claim to the list of claims and returns to claim page<br>
+6. System adds the claim to the list of claims and returns to claim page<br>
 **Exceptions**: <br>
 2.Vital claim information missing<br>
 2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
