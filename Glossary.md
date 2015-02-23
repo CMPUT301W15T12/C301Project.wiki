@@ -1,3 +1,4 @@
+##Glossary
 Approver: User who is approving the claims of others  <br>
 Claim: Claim Object  <br>
 Claimant : User managing their own claims  <br>
