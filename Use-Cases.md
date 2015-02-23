@@ -368,6 +368,7 @@ public void testFilterbyTag(){
 				ClaimList.addFiltered(claim);
 			}
 		}
+         assertTrue("added properly", ClaimList.getFiltered().size()>0);
 	}
 **Participating Actors**: Claimant    
 **Goal**: Filter claims by tag    
