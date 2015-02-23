@@ -1,3 +1,4 @@
+Claimant adds a claim and an item to the new claim:  
 ![](https://cloud.githubusercontent.com/assets/8978512/6335915/19bec9ce-bb5c-11e4-996b-11d8282a588d.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6335921/29c17bc8-bb5c-11e4-9f8e-53c656f3dd3a.png)
 ![](https://cloud.githubusercontent.com/assets/8978512/6335922/2c3cd820-bb5c-11e4-899a-f46a51a9e605.png)
