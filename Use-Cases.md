@@ -101,8 +101,7 @@
 2. Claimant clicks the claim they want to view <br>
 3. System sends claimant to the claim page <br>
 4. Claimaint views the details of the claim <br>
-
-6. System updates the claim and returns to the claim page <br>
+5. System updates the claim and returns to the claim page <br>
 
 **Exceptions**: <br>
 2.Claim status is submitted or approved and edits are no longer allowed <br>
@@ -137,6 +136,17 @@
 6. System updates the claim and returns to the claim page <br>
 
 #####[US01.05.01]
+    public void testdeleteClaim() {
+        Date date1 = new Date();
+        Date date2 = new Date();
+        Claim claim = new Claim("name1", date1, date2, "description1", "Approved", "Megan");
+        ClaimList claimList = ClaimListController.getClaims();
+        ClaimList claimList = new ClaimList();
+        claimList.add(claim);
+        assertTrue("Claim was not added to claims list", claimList.size() > 0 && claimList.contains(claim));
+        claimList.remove(claim);
+        assertTrue("Claim was not removed from claims list", claimList.size() == 0 && !claimList.contains(claim));
+    }
 **Use Case Name**: DeleteClaim  
 **Participating Actors**: Claimant  
 **Goal**: Claimant removes a claim from the list of expense claims   
