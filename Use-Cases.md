@@ -359,6 +359,16 @@ public void testDoubleTag(){
 		assertTrue("not there any more????", activity.getTagList(claim).size() == not_there-1);
 	}
 **Use Case name**: Filter claim  
+
+public void testFilterbyTag(){
+		Tags tag = new Tags("filter_test","this is a filter test");
+		
+		for(Claim claim:ClaimList.getClaims()){
+			if(claim.isPresent(tag)){
+				ClaimList.addFiltered(claim);
+			}
+		}
+	}
 **Participating Actors**: Claimant    
 **Goal**: Filter claims by tag    
 **Trigger**: Claimant clicks on the search field  
