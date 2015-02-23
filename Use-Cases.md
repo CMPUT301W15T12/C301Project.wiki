@@ -747,6 +747,17 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3. System updates the claim in the list of expense items and returns back to the list of expense claims, and adds claim to an approver's claim list.
 
 #####[US07.02.01]
+	//US07.02.01 - Visual warning of missing values
+	public void testIncompleteClaimPrompt() {
+		// Start ClaimActivity, should be blank since its a new claim
+		ClaimActivity activity = getActivity();
+		// May not end up being a button, but click the submit button
+		Button submitButton = (Button) activity.getSubmitButton();
+		submitButton.performClick();
+		FormFragment formFragment = activity.getFormFragment();
+		EditText description = (EditText) formFragment.editDescription();
+		assertTrue("Missing value prompt was not initiated", description.getHintTextColors() == formFragment.colorStateList);
+	}
 **Use Case Name**: IncompleteClaimPrompt  
 **Participating Actors**: Claimant   
 **Goal**: Claimaint submits a claim  
@@ -759,6 +770,36 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3. System prompts Claimant that there are missing field values  
 
 #####[US07.03.01]
+	// US07.03.01 - Returning a claim, allowing edits thereafter
+	public void testReturnedStatus() throws AlreadyExistsException {
+		// Make new claim and add to claims list
+		Date date1 = new Date();
+		Date date2 = new Date();
+		ClaimList claimList = new ClaimList();
+		Claim claim = new Claim("name1", date1, date2, "description1", "Approved", "Megan");
+		claimList.addClaim(claim);
+		// Make sure claim is in submitted status
+		claim.setStatus("Submitted");
+		assertTrue("Status was not changed to submitted", claim.getStatus() == "Submitted");
+		// Set status to returned
+		claim.setStatus("Returned");
+		assertTrue("Status was not changed to returned", claim.getStatus() == "Returned");
+		// Select the claim via controller
+		claimList.setSelected(claim);
+		// Start ClaimActivity and make it output data from claim
+		ClaimActivity activity = getActivity();
+		activity.showSelectedClaim();
+		// Make sure status was changed to returned
+		String claimStatus = activity.getFormFragment().getStatus();
+		assertEquals("Claim doesn't show as submitted, even though it is", "Returned", claimStatus);
+		// Try editing the claim, should work since claim is in returned status
+		try {
+			claim.setDescription("Hello world!");
+		} catch (Exception e) {
+			e.printStackTrace();
+			assertTrue("Supposed to be able to edit returned status", false);
+		}
+	}
 **Use Case Name**: ReturnedStatus  
 **Participating Actors**: Claimant   
 **Goal**: Claimaint edits a returned claim  
