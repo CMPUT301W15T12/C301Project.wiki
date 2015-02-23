@@ -275,23 +275,14 @@ As a claimant, I want entered information to be remembered, so that I do not los
 **Use Case Name**: Adding Tag  
 **Participating Actors**: Claimant  
 **Goal**: Claimant creats tags to categorize claim  
-**Trigger**: Claimant adds Claim  
+**Trigger**: Claimant clicks the tag field    
 **Precondition**: Claim Existing/In Creation process  
 **Postcondition**:  Tags are visible on display and can be used for filter  
 **Basic Flow**:  
-1. System displays prompt to enter Tag  
-2. User enters Tag  
-3. System Checks for existing tag  
-4. If tag not being used, system adds tag to claim  
-5. User is prompted for further addition or return to view  
-
-**Exceptions**:  
-2.Tag too long/short  
-2.1 Prompt user to choose a longer/shorter tag  
-2.2 System returns to 2    
-3 Tag Already Exists  
-3.1 Prompt user to choose a different tag  
-3.2 System returns to 2	  
+1. Claimant clicks the tag field  
+1. System shows the list of available tags, so that the user can select one/none/many from that list.  
+2. User chooses or doesn't choose Tag(s), then presses done.  
+3.System returns to Add Claim page.      
 
 #####[US03.02.01]
 **Use Case Name**: Customizing Tags  
