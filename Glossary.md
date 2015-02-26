@@ -13,4 +13,4 @@ Tag List: List of all possible tags that a claimant could assign to a claim <br>
 
 ##Internet Ressources
 
-http://androidopentutorials.com/android-datepickerdialog-on-edittext-click-event/ 2015/01/26
+http://androidopentutorials.com/android-datepickerdialog-on-edittext-click-event/ 2015/01/26   
