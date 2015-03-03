@@ -11,6 +11,5 @@ Tag List: List of all possible tags that a claimant could assign to a claim <br>
 
 >all terms are discussed and created by the team, based on how we agree to use the terms <br>
 
-##Internet Ressources
+##Internet Ressources Used for Definitions
 
-http://androidopentutorials.com/android-datepickerdialog-on-edittext-click-event/ 2015/01/26   
