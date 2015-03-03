@@ -1,0 +1,1 @@
+http://androidopentutorials.com/android-datepickerdialog-on-edittext-click-event/ 2015/01/26   
