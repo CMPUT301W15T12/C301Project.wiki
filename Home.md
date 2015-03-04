@@ -1,5 +1,8 @@
 ## Wiki Navigation
 
+### [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)
+Special terminology 
+
 #### [Release Plan](https://github.com/CMPUT301W15T12/C301Project/wiki/Release-Plan)
 Plan for the major use cases and user stories that need to be done
 
@@ -8,11 +11,9 @@ A detailed textual description of interactions between users and the app
 
 #### [UML Diagram](https://github.com/CMPUT301W15T12/C301Project/wiki/UML-Diagram)
 UML diagram representing all data models.
+
 #### [User Interface Mockup and Storyboard](https://github.com/CMPUT301W15T12/C301Project/wiki/User-Interface-Mockup-and-Storyboard)
 Layout of the UI and all possible sequences between all the pages
-
-### [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)
-Special terminology 
 
 ### [Web Ressources](https://github.com/CMPUT301W15T12/C301Project/wiki/Consulted-Web-Ressources)
 Urls to Web Resources consulted during project creation
