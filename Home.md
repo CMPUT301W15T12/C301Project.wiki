@@ -13,3 +13,6 @@ Layout of the UI and all possible sequences between all the pages
 
 ### [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)
 Special terminology 
+
+### [Web Ressources](https://github.com/CMPUT301W15T12/C301Project/wiki/Consulted-Web-Ressources)
+Urls to Web Resources consulted during project creation
