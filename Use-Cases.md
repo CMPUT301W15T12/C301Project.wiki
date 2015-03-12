@@ -114,17 +114,17 @@
 
 #####[US01.04.01]
 	public void testEditClaim(){
-		Date date1 = new Date();
-		Date date2 = new Date();
-		Date date3 = new Date();
-		Date date4 = new Date();
-		Claim claim = new Claim("name1",  date1, date2, "description1", "Approved", "Leah");
-		claim.setName("name2");
-		claim.setStartDate(date3);
-		claim.setEndDate(date4);
-		assertEquals("Name not initialized", "name2", claim.getName());
-		assertEquals("Start Date not initialized",date3, claim.getStartDate());
-		assertEquals("End Date not initialized", date4, claim.getEndDate());
+		String oldName = "travel to Toronto";
+		String newName = "travel to Calgary";
+		Date startDate = new GregorianCalendar().getTime(); 
+		Date endDate = new GregorianCalendar(2015,GregorianCalendar.MARCH,21).getTime();
+		String description = "This is a fake claim";
+		User user = new User("Jim");
+		int id = 0;
+		
+		Claim claim = new Claim(oldName,  startDate, endDate, description,user,id);
+		claim.setName(newName);
+		assertEquals("Name is note updated", newName, claim.getName());
 	}
 **Use Case Name**: EditClaim <br>
 **Participating Actors**: Claimant <br>
