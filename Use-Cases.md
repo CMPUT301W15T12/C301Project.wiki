@@ -51,15 +51,22 @@
 
 ###Expense Claims / Overall
 #####[US01.01.01,US01.02.01]
-	public void testClaim()
-        {
-		Date date1 = new Date();
-		Date date2 = new Date();
-		Claim claim = new Claim("name1",  date1, date2, "description1", "Approved", "Leah");
+	public void testCreatingClaim(){
+		String name = "Try to Toronto";
+		Date startDate = new GregorianCalendar().getTime(); //Default to now when no input is supplied
+		Date endDate = new GregorianCalendar(2015,GregorianCalendar.MARCH,21).getTime();
+		String description = "This is a fake claim";
+		User user = new User("Jim");
+		int id = 0;
+		
+		Claim claim = new Claim(name,  startDate, endDate, description,user,id);
 		assertNotNull("Name not initialized", claim.getName());
+		assertEquals("Name does not match",name,claim.getName());
 		assertNotNull("Start Date not initialized", claim.getStartDate());
+		assertEquals("Start Date not match",startDate,claim.getStartDate());
 		assertNotNull("End Date not initialized", claim.getEndDate());
-
+		assertEquals("End Date not match",endDate,claim.getEndDate());
+		assertNotNull("Destination not initialized", claim.getDestination());
 	}
 **Use Case Name**: NewClaim <br>
 **Participating Actors**: Claimant <br>
