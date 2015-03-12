@@ -124,7 +124,7 @@
 		
 		Claim claim = new Claim(oldName,  startDate, endDate, description,user,id);
 		claim.setName(newName);
-		assertEquals("Name is note updated", newName, claim.getName());
+		assertEquals("Name is not updated", newName, claim.getName());
 	}
 **Use Case Name**: EditClaim <br>
 **Participating Actors**: Claimant <br>
