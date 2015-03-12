@@ -52,7 +52,7 @@
 ###Expense Claims / Overall
 #####[US01.01.01,US01.02.01]
 	public void testCreatingClaim(){
-		String name = "Try to Toronto";
+		String name = "travel to Toronto";
 		Date startDate = new GregorianCalendar().getTime(); //Default to now when no input is supplied
 		Date endDate = new GregorianCalendar(2015,GregorianCalendar.MARCH,21).getTime();
 		String description = "This is a fake claim";
