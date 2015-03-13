@@ -390,16 +390,17 @@ public void testFilterbyTag(){
 
 ###Expense Items / Overall
 #####[US04.01.01]
-    public void testExpenseItem(){
-	Date date = new Date();
-	BigDecimal amount = new BigDecimal(45.50);
-	ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
-	assertNotNull("date not initialized",expenseItem.getDate());
-	assertNotNull("category not initialized",expenseItem.getCategory());
-	assertNotNull("description not initialized",expenseItem.getDescription());
-	assertNotNull("amount not initialized",expenseItem.getAmount());
-	assertNotNull("currency not initialized",expenseItem.getCurrency());
-	assertNotNull("name not initialized",expenseItem.getName()); }
+      public void testExpenseItem(){
+		Date date = new Date();
+		BigDecimal amount = new BigDecimal(45.50);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date);
+		assertNotNull("date not initialized",expenseItem.getDate());
+		assertNotNull("category not initialized",expenseItem.getCategory());
+		assertNotNull("description not initialized",expenseItem.getDescription());
+		assertNotNull("amount not initialized",expenseItem.getAmount());
+		assertNotNull("currency not initialized",expenseItem.getCurrency());
+		assertNotNull("name not initialized",expenseItem.getName());
+	}
 
 **Use Case Name**: NewExpenseItem   
 **Participating Actors**: Claimaint   
@@ -423,7 +424,7 @@ public void testFilterbyTag(){
 	public void testCategory(){
 		Date date = new Date();
 		BigDecimal amount = new BigDecimal(45.50);
-		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date);
 		boolean i = false;
 		if (expenseItem.getCategory().equals("air fare") || 
 				expenseItem.getCategory().equals("round transport") || 
@@ -460,7 +461,7 @@ public void testFilterbyTag(){
 	public void testCurrency(){
 		Date date = new Date();
 		BigDecimal amount = new BigDecimal(45.50);
-		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date);
 		boolean i = false;
 		if (expenseItem.getCurrency().equals("CAD") || 
 				expenseItem.getCurrency().equals("USD") || 
@@ -491,15 +492,15 @@ public void testFilterbyTag(){
 3.2) currency view does not change from what it was previously  
 
 #####[US04.04.01]
-	public void testFlag(){
+     public void testFlag(){
 		Date date = new Date();
 		BigDecimal amount = new BigDecimal(45.50);
-		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date);
 		//passes if item has a flag
-		assertFalse("Item does have a flag",expenseItem.isFlag());
+		assertEquals("Item does have a flag", true, expenseItem.getFlag());
 		
 		//passes if item does not have a flag
-		//assertTrue("Item does not have a flag",expenseItem.isFlag());
+		//assertEquals("Item does not have a flag", false, expenseItem.getFlag());
 	}
 **Use Case Name**: ExpenseItemFlag  
 **Participating Actors**: Claimant   
@@ -546,7 +547,7 @@ public void testFilterbyTag(){
 	public void testEditItem(){
 		Date date = new Date();
 		BigDecimal amount = new BigDecimal(45.50);
-		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date,false);
+		ExpenseItem expenseItem = new ExpenseItem("name","air fare","description","USD",amount,date);
 		Date date2 = new Date();
 		BigDecimal amount2 = new BigDecimal(800.23);
 		expenseItem.setName("name2");
@@ -588,15 +589,17 @@ public void testFilterbyTag(){
 		BigDecimal amount = new BigDecimal(45.50);
 		Date date1 = new Date();
 		Date date2 = new Date();
-		ExpenseItem expense = new ExpenseItem("name","air fare","description","USD",amount,date,false);
-		Claim claim = new Claim("Claim",date1,date2,"description","Submitted", "Leah");
-		ExpenseList expenseList = claim.getExpenses(claim.getExpenseItems());
+		User user = new User("name");
+		ExpenseItem expense = new ExpenseItem("name","air fare","description","USD",amount,date);
+		Claim claim = new Claim("Claim",date1,date2,"description", user,2);
 		
-		expenseList.add(expense);
-		assertTrue("Expense was not added to expense list", expenseList.size() > 0 && expenseList.contains(expense));
+		claim.addItem(expense);
+		assertTrue("Expense was not added to expense list", 
+				claim.getExpenseItems().size() > 0 && claim.getExpenseItems().contains(expense));
 		
-		expenseList.removeItem(expense.getName());
-		assertTrue("Expense was not removed from expense list", expenseList.size() == 0 && !expenseList.contains(expense));
+		claim.removeItem(0);
+		assertTrue("Expense was not removed from expense list", 
+				claim.getExpenseItems().size() == 0 && !claim.getExpenseItems().contains(expense));
 	}
 **Use Case Name**: DeleteExpenseItem  
 **Participating Actors**: Claimant  
@@ -638,24 +641,27 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 ###Expense Items / Listing  
 #####[US05.01.01]  
 	public void testExpenseOrder() throws AlreadyExistsException{
-		ExpenseList expenseList = new ExpenseList();
+		Date date5 = new Date();
+		Date date4 = new Date();
+		User user = new User("name");
+		Claim claim = new Claim("Claim",date5,date4,"description", user,2);;
 		Date date1 = new Date();
 		BigDecimal amount1 = new BigDecimal(45.50);
 		Date date2 = new Date();
 		BigDecimal amount2 = new BigDecimal(600.34);
 		Date date3 = new Date();
 		BigDecimal amount3 = new BigDecimal(12.45);
-		ExpenseItem expenseItem1 = new ExpenseItem("name1","air fare","description1","USD",amount1,date1,false);
-		ExpenseItem expenseItem2 = new ExpenseItem("name2","ground transport","description2","USD",amount2,date2,false);
-		ExpenseItem expenseItem3 = new ExpenseItem("name3","accomodation","description3","USD",amount3,date3,false);
-		expenseList.add(expenseItem1);
-		expenseList.add(expenseItem2);
-		expenseList.add(expenseItem3);
+		ExpenseItem expenseItem1 = new ExpenseItem("name1","air fare","description1","USD",amount1,date1);
+		ExpenseItem expenseItem2 = new ExpenseItem("name2","ground transport","description2","USD",amount2,date2);
+		ExpenseItem expenseItem3 = new ExpenseItem("name3","accomodation","description3","USD",amount3,date3);
+		claim.addItem(expenseItem1);
+		claim.addItem(expenseItem2);
+		claim.addItem(expenseItem3);
 		
 		
-		assertEquals("not in order of entry",expenseItem1,expenseList.getItems().get(0));
-		assertEquals("not in order of entry",expenseItem2,expenseList.getItems().get(1));
-		assertEquals("not in order of entry",expenseItem3,expenseList.getItems().get(2));
+		assertEquals("not in order of entry",expenseItem1,claim.getExpenseItems().get(0));
+		assertEquals("not in order of entry",expenseItem2,claim.getExpenseItems().get(1));
+		assertEquals("not in order of entry",expenseItem3,claim.getExpenseItems().get(2));
 	}
 
 **Use Case Name**: ViewExpenseItems   
