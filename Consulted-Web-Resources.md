@@ -6,3 +6,4 @@ http://developer.xamarin.com/guides/android/user_interface/tab_layout/Walkthroug
 https://thepseudocoder.wordpress.com/2011/10/04/android-tabs-the-fragment-way/ 2015/03/13
 http://stackoverflow.com/questions/17227855/tabhost-with-fragments-and-fragmentactivity 2015/03/13
 http://www.linux.com/learn/tutorials/761642-android-app-development-for-beginners-navigation-with-tabs 2013/03/13  
+http://javatechig.com/android/android-input-dialog-example 2015/03/13
