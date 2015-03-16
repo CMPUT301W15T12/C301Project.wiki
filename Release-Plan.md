@@ -37,15 +37,15 @@
          1.	Milestone Due Date: Monday March 16, 2015
          1.	Deliverables:
              1.	Address Feedback from previous milestone(Milestone 2)
-             1.	Source code created by the team that supports at least half the requirements and is synchronized with the Use Cases and UML documentation.
-                  By March 13:
-                  - be able to add a basic claim (no tags or destinations) 
-                  - be able to login and create a new account
-                  - be able to submit/approve/return claims
-                  - be able to add comments/see comments
-                  - be able to add an item (but no picture)
-                  - be able to display all created information
-             1.	Source code will need to be run in lab so it must use appropriate API
+             1.	Source code created by the team that supports at least half the requirements and is synchronized with the Use Cases and UML documentation.  
+                  By March 13:  
+                  - be able to add a basic claim (no tags or destinations)   
+                  - be able to login and create a new account  
+                  - be able to submit/approve/return claims  
+                  - be able to add comments/see comments  
+                  - be able to add an item (but no picture)  
+                  - be able to display all created information  
+             1.	Source code will need to be run in lab so it must use appropriate API  
              1.	Each code file must have a short documentation explaining its use and necessity within the context of the application.
              1.	Provide J-Unit test cases for the implemented source-code.
              1.	Provide proper credit to any source code used that was not created by team12.
