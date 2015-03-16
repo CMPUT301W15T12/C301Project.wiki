@@ -1,5 +1,8 @@
 ## Wiki Navigation
 
+###[Completed User Stories](https://github.com/CMPUT301W15T12/C301Project/wiki/Completed-User-Stories)
+List of the Completed User Stories (with test case locations)
+
 ### [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)
 Special terminology 
 
