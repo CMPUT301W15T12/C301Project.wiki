@@ -39,8 +39,6 @@
              1.	Address Feedback from previous milestone(Milestone 2)
              1.	Source code created by the team that supports at least half the requirements and is synchronized with the Use Cases and UML documentation.  
                   By March 13: 
-***
- 
                   - be able to add a basic claim (no tags or destinations)   
                   - be able to login and create a new account  
                   - be able to submit/approve/return claims  
