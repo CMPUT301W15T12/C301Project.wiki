@@ -1,3 +1,3 @@
-Full Screen: https://cloud.githubusercontent.com/assets/8731038/6629205/c0263c48-c8d1-11e4-93e3-257b5e323c76.png
-![uml](https://cloud.githubusercontent.com/assets/8731038/6629205/c0263c48-c8d1-11e4-93e3-257b5e323c76.png)
+Full Screen: https://cloud.githubusercontent.com/assets/6991742/6676213/ca844000-cbeb-11e4-953b-30a1bfea558f.png
+![uml](https://cloud.githubusercontent.com/assets/6991742/6676213/ca844000-cbeb-11e4-953b-30a1bfea558f.png)
 
