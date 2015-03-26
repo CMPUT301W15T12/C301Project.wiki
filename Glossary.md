@@ -2,6 +2,7 @@
 <b>User</b>: a person who uses the app; they can be an approver and/or a claimant<br>
 <b>Approver</b><sup>1</sup>: a person who approves claims <br>
 <b>Approve</b><sup>2</sup>: to confirm or sanction formally <br>
+<b>Approver Claim List</b>: the list of claim Objects that have been submitted and are waiting approval<br>
 <b>Claim</b><sup>3</sup>: a request or demand for payment in accordance with an insurance policy, a workers' compensation law, etc.  <br>
 <b>Claimant</b><sup>4</sup>: a person who makes a claim.  <br>
 <b>Claim Page</b>: page of the summary info for a given claim<br>
