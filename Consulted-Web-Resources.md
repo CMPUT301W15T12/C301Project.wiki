@@ -3,8 +3,9 @@ http://www.learn2crack.com/2013/10/android-custom-listview-images-text-example.h
 http://developer.android.com/guide/topics/ui/dialogs.html/ 2015/03/12  
 http://www.mkyong.com/android/android-tablayout-example/ 2015/03/12  
 http://developer.xamarin.com/guides/android/user_interface/tab_layout/Walkthrough_Creating_a_tabbed_ui/ 2015/03/13  
-https://thepseudocoder.wordpress.com/2011/10/04/android-tabs-the-fragment-way/ 2015/03/13
-http://stackoverflow.com/questions/17227855/tabhost-with-fragments-and-fragmentactivity 2015/03/13
+https://thepseudocoder.wordpress.com/2011/10/04/android-tabs-the-fragment-way/ 2015/03/13  
+http://stackoverflow.com/questions/17227855/tabhost-with-fragments-and-fragmentactivity 2015/03/13  
 http://www.linux.com/learn/tutorials/761642-android-app-development-for-beginners-navigation-with-tabs 2013/03/13  
-http://javatechig.com/android/android-input-dialog-example 2015/03/13
-http://developer.android.com/training/camera/photobasics.html 2015/03/24
+http://javatechig.com/android/android-input-dialog-example 2015/03/13  
+http://developer.android.com/training/camera/photobasics.html 2015/03/24  
+http://www.firstdroid.com/2010/04/29/android-development-using-gps-to-get-current-location-2/ 2015/03/26  
