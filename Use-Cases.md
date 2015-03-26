@@ -1,5 +1,5 @@
 #Use Case List
-[test](#test)
+[test](#expense-claims--overall)
 ###Login
 #####[DC01.01]<br>
     public void testlogin() throws AlreadyExistsException {
@@ -50,7 +50,6 @@
 2.username entered is already in use for another account   <br>
 2.1.Prompt to choose a different email address   <br>
 
-#test
 
 ###Expense Claims / Overall
 #####[US01.01.01,US01.02.01]
