@@ -1,5 +1,5 @@
 #Use Case List
-[test](#Expense Claims / Overall)
+[test](#Expense Claims-/-Overall)
 ###Login
 #####[DC01.01]<br>
     public void testlogin() throws AlreadyExistsException {
