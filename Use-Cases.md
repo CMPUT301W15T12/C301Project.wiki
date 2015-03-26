@@ -1,5 +1,5 @@
 #Use Case List
-[test](https://github.com/CMPUT301W15T12/C301Project/wiki/Use-Cases#####[DC01.02])
+[test](#[DC01.02])
 
 ###Login
 #####[DC01.01]<br>
