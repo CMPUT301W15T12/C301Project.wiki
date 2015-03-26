@@ -3,6 +3,7 @@
 [Expense Claims / Overall](#expense-claims--overall)  
 [Expense Claims / Listings](#expense-claims---listings)  
 [Expense Claims / Tags](#expense-claims--tags)  
+[Expense Items / Overall](#expense-items--overall)
 
 
 ###Login
