@@ -11,3 +11,4 @@
 2015/03/24 - http://developer.android.com/training/camera/photobasics.html    
 2015/03/26 - http://www.firstdroid.com/2010/04/29/android-development-using-gps-to-get-current-location-2/   
 2015/03/26 - https://github.com/joshua2ua/MockLocationTester  
+2015/03/26 - http://www.vogella.com/tutorials/AndroidGoogleMaps/article.html  
