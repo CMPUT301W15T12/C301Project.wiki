@@ -142,24 +142,6 @@ As a claimant, I want entered information to be remembered, so that I do not los
 3.1.	Prompt them to fill the rest out    <br>
 #####[US01.07.01]  
 
-###Email Claim
-#####[DC02-001]<br>
-**Use Case Name**: EmailClaim  <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant emails a claim   <br>
-**Trigger**: Claimant chooses the "email claim" option on the Claim page<br>
-**Precondition**: Claimant has navigated to the desired Claim page  <br>
-**Postcondition**: Claim gets emailed  <br>
-**Basic Flow**:   <br>
-1.      Claimant chooses the "email Claim" option.    <br>
-2.	System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information.    <br>
-3.	Claimant enters the email address and subject and clicks done   <br> 
-4.	System sends email to the given email adress. System returns to Claim Page. <br>
-
-**Exceptions**:  <br>
-3.No account registered with that user name   <br>
-3.1.	Prompt to choose a different user name    <br>
-
 ###Expense Claims  / Listings
 #####[US02.01.01]
 	public void testListClaims(){
@@ -214,6 +196,8 @@ As a claimant, I want entered information to be remembered, so that I do not los
 **Exceptions**:  <br>
 2.Only one tag<br>
 2.1 Do not need to sort<br>
+
+#####[US02.03.01]  
 
 ###Expense Claims / Tags
 #####[US03.01.01]
@@ -593,6 +577,8 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 4. An expense item cannot be added to the claim because of the claim's status  
 4.1. Toast pops up saying claim is not editable  
 4.1.2. System stays on claim info page  
+
+#####[US04.09.01]  
 
 ###Expense Items / Listing  
 #####[US05.01.01]  
@@ -1194,3 +1180,21 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Exceptions**:  <br>
 2.username entered is already in use for another account   <br>
 2.1.Prompt to choose a different email address   <br>
+
+####Email Claim
+#####[DC02-001]<br>
+**Use Case Name**: EmailClaim  <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant emails a claim   <br>
+**Trigger**: Claimant chooses the "email claim" option on the Claim page<br>
+**Precondition**: Claimant has navigated to the desired Claim page  <br>
+**Postcondition**: Claim gets emailed  <br>
+**Basic Flow**:   <br>
+1.      Claimant chooses the "email Claim" option.    <br>
+2.	System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information.    <br>
+3.	Claimant enters the email address and subject and clicks done   <br> 
+4.	System sends email to the given email adress. System returns to Claim Page. <br>
+
+**Exceptions**:  <br>
+3.No account registered with that user name   <br>
+3.1.	Prompt to choose a different user name    <br>
