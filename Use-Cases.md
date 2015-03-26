@@ -1,5 +1,5 @@
 #Use Case List  
-[Expense Claims / Overall](#expense-claims--overall)  
+[Expense Claims / Overall](#expense-claims--overall)    
 [Expense Claims / Listings](#expense-claims---listings)    
 [Expense Claims / Tags](#expense-claims--tags)    
 [Expense Items / Overall](#expense-items--overall)  
@@ -9,59 +9,7 @@
 [Expense Claims / Approval](#expense-claims--approval)  
 [Expense Claims / Offline](#expense-claims--offline)  
 [Geolocation](#geolocation)  
-*Other*   
-
-###Login
-#####[DC01.01]<br>
-    public void testlogin() throws AlreadyExistsException {
-        User user = new User("Sarah");
-	assertTrue("Can retrieve accounts", UserListController.getUserList().contains(user));
-    }
-**Use Case Name**: Login <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant logs in to previously created account   <br>
-**Trigger**: Claimant opens the app  <br>
-**Precondition**: Program is opened  <br>
-**Postcondition**: The Claimant object is available to other use cases  <br>
-**Basic Flow**:  <br>
-1. System displays a prompt for the user name and password  <br>
-2.	User enters user name, and then password, and presses the 'login' button<br>
-3.      System displys the user's claimlist by default <br>
-4.      User chooses to view their claim list or their approver claim list <br>
-5. System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims.  <br>
-
-**Exceptions**: <br>
-2.No account registered with that user name   <br>
-2.1.	Prompt to choose a different user name or create a new account   <br>
-
-#####[DC01.02]
-    public void testaddAccount() throws AlreadyExistsException{
-        boolean thrown = false;
-        User user = new User("Sarah");
-	UserListController.getUserList().addUser(user);
-        assertTrue("User Added", UserListController.getUserList().get(0).getUserName().equals(user));
-        try {
-            UserListController.getUserList().addUser(user);
-        } catch (AlreadyExistsException e){
-            thrown = true;
-        }
-        assertTrue("Cannot create two accounts with the same email", thrown);}
-**Use Case Name**: AddAccount  <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant creates a new account   <br>
-**Trigger**: Claimant clicks the 'create new account' button  <br>
-**Precondition**: Claimant has opened the app, and wants to make a new account <br>
-**Postcondition**: New Claimant account gets created  <br>
-**Basic Flow**:  <br>
-1.	System opens page with blank field for username and password  <br>
-2.	Claimant enters a username enters a password. Then presses the 'Done' button  <br> 
-3.	System proceeds to claim list page  <br>
-
-**Exceptions**:  <br>
-2.username entered is already in use for another account   <br>
-2.1.Prompt to choose a different email address   <br>
-
-
+[Other](#other)   
 ###Expense Claims / Overall
 #####[US01.01.01,US01.02.01]
 	public void testCreatingClaim(){
@@ -1179,7 +1127,7 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3.1.	System returns to Claim Page   <br>
 
 ###Expense Claims / Offline
-#####US09.01.01
+#####[US09.01.01]
 **Use Case Name**: OfflineClaim  <br>
 **Participating Actors**: Claimaint  <br>
 **Goal**: Making offline claims <br>
@@ -1197,4 +1145,57 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 1.1     Toast cannot go to offline mode<br>	
 
 ###Geolocation
+#####[US10.01.01]   
+#####[US10.02.01]  
+#####[US10.03.01]  
+###Other  
 
+####Login
+#####[DC01.01]<br>
+    public void testlogin() throws AlreadyExistsException {
+        User user = new User("Sarah");
+	assertTrue("Can retrieve accounts", UserListController.getUserList().contains(user));
+    }
+**Use Case Name**: Login <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant logs in to previously created account   <br>
+**Trigger**: Claimant opens the app  <br>
+**Precondition**: Program is opened  <br>
+**Postcondition**: The Claimant object is available to other use cases  <br>
+**Basic Flow**:  <br>
+1. System displays a prompt for the user name and password  <br>
+2.	User enters user name, and then password, and presses the 'login' button<br>
+3.      System displys the user's claimlist by default <br>
+4.      User chooses to view their claim list or their approver claim list <br>
+5. System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims.  <br>
+
+**Exceptions**: <br>
+2.No account registered with that user name   <br>
+2.1.	Prompt to choose a different user name or create a new account   <br>
+
+#####[DC01.02]
+    public void testaddAccount() throws AlreadyExistsException{
+        boolean thrown = false;
+        User user = new User("Sarah");
+	UserListController.getUserList().addUser(user);
+        assertTrue("User Added", UserListController.getUserList().get(0).getUserName().equals(user));
+        try {
+            UserListController.getUserList().addUser(user);
+        } catch (AlreadyExistsException e){
+            thrown = true;
+        }
+        assertTrue("Cannot create two accounts with the same email", thrown);}
+**Use Case Name**: AddAccount  <br>
+**Participating Actors**: Claimant  <br>
+**Goal**: Claimant creates a new account   <br>
+**Trigger**: Claimant clicks the 'create new account' button  <br>
+**Precondition**: Claimant has opened the app, and wants to make a new account <br>
+**Postcondition**: New Claimant account gets created  <br>
+**Basic Flow**:  <br>
+1.	System opens page with blank field for username and password  <br>
+2.	Claimant enters a username enters a password. Then presses the 'Done' button  <br> 
+3.	System proceeds to claim list page  <br>
+
+**Exceptions**:  <br>
+2.username entered is already in use for another account   <br>
+2.1.Prompt to choose a different email address   <br>
