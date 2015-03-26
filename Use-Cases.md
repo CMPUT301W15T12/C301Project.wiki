@@ -1,4 +1,6 @@
 #Use Case List
+[test](https://github.com/CMPUT301W15T12/C301Project/wiki/Use-Cases#Login)
+
 ###Login
 #####[DC01.01]<br>
     public void testlogin() throws AlreadyExistsException {
