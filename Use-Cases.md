@@ -1127,8 +1127,35 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 
 ###Geolocation
 #####[US10.01.01]   
+**Use Case Name**: setHomeGeolocation  
+**Participating Actors**: Claimant  
+**Goal**: Claimant is able to set a home geolocation in the app.  
+**Trigger**:   
+**Precondition**:   
+**Postcondition**:   
+**Basic Flow**: <br>
+1. 
+**Exceptions**:  
 #####[US10.02.01]  
+**Use Case Name**: SpecifyGeolocation  
+**Participating Actors**: Claimant  
+**Goal**: Claimant is able to specify a geolocation either by GPS or by manually using a map.  
+**Trigger**:  
+**Precondition**:  
+**Postcondition**:  
+**Basic Flow**: <br>
+1.  
+**Exceptions**:  
 #####[US10.03.01]  
+**Use Case Name**: ViewGeolocations  
+**Participating Actors**: Claimant  
+**Goal**: 
+**Trigger**: 
+**Precondition**: 
+**Postcondition**: 
+**Basic Flow**: <br>
+1. 
+**Exceptions**: 
 ###Other  
 
 ####Login
