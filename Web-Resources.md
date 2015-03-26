@@ -17,4 +17,3 @@
 2015/03/26 - https://www.mapbox.com/mapbox-android-sdk/#eclipse    
 2015/03/26 - https://github.com/IanDarwin/Android-Cookbook-Examples/blob/master/OSMIntro/src/com/OSM/OSM.java  
 2015/03/26 - http://stackoverflow.com/questions/18613992/add-marker-to-map-on-tapsolved  
-2015/03/26 -
