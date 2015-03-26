@@ -140,6 +140,7 @@ As a claimant, I want entered information to be remembered, so that I do not los
 **Exceptions**:  <br>
 3.Not all required information filled out  <br>
 3.1.	Prompt them to fill the rest out    <br>
+#####[US01.07.01]  
 
 ###Email Claim
 #####[DC02-001]<br>
