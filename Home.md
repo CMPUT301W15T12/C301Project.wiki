@@ -18,5 +18,5 @@ UML diagram representing all data models.
 #### [User Interface Mockup and Storyboard](https://github.com/CMPUT301W15T12/C301Project/wiki/User-Interface-Mockup-and-Storyboard)
 Layout of the UI and all possible sequences between all the pages
 
-### [Web Ressources](https://github.com/CMPUT301W15T12/C301Project/wiki/Consulted-Web-Resources)
+### [Web Resources](https://github.com/CMPUT301W15T12/C301Project/wiki/Consulted-Web-Resources)
 Urls to Web Resources consulted during project creation
