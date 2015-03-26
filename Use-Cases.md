@@ -12,10 +12,10 @@
 **Precondition**: Program is opened  <br>
 **Postcondition**: The Claimant object is available to other use cases  <br>
 **Basic Flow**:  <br>
-1. System displays a prompt for the user name   <br>
-2.	User enters user name   <br>
-3.      System displys the number of claims awaiting to be approved and waits for user to choose to manage their own claims, or to go approve waiting claims.  <br>
-4.      User chooses to be a Claimant or an Approver.  <br>
+1. System displays a prompt for the user name and password  <br>
+2.	User enters user name, and then password, and presses the 'login' button<br>
+3.      System displys the user's claimlist by default <br>
+4.      User chooses to view their claim list or their approver claim list <br>
 5. System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims.  <br>
 
 **Exceptions**: <br>
@@ -37,16 +37,16 @@
 **Use Case Name**: AddAccount  <br>
 **Participating Actors**: Claimant  <br>
 **Goal**: Claimant creates a new account   <br>
-**Trigger**: Claimant clicks the "create account" button  <br>
-**Precondition**: Claimant has clicked the "create account" button <br>
+**Trigger**: Claimant clicks the 'create new account' button  <br>
+**Precondition**: Claimant has opened the app, and wants to make a new account <br>
 **Postcondition**: New Claimant account gets created  <br>
 **Basic Flow**:  <br>
-1.	System opens page with blank field for username    <br>
-2.	Claimant enters email account and clicks enter  <br> 
+1.	System opens page with blank field for username and password  <br>
+2.	Claimant enters a username enters a password. Then presses the 'Done' button  <br> 
 3.	System proceeds to claim list page  <br>
 
 **Exceptions**:  <br>
-2.E-mail address entered is already in use for another account   <br>
+2.username entered is already in use for another account   <br>
 2.1.Prompt to choose a different email address   <br>
 
 ###Expense Claims / Overall
