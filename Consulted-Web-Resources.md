@@ -9,3 +9,4 @@ http://www.linux.com/learn/tutorials/761642-android-app-development-for-beginner
 http://javatechig.com/android/android-input-dialog-example 2015/03/13  
 http://developer.android.com/training/camera/photobasics.html 2015/03/24  
 http://www.firstdroid.com/2010/04/29/android-development-using-gps-to-get-current-location-2/ 2015/03/26  
+https://github.com/joshua2ua/MockLocationTester  2015/03/26  
