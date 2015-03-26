@@ -1,10 +1,15 @@
-#Use Case List
-*Other*  
+#Use Case List  
 [Expense Claims / Overall](#expense-claims--overall)  
-[Expense Claims / Listings](#expense-claims---listings)  
-[Expense Claims / Tags](#expense-claims--tags)  
-[Expense Items / Overall](#expense-items--overall)
-
+[Expense Claims / Listings](#expense-claims---listings)    
+[Expense Claims / Tags](#expense-claims--tags)    
+[Expense Items / Overall](#expense-items--overall)  
+[Expense Items / Listing](#expense-items--listing)  
+[Expense Items / Receipts](#expense-items--receipts)  
+[Expense Claims / Statuses](#expense-claims--statuses)  
+[Expense Claims / Approval](#expense-claims--approval)  
+[Expense Claims / Offline](#expense-claims--offline)  
+[Geolocation](#geolocation)  
+*Other*   
 
 ###Login
 #####[DC01.01]<br>
@@ -1190,3 +1195,6 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Exceptions**:  <br>
 1. Claimant has internet connection <br>
 1.1     Toast cannot go to offline mode<br>	
+
+###Geolocation
+
