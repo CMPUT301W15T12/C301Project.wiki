@@ -12,5 +12,6 @@
 2015/03/26 - http://www.firstdroid.com/2010/04/29/android-development-using-gps-to-get-current-location-2/   
 2015/03/26 - https://github.com/joshua2ua/MockLocationTester  
 2015/03/26 - http://www.vogella.com/tutorials/AndroidGoogleMaps/article.html  
-2015/03/26 - http://stackoverflow.com/questions/14802354/how-to-reset-a-buttons-background-color-to-default  
-2015/03/26 - https://www.mapbox.com/mapbox-android-sdk/#eclipse  
+2015/03/26 - http://stackoverflow.com/questions/14802354/how-to-reset-a-buttons-background-color-to-default     
+2015/03/26 - http://androidcookbook.com/Recipe.seam?recipeId=2521
+2015/03/26 - https://www.mapbox.com/mapbox-android-sdk/#eclipse   
