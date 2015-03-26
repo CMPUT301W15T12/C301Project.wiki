@@ -1,5 +1,4 @@
 #Use Case List
-[test](#[DC01.02])
 
 ###Login
 #####[DC01.01]<br>
