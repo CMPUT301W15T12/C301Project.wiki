@@ -1,5 +1,5 @@
 ##Glossary  
-<b>User</b>: a person who uses the app; they can be an approver or a claimant<br>
+<b>User</b>: a person who uses the app; they can be an approver and/or a claimant<br>
 <b>Approver</b><sup>1</sup>: a person who approves claims <br>
 <b>Approve</b><sup>2</sup>: to confirm or sanction formally <br>
 <b>Claim</b><sup>3</sup>: a request or demand for payment in accordance with an insurance policy, a workers' compensation law, etc.  <br>
@@ -11,6 +11,8 @@
 <b>Item Page</b>: Page of summary info for a given expense item <br>
 <b>Tag</b><sup>6</sup>: a label attached to someone or something for the purpose of identification or to give other information<br>
 <b>Tag List</b>: List of all tags associated to a user <br>
+<b>Account</b><sup>7</sup>: A collection of data associated with a particular user <br>
+<b>Login</b>: the act of a user signing into their account <br>
 
 ##Internet Resources Used for Definitions  
 <sup>1</sup> http://dictionary.reference.com/browse/approver   
@@ -18,4 +20,5 @@
 <sup>3</sup> http://dictionary.reference.com/browse/claim  
 <sup>4</sup> http://dictionary.reference.com/browse/claimant  
 <sup>5</sup> http://en.wikipedia.org/wiki/Expense  
-<sup>6</sup> http://www.oxforddictionaries.com/definition/english/tag
+<sup>6</sup> http://www.oxforddictionaries.com/definition/english/tag  
+<sup>7</sup> http://www.encyclopedia.com/doc/1O11-useraccount.html
