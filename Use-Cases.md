@@ -1,15 +1,9 @@
 #Use Case List  
-[Expense Claims / Overall](#expense-claims--overall)    
-[Expense Claims / Listings](#expense-claims---listings)    
-[Expense Claims / Tags](#expense-claims--tags)    
-[Expense Items / Overall](#expense-items--overall)  
-[Expense Items / Listing](#expense-items--listing)  
-[Expense Items / Receipts](#expense-items--receipts)  
-[Expense Claims / Statuses](#expense-claims--statuses)  
-[Expense Claims / Approval](#expense-claims--approval)  
-[Expense Claims / Offline](#expense-claims--offline)  
-[Geolocation](#geolocation)  
-[Other](#other)   
+ [Expense Claims / Overall](#expense-claims--overall) | [Expense Claims / Listings](#expense-claims---listings)   
+ [Expense Claims / Tags](#expense-claims--tags) | [Expense Items / Overall](#expense-items--overall)   
+ [Expense Items / Listing](#expense-items--listing) | [Expense Items / Receipts](#expense-items--receipts)   
+ [Expense Claims / Statuses](#expense-claims--statuses) | [Expense Claims / Approval](#expense-claims--approval)   
+ [Expense Claims / Offline](#expense-claims--offline) | [Geolocation](#geolocation) | [Other](#other)     
 ###Expense Claims / Overall
 #####[US01.01.01,US01.02.01]
 	public void testCreatingClaim(){
