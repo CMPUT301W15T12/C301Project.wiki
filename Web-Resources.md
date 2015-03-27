@@ -21,3 +21,4 @@
 2015/03/26 - http://stackoverflow.com/questions/18613992/add-marker-to-map-on-tapsolved  
 2015/03/26 - http://android-coding.blogspot.ca/2012/06/example-of-implementing-openstreetmap.html
 2015/03/27 - http://stackoverflow.com/questions/21522845/change-textview-background-color-in-listview-with-simple-adapter
+2015/03/27 - http://stackoverflow.com/questions/16686413/text-color-arrayadapter-with-simple-list-item-single-choice
