@@ -13,12 +13,13 @@
 2015/03/26 - https://github.com/joshua2ua/MockLocationTester  
 2015/03/26 - http://www.vogella.com/tutorials/AndroidGoogleMaps/article.html  
 2015/03/26 - -http://www.haakseth.com/?p=30
-2015/03/27 - http://stackoverflow.com/questions/17864595/how-do-i-make-my-screen-scrollable-in-android-eclipse
 2015/03/26 - http://stackoverflow.com/questions/14802354/how-to-reset-a-buttons-background-color-to-default     
 2015/03/26 - http://androidcookbook.com/Recipe.seam?recipeId=2521  
 2015/03/26 - https://www.mapbox.com/mapbox-android-sdk/#eclipse    
 2015/03/26 - https://github.com/IanDarwin/Android-Cookbook-Examples/blob/master/OSMIntro/src/com/OSM/OSM.java  
 2015/03/26 - http://stackoverflow.com/questions/18613992/add-marker-to-map-on-tapsolved  
 2015/03/26 - http://android-coding.blogspot.ca/2012/06/example-of-implementing-openstreetmap.html
-2015/03/27 - http://stackoverflow.com/questions/21522845/change-textview-background-color-in-listview-with-simple-adapter
-2015/03/27 - http://stackoverflow.com/questions/16686413/text-color-arrayadapter-with-simple-list-item-single-choice
+2015/03/27 - http://stackoverflow.com/questions/21522845/change-textview-background-color-in-listview-with-simple-adapter  
+2015/03/27 - http://stackoverflow.com/questions/16686413/text-color-arrayadapter-with-simple-list-item-single-choice  
+2015/03/27 - http://stackoverflow.com/questions/8836551/calculating-distance-between-multiple-geopositions-in-java  
+2015/03/27 - http://stackoverflow.com/questions/17864595/how-do-i-make-my-screen-scrollable-in-android-eclipse  
