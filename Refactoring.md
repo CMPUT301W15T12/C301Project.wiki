@@ -1,0 +1,2 @@
+- merged the editItemActivity and addItemActivity (deleted duplicate code)
+- merged the addClaimActivity and editClaimActivity (deleted duplicate code)
