@@ -4,6 +4,8 @@
 List of the Completed User Stories (with test case locations)    
 [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)  
 Special terminology   
+[Refactoring] (https://github.com/CMPUT301W15T12/C301Project/wiki/Refactoring)  
+List of refactoring that we have implemented.
 [Release Plan](https://github.com/CMPUT301W15T12/C301Project/wiki/Release-Plan)    
 Plan for the major use cases and user stories that need to be done  
 [UML Diagram](https://github.com/CMPUT301W15T12/C301Project/wiki/UML-Diagram)   
