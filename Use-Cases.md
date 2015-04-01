@@ -26,19 +26,21 @@
 **Use Case Name**: NewClaim <br>
 **Participating Actors**: Claimant <br>
 **Goal**: Claimant creates a new claim <br>
-**Trigger**: Claimaint chooses Add claim from the ClaimList page <br>
+**Trigger**: Claimaint presses 'Add claim' button from the ClaimList page <br>
 **Precondition**: Claimant successfully logged in <br>
 **Postcondition**: The new claim is added to the list of claims on the claim page. <br>
 **Basic Flow**: <br>
-1. System displays details of claims already created <br>
+1. System displays details of claims already created (claim page)<br>
 2. Claimaint selects add claim<br>
 3. System opens page with information about the new claim to fill in <br>
-4. Claimant fills in all or some of the information requested <br>
+4. Claimant fills in all required information and any extra information (including destinations in a separate tab) <br>
 5. Claimant presses done <br>
 6. System adds the claim to the list of claims and returns to claim page<br>
 **Exceptions**: <br>
 2.Vital claim information missing<br>
-2.1.Toast shows up saying "missing information" (stays on add claim page) <br>
+2.1.Toast shows up saying "incomplete fields" (stays on add claim page) <br>
+4. End date is before start date  
+4.1. User not allowed to add claim, and toasts "end date needs to be after start date"  
 
 #####[US01.03.01]
 	public void testViewClaim(){
@@ -52,20 +54,19 @@
 	}
 **Use Case Name**: ViewClaim <br>
 **Participating Actors**: Claimant <br>
-**Goal**: Claimant views any fields associated with a claim. <br>
+**Goal**: Claimant views fields associated with a claim. <br>
 **Trigger**:Claimant chooses a claim from the claim list page. <br>
-**Precondition**: Claimant has chosen a claim <br>
+**Precondition**: Claimant has existing claims, and has chosen one <br>
 **Postcondition**: The claim's attributes appear on the screen. <br>
 **Basic Flow**: <br>
 1. Claimant is on the claim list page <br>
 2. Claimant clicks the claim they want to view <br>
 3. System sends claimant to the claim page <br>
-4. Claimaint views the details of the claim <br>
-5. System updates the claim and returns to the claim page <br>
+4. Claimaint views the details of the claim <br>  
 
 **Exceptions**: <br>
-2.Claim status is submitted or approved and edits are no longer allowed <br>
-2.1 Toast shows up saying "no edits allowed" (stays on item info page) <br>
+3. Some claim information is missing because it was not filled out  
+3.1. System does not show that information  
 
 #####[US01.04.01]
 	public void testEditClaim(){
