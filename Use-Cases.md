@@ -85,12 +85,12 @@
 **Use Case Name**: EditClaim <br>
 **Participating Actors**: Claimant <br>
 **Goal**: Claimant updates any fields associated with a claim. <br>
-**Trigger**:Claimant chooses the edit option from the claim page. <br>
+**Trigger**:Claimant chooses the edit option from the claim page menu. <br>
 **Precondition**: Claimant has chosen a claim, is on the claim page, and editing is allowed <br>
 **Postcondition**: The claim's attributes have been updated to match the claimaints changes. <br>
 **Basic Flow**: <br>
 1. System displays details of all claims <br>
-2. Claimaint selects "edit" on certain claim<br>
+2. Claimaint selects "edit" on a claim from the claim page menu <br>
 3. System opens edit page with the current information about the claim <br>
 4. Claimant changes all or some of the claim attributes <br>
 5. Claimant presses done <br>
