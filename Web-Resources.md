@@ -23,3 +23,4 @@
 2015/03/27 - http://stackoverflow.com/questions/16686413/text-color-arrayadapter-with-simple-list-item-single-choice  
 2015/03/27 - http://stackoverflow.com/questions/8836551/calculating-distance-between-multiple-geopositions-in-java  
 2015/03/27 - http://stackoverflow.com/questions/17864595/how-do-i-make-my-screen-scrollable-in-android-eclipse  
+2015/04/01 - http://stackoverflow.com/questions/16665426/get-coordinates-by-clicking-on-map-openstreetmaps  
