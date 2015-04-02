@@ -13,7 +13,6 @@
 2015/03/26 - https://github.com/joshua2ua/MockLocationTester  
 2015/03/26 - http://www.vogella.com/tutorials/AndroidGoogleMaps/article.html  
 2015/03/26 - http://www.haakseth.com/?p=30  
-2015/04/02 - http://www.tutorialspoint.com/android/android_loading_spinner.htm  
 2015/03/26 - http://stackoverflow.com/questions/14802354/how-to-reset-a-buttons-background-color-to-default     
 2015/03/26 - http://androidcookbook.com/Recipe.seam?recipeId=2521  
 2015/03/26 - https://www.mapbox.com/mapbox-android-sdk/#eclipse    
@@ -25,3 +24,4 @@
 2015/03/27 - http://stackoverflow.com/questions/8836551/calculating-distance-between-multiple-geopositions-in-java  
 2015/03/27 - http://stackoverflow.com/questions/17864595/how-do-i-make-my-screen-scrollable-in-android-eclipse  
 2015/04/01 - http://stackoverflow.com/questions/16665426/get-coordinates-by-clicking-on-map-openstreetmaps  
+2015/04/02 - http://stackoverflow.com/questions/8384067/how-to-dismiss-the-dialog-with-click-on-outside-of-the-dialog  
