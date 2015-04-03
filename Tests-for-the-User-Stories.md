@@ -88,7 +88,7 @@ US08.01.01
 
 US08.02.01 CMPUT301W15T12/ApproverTests/testsortItem()
 
-US08.03.01
+US08.03.01 CMPUT301W15T12/ApproverItemActivity/testitemUI()
 
 US08.04.01
 
