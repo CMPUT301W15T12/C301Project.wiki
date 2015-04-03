@@ -1,7 +1,7 @@
 # Wiki Navigation
 
-[Completed User Stories](https://github.com/CMPUT301W15T12/C301Project/wiki/Completed-User-Stories)  
-List of the Completed User Stories (with test case locations)    
+[Link To User Story Tests](https://github.com/CMPUT301W15T12/C301Project/wiki/Tests-for-the-User-Stories)  
+   
 [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)  
 Special terminology   
 [Refactoring] (https://github.com/CMPUT301W15T12/C301Project/wiki/Refactoring)  
