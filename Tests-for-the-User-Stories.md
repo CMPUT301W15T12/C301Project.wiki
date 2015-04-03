@@ -106,10 +106,10 @@ US08.09.01 CMPUT301W15T12/ApproverTests/testrestrictions()
 
 US09.01.01
 
-Geolocation
+#####Geolocation
 
-US10.01.01 added 2015-03-23
+US10.01.01
 
-US10.02.01 added 2015-03-23
+US10.02.01
 
-US10.03.01 added 2015-03-23
+US10.03.01 
