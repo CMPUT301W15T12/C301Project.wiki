@@ -1,17 +1,14 @@
 ####Working User Stories with working tests:
 
-Expense Claims / Overall
+#####Expense Claims / Overall
 
 US01.01.01
 
-
 US01.02.01
-
 
 US01.03.01
 
 US01.04.01
-
 
 US01.05.01
 
@@ -20,23 +17,25 @@ US01.06.01
 US01.07.01 
 
 
-Expense Claims / Listing
+#####Expense Claims / Listing
 
 US02.01.01
 
 US02.02.01
 
-US02.03.01 added 2015-03-23
+US02.03.01 
 
-Expense Claims / Tags
 
-US03.01.01 updated 2015-02-09
+#####Expense Claims / Tags
+
+US03.01.01 
 
 US03.02.01
 
 US03.03.01
 
-Expense Items / Overall
+
+#####Expense Items / Overall
 
 US04.01.01
 
@@ -54,14 +53,14 @@ US04.07.01
 
 US04.08.01
 
-US04.09.01 added 2015-03-23
+US04.09.01 
+
+#####Expense Items / Listing
+
+US05.01.01 
 
 
-Expense Items / Listing
-
-US05.01.01 updated 2015-03-23
-
-Expense Items / Receipts
+#####Expense Items / Receipts
 
 US06.01.01
 
@@ -71,7 +70,7 @@ US06.03.01
 
 US06.04.01
 
-Expense Claims / Statuses
+#####Expense Claims / Statuses
 
 US07.01.01
 
@@ -81,13 +80,13 @@ US07.03.01
 
 US07.04.01
 
-US07.05.01 updated 2015-03-28
+US07.05.01 
 
-Expense Claims / Approval
+#####Expense Claims / Approval
 
-US08.01.01
+US08.01.01 
 
-US08.02.01
+US08.02.01 CMPUT301W15T12/ApproverTests/testsortItem()
 
 US08.03.01
 
@@ -95,15 +94,15 @@ US08.04.01
 
 US08.05.01
 
-US08.06.01
+US08.06.01 CMPUT301W15T12/ApproverTests/testaddComment()
 
-US08.07.01
+US08.07.01 CMPUT301W15T12/ApproverTests/testapproveClaims()
 
-US08.08.01
+US08.08.01 CMPUT301W15T12/ApproverTests/testreturnClaim()
 
-US08.09.01 added 2015-02-12
+US08.09.01 CMPUT301W15T12/ApproverTests/testrestrictions()
 
-Expense Claims / Offline
+#####Expense Claims / Offline
 
 US09.01.01
 
