@@ -23,7 +23,7 @@ US02.01.01
 
 US02.02.01
 
-US02.03.01 
+US02.03.01 CMPUT301W15T12/ClaimListActivityTests/testcolor()
 
 
 #####Expense Claims / Tags
