@@ -84,7 +84,7 @@ US07.05.01
 
 #####Expense Claims / Approval
 
-US08.01.01 
+US08.01.01 CMPUT301W15T12/ApproverActivityTests/testclaimUI()
 
 US08.02.01 CMPUT301W15T12/ApproverTests/testsortItem()
 
