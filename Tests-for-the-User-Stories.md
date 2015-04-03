@@ -90,9 +90,9 @@ US08.02.01 CMPUT301W15T12/ApproverTests/testsortItem()
 
 US08.03.01 CMPUT301W15T12/ApproverItemActivity/testitemUI()
 
-US08.04.01
+US08.04.01 
 
-US08.05.01
+US08.05.01 see the test for US06.02.01 same activty is used so no new test is needed
 
 US08.06.01 CMPUT301W15T12/ApproverTests/testaddComment()
 
