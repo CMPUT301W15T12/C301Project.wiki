@@ -14,7 +14,7 @@ US01.05.01
 
 US01.06.01
 
-US01.07.01 
+US01.07.01 CMPUT301W15T12/GeolocationTests/addDestinationLocation()
 
 
 #####Expense Claims / Listing
@@ -53,7 +53,7 @@ US04.07.01
 
 US04.08.01
 
-US04.09.01 
+US04.09.01 CMPUT301W15T12/GeolocationTests/addItemLocation()
 
 #####Expense Items / Listing
 
@@ -108,7 +108,7 @@ US09.01.01
 
 #####Geolocation
 
-US10.01.01
+US10.01.01 CMPUT301W15T12/GeolocationTests/addHomeLocation()
 
 US10.02.01
 
