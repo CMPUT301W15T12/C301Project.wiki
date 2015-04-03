@@ -1,7 +1,7 @@
 # Wiki Navigation
 
 [User Story Tests](https://github.com/CMPUT301W15T12/C301Project/wiki/Tests-for-the-User-Stories)  
-Location of each each user story test
+Location of each each user story test  
 [Glossary](https://github.com/CMPUT301W15T12/C301Project/wiki/Glossary)  
 Special terminology   
 [Refactoring] (https://github.com/CMPUT301W15T12/C301Project/wiki/Refactoring)  
