@@ -57,7 +57,7 @@ US04.09.01 CMPUT301W15T12Test/GeolocationTests/addItemLocation()
 
 #####Expense Items / Listing
 
-US05.01.01 
+US05.01.01 CMPUT301W15T12Test/ExpenseListTests/testExpenseOrder()
 
 
 #####Expense Items / Receipts
