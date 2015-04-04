@@ -45,7 +45,7 @@ US04.03.01 CMPUT301W15T12Test/ExpenseItemTests/testCurrency()
 
 US04.04.01 CMPUT301W15T12Test/ExpenseItemTests/testFlag()
 
-US04.05.01
+US04.05.01 CMPUT301W15T12Test/ExpenseItemTests/testViewItem()
 
 US04.06.01 CMPUT301W15T12Test/ExpenseItemTests/testEditItem()
 
