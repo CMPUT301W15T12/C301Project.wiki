@@ -49,9 +49,9 @@ US04.05.01 CMPUT301W15T12Test/ExpenseItemTests/testViewItem()
 
 US04.06.01 CMPUT301W15T12Test/ExpenseItemTests/testEditItem()
 
-US04.07.01
+US04.07.01 CMPUT301W15T12Test/ExpenseListTests/testdeleteExpense()
 
-US04.08.01
+US04.08.01 said in the forum that it was fine to test this manually
 
 US04.09.01 CMPUT301W15T12Test/GeolocationTests/addItemLocation()
 
