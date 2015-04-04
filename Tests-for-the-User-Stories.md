@@ -72,13 +72,13 @@ US06.04.01
 
 #####Expense Claims / Statuses
 
-US07.01.01
+US07.01.01 CMPUT301W15T12Test/ClaimActivityTests/testSubmitStatus
 
 US07.02.01
 
-US07.03.01
+US07.03.01 CMPUT301W15T12Test/ClaimActivityTests/testReturnedStatus
 
-US07.04.01
+US07.04.01 CMPUT301W15T12Test/ClaimActivityTests/testApprovedStatus
 
 US07.05.01 
 
