@@ -19,11 +19,11 @@ US01.07.01 CMPUT301W15T12/GeolocationTests/addDestinationLocation()
 
 #####Expense Claims / Listing
 
-US02.01.01
+US02.01.01 CMPUT301W15T12/ClaimListActivityTests/testColorAndText()
 
 US02.02.01
 
-US02.03.01 CMPUT301W15T12/ClaimListActivityTests/testcolor()
+US02.03.01 CMPUT301W15T12/ClaimListActivityTests/testColorAndText()
 
 
 #####Expense Claims / Tags
