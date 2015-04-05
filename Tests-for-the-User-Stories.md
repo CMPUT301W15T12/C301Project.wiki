@@ -64,7 +64,7 @@ US05.01.01 CMPUT301W15T12Test/ExpenseListTests/testExpenseOrder()
 
 US06.01.01
 
-US06.02.01 CMPUT301W15T12Test/ViewPhotoActivityTest/testImageSize()  
+US06.02.01 CMPUT301W15T12Test/ViewPhotoActivityTest/testImageView()  
 
 US06.03.01
 
