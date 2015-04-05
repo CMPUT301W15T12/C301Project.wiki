@@ -1,3 +1,3 @@
-[See it full screen](https://cloud.githubusercontent.com/assets/8978512/6998356/fcc47920-db9c-11e4-973b-b60f3234211a.png)  
-![uml](https://cloud.githubusercontent.com/assets/8978512/6998356/fcc47920-db9c-11e4-973b-b60f3234211a.png)
+[See it full screen](https://cloud.githubusercontent.com/assets/8978512/6998387/0688444e-db9f-11e4-9348-c6a10d3b0810.png)  
+![uml](https://cloud.githubusercontent.com/assets/8978512/6998387/0688444e-db9f-11e4-9348-c6a10d3b0810.png)
 
