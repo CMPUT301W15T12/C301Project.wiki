@@ -68,7 +68,7 @@ US06.02.01
 
 US06.03.01
 
-US06.04.01
+US06.04.01 CMPUT301W15T12Test/ViewPhotoActivityTest/testImageSize()
 
 #####Expense Claims / Statuses
 
