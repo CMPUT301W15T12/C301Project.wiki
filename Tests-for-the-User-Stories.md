@@ -21,7 +21,7 @@ US01.07.01 CMPUT301W15T12Test/GeolocationTests/addDestinationLocation()
 
 US02.01.01 CMPUT301W15T12Test/ClaimListActivityTests/testColorAndText()
 
-US02.02.01
+US02.02.01 CMPUT301W15T12Test/ClaimListActivityTests/testColorAndText()
 
 US02.03.01 CMPUT301W15T12Test/ClaimListActivityTests/testColorAndText()
 
