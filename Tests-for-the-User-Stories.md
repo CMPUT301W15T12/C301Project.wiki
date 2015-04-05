@@ -10,9 +10,9 @@ US01.03.01 CMPUT301W15T12Test/ClaimActivityTests/testViewItem()
 
 US01.04.01 CMPUT301W15T12Test/ClaimTests/testEditClaim()
 
-US01.05.01 CMPUT301W15T12Test/ClaimTests/testdeletClaim()
+US01.05.01 CMPUT301W15T12Test/ClaimTests/testdeleteClaim()
 
-US01.06.01
+US01.06.01 //
 
 US01.07.01 CMPUT301W15T12Test/GeolocationTests/addDestinationLocation()
 
