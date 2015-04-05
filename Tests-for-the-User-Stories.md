@@ -2,13 +2,13 @@
 
 #####Expense Claims / Overall
 
-US01.01.01
+US01.01.01 CMPUT301W15T12Test/ClaimTests/testCreatingClaim()
 
-US01.02.01
+US01.02.01 CMPUT301W15T12Test/ClaimTests/testDestination()
 
 US01.03.01
 
-US01.04.01
+US01.04.01 CMPUT301W15T12Test/ClaimTests/testEditClaim()
 
 US01.05.01
 
