@@ -1,5 +1,5 @@
-- merged the editItemActivity and addItemActivity (deleted duplicate code)
-- merged the addClaimActivity and editClaimActivity (deleted duplicate code)  
-- addItem and remove item in claim had feature envy from expenseItemList, fixed this.  
-- put the function to get the image id into expenseitem (LONG refactor)
-- put creating strings into their prospective classes (LONG)
+- Merged the editItemActivity and addItemActivity (deleted duplicate code)
+- Merged the addClaimActivity and editClaimActivity (deleted duplicate code)  
+- AddItem and remove item in claim had feature envy from expenseItemList, fixed this.  
+- Put the function to get the image id into expenseitem (LONG refactor)
+- Put creating strings into their prospective classes (LONG)
