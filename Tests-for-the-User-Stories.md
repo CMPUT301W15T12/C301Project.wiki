@@ -30,9 +30,9 @@ US02.03.01 CMPUT301W15T12Test/ClaimListActivityTests/testColorAndText()
 
 US03.01.01 CMPUT301W15T12Test/TagTest/testAddTag()
 
-US03.02.01 // CMPUT301W15T12Test/TagTest/testPersonalTags()
+US03.02.01 CMPUT301W15T12Test/TagTest/testPersonalTags()
 
-US03.03.01 // CMPUT301W15T12Test/TagTest/testFilterByTags()
+US03.03.01 CMPUT301W15T12Test/TagTest/testFilterByTags()
 
 
 #####Expense Items / Overall
