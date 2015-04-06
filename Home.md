@@ -16,3 +16,4 @@ A detailed textual description of interactions between users and the app
 Layout of the UI and all possible sequences between all the pages  
 [Web Resources](https://github.com/CMPUT301W15T12/C301Project/wiki/Web-Resources)  
 Urls to Web Resources consulted during project creation  
+[Web Resources](https://github.com/CMPUT301W15T12/C301Project/wiki/Power-Use-Estimation)
