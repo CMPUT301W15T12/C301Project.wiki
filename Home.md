@@ -16,5 +16,5 @@ A detailed textual description of interactions between users and the app
 Layout of the UI and all possible sequences between all the pages  
 [Web Resources](https://github.com/CMPUT301W15T12/C301Project/wiki/Web-Resources)  
 Urls to Web Resources consulted during project creation  
-[Power Use Estimation](https://github.com/CMPUT301W15T12/C301Project/wiki/Power-Use-Estimation)
+[Power Use Estimation](https://github.com/CMPUT301W15T12/C301Project/wiki/Power-Use-Estimation)  
 Estimation of the application's power usage with the use of the green advisor tool.
