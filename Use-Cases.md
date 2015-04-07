@@ -415,7 +415,7 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Exceptions**:  
 1.No image is returned from the camera app (a null point) 
 
-###Expense Claims / Statuses
+###Expense Claims / Statuses  
 #####[US07.01.01]  
 **Use Case Name**: SubmitStatus  
 **Participating Actors**: Claimant   
@@ -477,8 +477,26 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 2. Claimant selects the see comments option from the menu on the claim info page  
 3. System outputs approver info and comments for that claim    
 
-###Expense Claims / Approval  
-#####[US08.01.01, US08.02.01]
+###Expense Claims / Approval   
+#####[US08.01.01, US08.02.01]  
+```java
+public void testApproverClaimList() throws ParseException, AlreadyExistsException{
+	ApproverListActivity activity = startApproverItemActivity();
+		
+	ListView claimView = (ListView) activity.findViewById(R.id.listApproverClaimList);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),claimView);
+		
+	//check that the first item is the first entered and check that all the needed elements are there
+	String s1 = (String) claimView.getAdapter().getItem(0);
+	assertEquals(s1, "[01/01/1200] Freddie - Submitted");
+		
+	String s2 = (String) claimView.getAdapter().getItem(1);
+	assertEquals(s2, "[01/01/1300] Freddie - Submitted");
+		
+	String s3 = (String) claimView.getAdapter().getItem(2);
+	assertEquals(s3, "[01/01/1400] Freddie - Submitted");
+}
+```  
 **Use Case Name**: ViewApprovingClaim  
 **Participating Actors**: Approver  
 **Goal**: Approver can see the list of submitted claims   
@@ -538,6 +556,46 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 4. System adds comment to Claim  
 
 #####[US08.07.01]  
+```java
+public void testapproveClaim() throws ParseException, AlreadyExistsException {
+	String n = "leah";
+	String name = "Sarah";
+	ClaimListController claimListController = new ClaimListController();
+	UserListController.getUserList().clear();
+	User user = new User(name, "123");
+	User approver = new User(n, "123");
+	UserListController.getUserList().addUser(user);
+	UserListController.getUserList().addUser(approver);
+	Date d1 = format.parse("01-02-1233");
+	Date d2 = format.parse("01-02-2134");
+	int id = claimListController.addClaim("c1", d1, d2, "Blah", user);
+	claimListController.getClaim(id).setStatus("Submitted");
+	boolean thrown2 = false;
+	try
+	{
+		claimListController.getClaim(id).approveClaim(n);
+	} catch (NotAllowedException e)
+	{
+	} catch (MissingItemException e)
+	{
+		thrown2 = true;
+	}
+	assertTrue(thrown2);
+	thrown2 = false;
+	claimListController.getClaim(id).addComment("yay");
+	try
+	{
+		claimListController.getClaim(id).approveClaim(n);
+	} catch (NotAllowedException e) {
+		//if the user tries to approve their own claim
+	} catch (MissingItemException e) {
+		thrown2 = true;
+	}
+	assertFalse(thrown2);
+	assertTrue("Status = Approved?",claimListController.getClaim(id).getStatus().equals("Approved"));
+	assertTrue("Name is set?",claimListController.getClaim(id).getApprover().getUserName().equals(n));
+}
+```  
 **Use Case Name**: ReturnClaim  
 **Participating Actors**: Approver   
 **Goal**: Returning a claim  
@@ -557,6 +615,45 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3.1. System returns to Claim Page  
 
 #####[US08.08.01]   
+```java
+public void testreturnClaim() throws ParseException, AlreadyExistsException {
+	ClaimListController claimListController = new ClaimListController();
+	claimListController.clear();
+	String name = "Sarah";
+	User approver = new User("Leah", "123");
+	User user = new User(name, "123");
+	UserListController.getUserList().clear();
+	UserListController.getUserList().addUser(user);
+	UserListController.getUserList().addUser(approver);
+	Date d1 = format.parse("01-02-1233");
+	Date d2 = format.parse("01-02-2134");
+	int id = claimListController.addClaim("c1", d1, d2, "Blah", user);
+	claimListController.getClaim(id).setStatus("Submitted");
+	boolean thrown2 = false;
+	try
+	{
+		claimListController.getClaim(id).returnClaim(approver.getUserName());
+	} catch (NotAllowedException e) {
+		//if the user tries to approve their own claim
+	} catch (MissingItemException e) {
+		thrown2 = true;
+	}
+	assertTrue(thrown2);
+	thrown2 = false;
+	claimListController.getClaim(id).addComment("yay");
+	try
+	{
+		claimListController.getClaim(id).returnClaim(approver.getUserName());
+	} catch (NotAllowedException e) {
+		//if the user tries to approve their own claim
+	} catch (MissingItemException e) {
+		thrown2 = true;
+	}
+	assertFalse(thrown2);
+	assertTrue("Status = returned?",claimListController.getClaim(id).getStatus().equals("Returned"));
+	assertTrue("Name is set?", claimListController.getClaim(id).getApprover().getUserName().equals(approver.getUserName()));
+}
+```  
 **Use Case Name**: ApproveClaim  
 **Participating Actors**: Approver  
 **Goal**: Approving a claim  
@@ -576,6 +673,37 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3.1. System returns to Claim Page  
 
 #####[US08.09.01]  
+```java
+public void testrestrictions() throws ParseException,  AlreadyExistsException{
+	boolean thrown1 = false;
+	boolean thrown2 = false;
+	String approver = "Sarah";
+	User user = new User(approver, "123");
+	ClaimListController claimListController = new ClaimListController();
+	Date d1 = format.parse("01-02-1233");
+	Date d2 = format.parse("01-02-2134");
+	claimListController.addClaim("c1", d1, d2, "Blah", user);
+	claimListController.getClaim(0).setStatus("Submitted");
+	try {
+		claimListController.getClaim(0).returnClaim(approver);
+	} catch (NotAllowedException e) {
+		thrown1 = true;
+	} catch (MissingItemException e)
+	{
+		//this just happens if comment is missing and is not relevant to this test
+	}
+	try {
+		claimListController.getClaim(0).approveClaim(approver);;
+	} catch (NotAllowedException e) {
+		thrown2 = true;
+	} catch (MissingItemException e)
+	{
+		//this just happens if comment is missing and is not relevant to this test
+	}
+	assertTrue("exception thrown", thrown1);
+	assertTrue("exception thrown", thrown2);
+}
+```  
 **Use Case Name**: CannotApproveOwnClaim  
 **Participating Actors**: Approver  
 **Goal**: Approver is not allowed to approve/return their own claims  
