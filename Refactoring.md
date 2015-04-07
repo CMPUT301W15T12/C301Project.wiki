@@ -1,5 +1,1 @@
-- Merged the editItemActivity and addItemActivity (deleted duplicate code)
-- Merged the addClaimActivity and editClaimActivity (deleted duplicate code)  
-- AddItem and remove item in claim had feature envy from expenseItemList, fixed this.  
-- Put the function to get the image id into expenseitem (LONG refactor)
-- Put creating strings into their prospective classes (LONG)
+For our first round of refactoring we mostly focused on minimizing duplicate code and simplifying long expressions. Major examples of this include merging the Activities editItemActivity and addItemActivty, and merging the editClaimActivity and the addClaimActivity - by doing this we were able to get rid of multiple duplicate functions. More minor examples of refactoring included taking small pieces of code that were being used on multiple occasions in different places and putting that code in class functions that could be called, making the code much more understandable.
