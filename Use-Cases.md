@@ -863,7 +863,42 @@ public void testExpenseOrder() throws AlreadyExistsException{
 ###Expense Items / Receipts
 #####[US06.01.01]  
 ```java
-PUT CODE HERE MEGAN
+	public void testImage() throws ParseException, AlreadyExistsException{
+		try {
+			ESClient esClient = new ESClient();
+			String fileContent ="Test file content";
+			//create a test file
+			String folder = Environment.getExternalStorageDirectory()
+					.getAbsolutePath() + "/tmp";
+			File folderF = new File(folder);
+			if (!folderF.exists()) {
+				folderF.mkdir();
+			}		
+			String testFilePath = folder + "/"+ String.valueOf(System.currentTimeMillis()) + ".txt";
+			PrintWriter writer = new PrintWriter(testFilePath, "UTF-8");
+			writer.println(fileContent);
+			writer.close();
+			
+			//open the newly created test file
+			File testFile = new File(testFilePath);
+			long originalFileLength = testFile.length();
+
+			
+			//save the newly created test file on server
+			URI uri = esClient.saveImageFileToServer(testFile);
+			assertTrue("Server down",uri!=null);
+			
+			File file = esClient.loadImageFileFromServer(uri);
+			ExpenseItem expenseItem = new ExpenseItem("name","Air Fare","description","USD", new BigDecimal(66.69), new Date(), false);
+			expenseItem.setUri(uri);
+			assertEquals("The image was not saved to the expense item",expenseItem.getUri(), uri);	
+			expenseItem.setUri(null);
+			assertEquals("The image has been deleted",expenseItem.getUri(), null);	
+			
+		}catch (Exception e) {
+			fail("Server down");
+		}
+	}
 ```  
 **Use Case Name**: Taking photograph of a receipt  
 **Participating Actors**: Claimant  
@@ -927,7 +962,42 @@ public void testSaveImageAndLoadingImage(){
 
 #####[US06.03.01]  
 ```java
-PUT CODE HERE MEGAN
+	public void testImage() throws ParseException, AlreadyExistsException{
+		try {
+			ESClient esClient = new ESClient();
+			String fileContent ="Test file content";
+			//create a test file
+			String folder = Environment.getExternalStorageDirectory()
+					.getAbsolutePath() + "/tmp";
+			File folderF = new File(folder);
+			if (!folderF.exists()) {
+				folderF.mkdir();
+			}		
+			String testFilePath = folder + "/"+ String.valueOf(System.currentTimeMillis()) + ".txt";
+			PrintWriter writer = new PrintWriter(testFilePath, "UTF-8");
+			writer.println(fileContent);
+			writer.close();
+			
+			//open the newly created test file
+			File testFile = new File(testFilePath);
+			long originalFileLength = testFile.length();
+
+			
+			//save the newly created test file on server
+			URI uri = esClient.saveImageFileToServer(testFile);
+			assertTrue("Server down",uri!=null);
+			
+			File file = esClient.loadImageFileFromServer(uri);
+			ExpenseItem expenseItem = new ExpenseItem("name","Air Fare","description","USD", new BigDecimal(66.69), new Date(), false);
+			expenseItem.setUri(uri);
+			assertEquals("The image was not saved to the expense item",expenseItem.getUri(), uri);	
+			expenseItem.setUri(null);
+			assertEquals("The image has been deleted",expenseItem.getUri(), null);	
+			
+		}catch (Exception e) {
+			fail("Server down");
+		}
+	}
 ```  
 **Use Case Name**: Retaking photograph of a receipt  
 **Participating Actors**: Claimant  
