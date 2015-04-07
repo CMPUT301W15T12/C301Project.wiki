@@ -4,57 +4,57 @@
  [Expense Items / Listing](#expense-items--listing) | [Expense Items / Receipts](#expense-items--receipts)   
  [Expense Claims / Statuses](#expense-claims--statuses) | [Expense Claims / Approval](#expense-claims--approval)   
  [Expense Claims / Offline](#expense-claims--offline) | [Geolocation](#geolocation) | [Other](#other)     
-###Expense Claims / Overall
-#####[US01.01.01,US01.02.01]  
-**Use Case Name**: NewClaim <br>
-**Participating Actors**: Claimant <br>
-**Goal**: Claimant creates a new claim <br>
-**Trigger**: Claimaint presses 'Add claim' button from the ClaimList page <br>
-**Precondition**: Claimant successfully logged in <br>
-**Postcondition**: The new claim is added to the list of claims on the claim page. <br>
-**Basic Flow**: <br>
-1. System displays details of claims already created (claim page)<br>
-2. Claimaint selects add claim<br>
-3. System opens page with information about the new claim to fill in <br>
-4. Claimant fills in all required information and any extra information (including destinations in a separate tab) <br>
-5. Claimant presses done <br>
-6. System adds the claim to the list of claims and returns to claim page<br>
-**Exceptions**: <br>
-2.Vital claim information missing<br>
-2.1.Toast shows up saying "incomplete fields" (stays on add claim page) <br>
+###Expense Claims / Overall  
+#####[US01.01.01,US01.02.01]   
+**Use Case Name**: NewClaim  
+**Participating Actors**: Claimant  
+**Goal**: Claimant creates a new claim  
+**Trigger**: Claimaint presses 'Add claim' button from the ClaimList page  
+**Precondition**: Claimant successfully logged in  
+**Postcondition**: The new claim is added to the list of claims on the claim page.  
+**Basic Flow**:  
+1. System displays details of claims already created (claim page)  
+2. Claimaint selects add claim  
+3. System opens page with information about the new claim to fill in  
+4. Claimant fills in all required information and any extra information (including destinations in a separate tab)  
+5. Claimant presses done  
+6. System adds the claim to the list of claims and returns to claim page  
+**Exceptions**:  
+2.Vital claim information missing  
+2.1.Toast shows up saying "incomplete fields" (stays on add claim page)  
 4. End date is before start date  
 4.1. User not allowed to add claim, and toasts "end date needs to be after start date"  
 
 #####[US01.03.01]  
-**Use Case Name**: ViewClaim <br>
-**Participating Actors**: Claimant <br>
-**Goal**: Claimant views fields associated with a claim. <br>
-**Trigger**:Claimant chooses a claim from the claim list page. <br>
-**Precondition**: Claimant has existing claims, and has chosen one <br>
-**Postcondition**: The claim's attributes appear on the screen. <br>
-**Basic Flow**: <br>
-1. Claimant is on the claim list page <br>
-2. Claimant clicks the claim they want to view <br>
-3. System sends claimant to the claim page <br>
-4. Claimaint views the details of the claim <br>  
-**Exceptions**: <br>
+**Use Case Name**: ViewClaim  
+**Participating Actors**: Claimant  
+**Goal**: Claimant views fields associated with a claim.  
+**Trigger**:Claimant chooses a claim from the claim list page.  
+**Precondition**: Claimant has existing claims, and has chosen one  
+**Postcondition**: The claim's attributes appear on the screen  
+**Basic Flow**:  
+1. Claimant is on the claim list page  
+2. Claimant clicks the claim they want to view  
+3. System sends claimant to the claim page  
+4. Claimaint views the details of the claim  
+**Exceptions**:  
 3. Some claim information is missing because it was not filled out  
 3.1. System does not show that information  
 
 #####[US01.04.01]  
-**Use Case Name**: EditClaim <br>
-**Participating Actors**: Claimant <br>
-**Goal**: Claimant updates any fields associated with a claim. <br>
-**Trigger**:Claimant chooses the edit option from the claim page menu. <br>
-**Precondition**: Claimant has chosen a claim, is on the claim page, and editing is allowed <br>
-**Postcondition**: The claim's attributes have been updated to match the claimaints changes. <br>
-**Basic Flow**: <br>
-1. System displays details of all claims <br>
-2. Claimaint selects "edit" on a claim from the claim page menu <br>
-3. System opens edit page with the current information about the claim <br>
-4. Claimant changes all or some of the claim attributes <br>
-5. Claimant presses done <br>
-6. System updates the claim and returns to the claim page <br>
+**Use Case Name**: EditClaim  
+**Participating Actors**: Claimant  
+**Goal**: Claimant updates any fields associated with a claim  
+**Trigger**:Claimant chooses the edit option from the claim page menu  
+**Precondition**: Claimant has chosen a claim, is on the claim page, and editing is allowed  
+**Postcondition**: The claim's attributes have been updated to match the claimaints changes  
+**Basic Flow**:  
+1. System displays details of all claims  
+2. Claimaint selects "edit" on a claim from the claim page menu  
+3. System opens edit page with the current information about the claim  
+4. Claimant changes all or some of the claim attributes  
+5. Claimant presses done  
+6. System updates the claim and returns to the claim page  
 
 #####[US01.05.01]  
 **Use Case Name**: DeleteClaim  
@@ -65,29 +65,28 @@
 **Postcondition**: Claim gets removed from list of expense claims  
 **Basic Flow**:  
 1.System displays details of the claim  
-2.	Claimant selects delete claim option in the menu   
-3.	System prompts user if they want to delete the claim  
-4.	Claimant confirms deletion  
-5.	System removes the claim from the list of expense items and returns back to the list of expense claims  
+2.Claimant selects delete claim option in the menu   
+3.System prompts user if they want to delete the claim  
+4.Claimant confirms deletion  
+5.System removes the claim from the list of expense items and returns back to the list of expense claims  
 **Exceptions**:  
 4.Claimant cancels deletion  
 4.1.	Return to step 1  
 
-#####[US01.06.01]
-As a claimant, I want entered information to be remembered, so that I do not lose data.
-**Use Case Name**: SaveClaim  <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant saves a claim   <br>
-**Trigger**: Claimant chooses the "save claim" option on the Claim page<br>
-**Precondition**: Claimant has navigated to the desired Claim page  <br>
-**Postcondition**: Claim gets saved  <br>
-**Basic Flow**:   <br>
-1. Claimant chooses the "save Claim" option.    <br>
-2. System stores data in a file to be saved for later    <br>
-3. Claimant is taken back to the claim list page  <br> 
-**Exceptions**:  <br>
-3.Not all required information filled out  <br>
-3.1.	Prompt them to fill the rest out    <br>
+#####[US01.06.01]  
+**Use Case Name**: SaveClaim  
+**Participating Actors**: Claimant  
+**Goal**: Claimant saves a claim  
+**Trigger**: Claimant chooses the "save claim" option on the Claim page  
+**Precondition**: Claimant has navigated to the desired Claim page  
+**Postcondition**: Claim gets saved  
+**Basic Flow**:  
+1. Claimant chooses the "save Claim" option.  
+2. System stores data in a file to be saved for later  
+3. Claimant is taken back to the claim list page   
+**Exceptions**:  
+3.Not all required information filled out  
+3.1.	Prompt them to fill the rest out  
 #####[US01.07.01]  
 **Use Case Name**: AttachGeolocationToDestination  
 **Participating Actors**: Claimant  
@@ -99,33 +98,48 @@ As a claimant, I want entered information to be remembered, so that I do not los
 1. Add button is pressed  
 2. System asks user if they want to include a geolocation by remote location or their home location   
 3. User selects geolocation by map (remote) or system automatically takes the home location (home)  
-###Expense Claims  / Listings
-#####[US02.01.01]
-**Use Case Name**: ListClaim<br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant can view list of all claims  <br>
-**Trigger**: Claimant is on claim list page  <br>
-**Precondition**: Claims must exist <br>
-**Postcondition**:  Claims are viewable <br> 
-**Basic Flow**:  <br>
-1. System display shows the list of claims, along with its' attributes <br>
+###Expense Claims  / Listings  
+#####[US02.01.01]  
+**Use Case Name**: ListClaim  
+**Participating Actors**: Claimant  
+**Goal**: Claimant can view list of all claims  
+**Trigger**: Claimant is on claim list page  
+**Precondition**: Claims must exist  
+**Postcondition**:  Claims are viewable  
+**Basic Flow**:  
+1. System display shows the list of claims, along with their attributes 
 
 #####[US02.02.01]  
-**Use Case Name**: SortClaims<br>
-**Participating Actors**: Claimant  <br>
-**Goal**: ClaimList will be organized by start date <br>
-**Trigger**: There are at least 2 claims in the claim list  <br>
-**Precondition**: There are at least 2 claims in the claim list  <br>
-**Postcondition**:  Claims are sorted by start date <br>
-**Basic Flow**:  <br>
-1. New claim created (save claim pressed) <br>
-2. System checks existing claims by start date <br>
-3. System adds new claim to appropriate place in claims<br>
-**Exceptions**:  <br>
-2.Only one tag<br>
-2.1 Do not need to sort<br>
+**Use Case Name**: SortClaims  
+**Participating Actors**: Claimant  
+**Goal**: ClaimList will be organized by start date  
+**Trigger**: Claimant is on claim list page   
+**Precondition**: There are at least 2 claims in the claim list  
+**Postcondition**:  Claims are sorted by start date  
+**Basic Flow**:  
+1. New claim created (save claim pressed)  
+2. System checks existing claims by start date  
+3. System adds new claim to appropriate place in claims  
+**Exceptions**:  
+2.Only one claim  
+2.1 Do not need to sort  
+2. There are claims with the same date  
+2.1. The order of these claims are sorted by which one was entered first  
 
 #####[US02.03.01]   
+**Use Case Name**: FilterTags  
+**Participating Actors**: Claimant  
+**Goal**:  To show only the claims with certain tag(s)  
+**Trigger**:  Claimant enters a tag in the search bar  
+**Precondition**:  Claims exists with the searched tag  
+**Postcondition**:  The claims with the searched tag are shown in the claim list  
+**Basic Flow**:  
+1. Claimant enters a tag (or multiple tags) in the search bar  
+2. Claimant hits search  
+3. System shows only the claims with the searched tag  
+**Exceptions**:  
+3. No claim exists with the tag  
+3.1 Nothing is shown  
 
 ###Expense Claims / Tags
 #####[US03.01.01]  
