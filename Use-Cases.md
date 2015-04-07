@@ -1449,6 +1449,19 @@ Approver user name as the approver
 
 ###Geolocation
 #####[US10.01.01]   
+```java
+public void testaddHomeLocation(){
+	//get a fake location to add (earlier tests are testing the ability to get the location properly
+	Location loc = new Location("dummyprovider");
+	loc.setLatitude(20.3);
+	loc.setLongitude(52.6);
+		
+	User user = new User("Sarah", "132");
+	user.setLocation(loc);
+		
+	assertTrue(user.getLocation().equals(loc));
+}
+```  
 **Use Case Name**: setHomeGeolocation  
 **Participating Actors**: Claimant  
 **Goal**: Claimant is able to set a home geolocation in the app.  
@@ -1464,6 +1477,16 @@ Approver user name as the approver
 3.1. Claimant cannot create a new user when there is no internet connection  
 
 #####[US10.02.01]  
+```java
+public void testgetRemoteLocation(){
+	Location loc = new Location("dummyprovider");
+	loc.setLatitude(20.3);
+	loc.setLongitude(52.6);
+	User user = new User("Sarah", "132");
+	user.setLocation(loc);
+	assertTrue(user.getLocation().equals(loc));
+}
+```  
 **Use Case Name**: SpecifyGeolocation  
 **Participating Actors**: Claimant  
 **Goal**: Claimant is able to specify a geolocation either by GPS or by manually using a map.  
@@ -1484,6 +1507,16 @@ Approver user name as the approver
 2b. Device cannot get GPS  
 2b.1. Toast pops up that says a GPS location can not be found  
 #####[US10.03.01]  
+```java
+public void testviewLocations(){
+	Location loc = new Location("dummyprovider");
+	loc.setLatitude(20.3);
+	loc.setLongitude(52.6);
+	User user = new User("Sarah", "132");
+	user.setLocation(loc);
+	assertNotNull("No location in list", user.getLocation());
+}
+```  
 **Use Case Name**: ViewGeolocations  
 **Participating Actors**: Claimant  
 **Goal**: View all geolocations associated with a user  
