@@ -127,7 +127,7 @@
 2.Only one claim  
 2.1 Do not need to sort  
 2. There are claims with the same date  
-2.1. The order of these claims are sorted by which one was entered first  
+2.1. The order of these claims are sorted from most recently made to least recently made    
 
 #####[US02.03.01]   
 **Use Case Name**: ClaimColour  
@@ -179,9 +179,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii. System creates tag      
 3.System refreshes and updates the tag list   
 **Exceptions**:  
-2.c.ii. Tag already exists:  
-2.c.ii.a.1. Does not let user create the tag 
-2.c.ii.a.2. System stays on manage tags page  
+2c.ii. Tag already exists:  
+2c.ii.a.1. Does not let user create the tag 
+2c.ii.a.2. System stays on manage tags page  
  
 
 #####[US03.03.01]
@@ -394,7 +394,7 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Goal**: be able to retake the photo of the receipt   
 **Trigger**: Claimant presses the photo button while adding/editing an expense item
 **Precondition**: Claimant is adding/editing an expense item, and there is already a photo added under the current expense item  
-**Postcondition**: The exisiting photo is removed. Re-assign the ImageButton's onclick listener from viewing photo to taking photo  
+**Postcondition**: The existing photo is removed. Re-assign the ImageButton's onclick listener from viewing photo to taking photo  
 **Basic Flow**:
 1. User clicks on image  
 2. User is taken to camera app and takes new picture  
@@ -425,39 +425,40 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Postcondition**: Selected claim's status is set to "Submitted"   
 **Basic Flow**:    
 1. System displays details of the claim  
-2. Claimant selects the submit claim option  
+2. Claimant selects the submit claim option from the menu  
 3. System updates the claim in the list of expense items and returns back to the list of expense claims, and adds claim to an approver's claim list.
 
 #####[US07.02.01]  
 **Use Case Name**: IncompleteClaimPrompt  
 **Participating Actors**: Claimant   
-**Goal**: Claimaint submits a claim  
-**Trigger**: Claimaint chooses the submit claim option  
-**Precondition**: Claimaint has selected a claim (not in "Submitted" or "Approved" status) and is viewing the claim page with some of the field values missing  
+**Goal**: Claimant submits a claim  
+**Trigger**: Claimant chooses the submit claim option  
+**Precondition**: Claimant has selected a claim (not in "Submitted" or "Approved" status) and is viewing the claim page with some of the field values missing  
 **Postcondition**: Prompt is shown  
 **Basic Flow**:    
 1. System displays details of the claim with missing field values  
 2. Claimant selects the submit option  
-3. System prompts Claimant that there are missing field values  
+3. System warns Claimant that there are missing field values  
+4. Claimant can decide to continue with the submission, or cancel the submission    
 
 #####[US07.03.01]  
 **Use Case Name**: ReturnedStatus  
 **Participating Actors**: Claimant   
-**Goal**: Claimaint edits a returned claim  
-**Trigger**: Claimaint selects edit option   
-**Precondition**: Claimaint is viewing the claim page, and selected claim is in "Returned" status  
+**Goal**: Claimant edits a returned claim  
+**Trigger**: Claimant selects edit option   
+**Precondition**: Claimant is viewing the claim page, and selected claim is in "Returned" status  
 **Postcondition**: Selected claim is updated  
 **Basic Flow**:    
 1. System displays details of the claim  
-2. Claimant edits field values and selects save option  
+2. Claimant edits field values and presses done   
 3. System updates the claim in the list of expense items and returns back to the list of expense claims   
 
 #####[US07.04.01]  
 **Use Case Name**: ApprovedStatus  
-**Participating Actors**: Approver   
+**Participating Actors**: Claimant   
 **Goal**: Claimant views a approved claim which he can't edit    
-**Trigger**: Claimaint selects edit option  
-**Precondition**: Claimaint is viewing the claim page and selected claim is in "Approved" status  
+**Trigger**: Claimant selects edit option  
+**Precondition**: Claimant is viewing the claim page and selected claim is in "Approved" status  
 **Postcondition**: N/A  
 **Basic Flow**:    
 1. System displays details of the claim  
@@ -467,201 +468,230 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 #####[US07.05.01]  
 **Use Case Name**: ApproverComments  
 **Participating Actors**: Claimant   
-**Goal**: Claimaint views the approver and their comments of a claim in "Approved" status  
-**Trigger**: Claimaint selects the see comments option  
-**Precondition**: Claimaint is viewing the claim page and selected claim is in "Approved" status  
+**Goal**: Claimant views the approver and their comments of a claim in "Approved" status  
+**Trigger**: Claimant selects the see comments option  
+**Precondition**: Claimant is viewing the claim page and selected claim is in "Approved" status  
 **Postcondition**: Claim approver and their comments are obtained  
 **Basic Flow**:    
 1. System displays details of the claim  
-2. Claimant selects the see comments option  on the claim page menu   
-3. System outputs approver info and comment of the Claimant   
+2. Claimant selects the see comments option from the menu on the claim info page  
+3. System outputs approver info and comments for that claim    
 
 ###Expense Claims / Approval  
-#####[US08.01.01, US08.02.01, US08.04.01]
-**Use Case Name**: OpenApprovingClaim<br>
-**Participating Actors**: Approver <br>
-**Goal**: Approver open a claim page<br>
-**Trigger**: Approver clicks on a Claim from the Claim List<br>
-**Precondition**: Approver has chosen to view the Approver's Claims <br>
-**Postcondition**: System opens Claim page <br>
-**Basic Flow**:<br>
-1.      Claimant clicks a Claim from the Claim Page <br>
-2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name, as well as a list of expense items sorted in order of entry, showing for each expense item: the date, the category, the description, amount, currency, and the prescence of a receipt.<br>
+#####[US08.01.01, US08.02.01]
+**Use Case Name**: ViewApprovingClaim  
+**Participating Actors**: Approver  
+**Goal**: Approver can see the list of submitted claims   
+**Trigger**: Approver clicks on submitted claims tab    
+**Precondition**: Approver has chosen to view the Approver's Claims  
+**Postcondition**: N/A 
+**Basic Flow**:  
+1. Claimant views the list of submitted claims by clicking on the submitted claim tab, sorted in order of oldest to newest  
 
-#####[US08.03.01]        
-**Use Case Name**: OpenApprovingItem<br>
-**Participating Actors**: Approver<br>
-**Goal**: Approver open an Item page<br>
-**Trigger**: Approver clicks on a Item from the Claim Page<br>
-**Precondition**: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
-**Postcondition**: System opens Item Page <br>
-**Basic Flow**:<br>
-1.      Claimant clicks a Claim from the Claim Page <br>
-2.	System opens Claim page with a filled in fields containing the Claim's summary information, including the claimant name, the starting date of travel, the destination(s) of travel, the claim status, total currency amounts, and any approver name.<br>
+#####[US08.03.01]  
+**Use Case Name**: View Approver Claim Info  
+**Participating Actors**: Approver  
+**Goal**: Approver views the info about a submitted claim  
+**Trigger**: Approver clicks on a claim from the submitted Claim Page  
+**Precondition**: Approver has chosen to view the Approver's Claims     
+**Postcondition**: System opens the approver claim info page     
+**Basic Flow**:  
+1.      Claimant clicks a Claim from the Claim Page  
+2.	System opens Claim page displaying the necessary information  
 
-#####[US08.05.01]
-    //for US08.05.01 test case - see US06.02.01 test case
-**Use Case Name**: OpenPhotoItem  <br>
-**Participating Actors**: Approver  <br>
-**Goal**: Approver opens photo <br>
-**Trigger**: Approver clicks on a Item from the Claim Page<br>
-**Precondition**: Approver has chosen to view the Approver's Claims and has a chosen a claim to from the claim list <br>
-**Postcondition**: N/A <br>
-**Basic Flow**:<br>
-1.      Approver clicks a Item from the Claim Page <br>
-2.	    System opens Item Page with all the summary info of the expense item.<br>
-3.      Approver click on the photo. <br>
-4.      System opens page with the enlarged photo.
+#####[US08.04.01]
+**Use Case Name**: View Approver Claim Expense Items
+**Participating Actors**: Approver  
+**Goal**: Approver can see the list of submitted claims   
+**Trigger**: Approver clicks on submitted claims tab    
+**Precondition**: Approver has chosen to view the Approver's Claims  
+**Postcondition**: N/A 
+**Basic Flow**:  
+1. Approver clicks a submitted claim  
+2. System takes approver to approver claim info page  
+3. Approver can see all expense items related to the submitted claim  
+
+#####[US08.05.01]  
+**Use Case Name**: OpenPhotoItem  
+**Participating Actors**: Approver  
+**Goal**: Approver opens photo  
+**Trigger**: Approver clicks on an expense item from the Claim Page  
+**Precondition**: Approver has chosen to view the Approver's Claims and has a chosen a claim from the claim list  
+**Postcondition**: N/A   
+**Basic Flow**:  
+1. Approver clicks an expense item from the Claim Page  
+2. System opens approver expense item page with all the summary info of the expense item  
+3. Approver clicks on the photo displayed on the approver expense item page    
+4. System opens page with the enlarged photo  
 
 #####[US08.06.01]  
-**Use Case Name**: AddComment<br>
-**Participating Actors**: Claimant<br>
-**Goal**: Approver adds a comment<br>
-**Trigger**: Approver clicks the "Add Comment" button on the claim page<br>
-**Precondition**: Approver has navigated to the desired claim page<br>
-**Postcondition**: Claim gets a comment<br>
-**Basic Flow**:<br>
-1.      Claimant clicks "Add Comment" button on the claim page. <br>
-2.	System opens page with a filled in field containing the Approver's user name and an editable field containing any existing comments.<br>
-3.	Approver modifies comments and clicks done.<br>
-4.	System adds comment to Claim.<br>
+**Use Case Name**: AddComment  
+**Participating Actors**: Approver  
+**Goal**: Approver adds a comment  
+**Trigger**: Approver clicks the "Add Comment" button on the claim page  
+**Precondition**: Approver has navigated to the desired approver claim page  
+**Postcondition**: Claim gets a comment  
+**Basic Flow**:   
+1. Approver clicks "Add Comment" button on the claim page  
+2. System opens dialog to enter comment   
+3. Approver enters comments and clicks add  
+4. System adds comment to Claim  
 
 #####[US08.07.01]  
-**Use Case Name**: ReturnClaim<br>
-**Participating Actors**: Approver<br>
-**Goal**: Returning a claim <br>
-**Trigger**: Approver clicks the "return claim" button on a claim page<br>
-**Precondition**: Approver has navigated to the desired claim page<br>
-**Postcondition**: Claim gets Returned<br>
-**Basic Flow**:<br>
-1.  Approver clicks "Return Claim" Button.<br> 
-2.	System opens a confirmation box.<br>
-3.	Approver clicks confirm.<br> 
-4.	System returns Claim to Claimant's Claims. System changes Claim Status to "Returned". System adds Approver user name to the list of approvers.<br>
-**Exceptions**:<br>
-1.Approver is also Claimant <br>
-1.1     Error Message, cannot approve own claim <br>
-1.2     System returns to Claim Page
-3.User Clicks cancel<br>
-3.1.	System returns to Claim Page<br>
+**Use Case Name**: ReturnClaim  
+**Participating Actors**: Approver   
+**Goal**: Returning a claim  
+**Trigger**: Approver clicks the "return claim" button on a claim page  
+**Precondition**: Approver has navigated to the desired claim page and has added a comment  
+**Postcondition**: Claim gets Returned  
+**Basic Flow**:  
+1. Approver clicks "Return Claim" Button  
+2. System opens a confirmation box  
+3. Approver confirms return    
+4. System returns Claim to Claimant's Claims. System changes Claim Status to "Returned". System adds Approver user name as the approver   
+**Exceptions**:  
+1. Approver is also Claimant  
+1.1. Error Message, cannot approve own claim  
+1.2. System returns to Claim Page  
+3. Approver Clicks cancel  
+3.1. System returns to Claim Page  
 
-#####[US08.08.01,US08.09.01]   
-**Use Case Name**: ApproveClaim  <br>
-**Participating Actors**: Approver  <br>
-**Goal**: Approving a claim   <br>
-**Trigger**: Approver clicks the "approve claim" button on a claim page<br>
-**Precondition**: Approver has navigated to the desired claim page and Approver is not the Claimant<br>
-**Postcondition**: Claim gets Approved  <br>
-**Basic Flow**:   <br>
-1.      Approver clicks "Approve Claim" Button.    <br>
-2.	System opens a confirmation box.    <br>
-3.	Approver clicks confirm.     <br>
-4.	System returns Claim to Claimant's Claims. System changes Claim Status to "Approved". System adds Approver user name to the list of approvers.         <br>
+#####[US08.08.01]   
+**Use Case Name**: ApproveClaim  
+**Participating Actors**: Approver  
+**Goal**: Approving a claim  
+**Trigger**: Approver clicks the "approve claim" button on a claim page  
+**Precondition**: Approver has navigated to the desired claim page and has added a comment  
+**Postcondition**: Claim gets Approved  
+**Basic Flow**:  
+1. Approver clicks "Approve Claim" Button  
+2. System opens a confirmation box  
+3. Approver confirms approval  
+4. System returns Claim to Claimant's Claims as approved. System changes Claim Status to "Approved". System adds Approver user name as the approver  
+**Exceptions**:  
+1. Approver is also Claimant  
+1.1. Error Message, cannot approve own claim  
+1.2. System returns to Claim Page 
+3.User Clicks cancel  
+3.1. System returns to Claim Page  
 
-**Exceptions**:  <br>
-3.User Clicks cancel   <br>
-3.1.	System returns to Claim Page   <br>
+#####[US08.09.01]  
+**Use Case Name**: CannotApproveOwnClaim  
+**Participating Actors**: Approver  
+**Goal**: Approver is not allowed to approve/return their own claims  
+**Trigger**: Approver clicks the approve or edit claim button on a claim page or tries to add a comment  
+**Precondition**: Approver has navigated to the desired claim page  
+**Postcondition**: N/A  
+**Basic Flow**:  
+1. Approver clicks add comment, approve, or edit Button  
+2. System toasts that you cannot comment, approve, or edit your own claim    
+Approver user name as the approver  
 
-###Expense Claims / Offline
+###Expense Claims / Offline  
 #####[US09.01.01]
-**Use Case Name**: OfflineClaim  <br>
-**Participating Actors**: Claimaint  <br>
-**Goal**: Making offline claims <br>
-**Trigger**: The claimant has no internet connection and chooses the option to work offline<br>
-**Precondition**: Claimant has no internet<br>
-**Postcondition**: Expense/item is saved locally and will be uploaded automatically after getting an internet connection. <br>
-**Basic Flow**:   <br>
-1.      Claimant clicks offline mode button.    <br>
-2.	System toasts confirmation.    <br>
-3.	Claimant clicks online mode button.     <br>
-4.	System saves the information updated when connection back up         <br>
-
-**Exceptions**:  <br>
-1. Claimant has internet connection <br>
-1.1     Toast cannot go to offline mode<br>	
+**Use Case Name**: OfflineClaim  
+**Participating Actors**: Claimant  
+**Goal**: Making offline claims   
+**Trigger**: The claimant has no internet connection and chooses the option to work offline  
+**Precondition**: Claimant has no internet, and has previously made an account  
+**Postcondition**: Claim/Expense item is saved locally and will be uploaded once user chooses to save after getting an internet connection  
+**Basic Flow**:  
+1. Claimant logs into account and adds claim/expense items etc...  
+2. Claimant uses save button in menu  
+3. System information is saved locally  
+4. Claimant goes back online and uses save button in menu   
+5. System saves the updated information to the server   
 
 ###Geolocation
 #####[US10.01.01]   
 **Use Case Name**: setHomeGeolocation  
 **Participating Actors**: Claimant  
 **Goal**: Claimant is able to set a home geolocation in the app.  
-**Trigger**:   
-**Precondition**:   
-**Postcondition**:   
-**Basic Flow**: <br>
-1. 
+**Trigger**: User presses add geolocation     
+**Precondition**: User is creating an account     
+**Postcondition**: A geolocation is added as a home location to the newly created user     
+**Basic Flow**:  
+1. System asks user to add a location remotely or using GPS  
+2. User selects a location remotely from a map, or uses the GPS coordinates  
+3. System saves the location to the user when user is created 
 **Exceptions**:  
+3. Claimant has no internet when creating a user  
+3.1. Claimant cannot create a new user when there is no internet connection  
+
 #####[US10.02.01]  
 **Use Case Name**: SpecifyGeolocation  
 **Participating Actors**: Claimant  
 **Goal**: Claimant is able to specify a geolocation either by GPS or by manually using a map.  
-**Trigger**:  
-**Precondition**:  
-**Postcondition**:  
-**Basic Flow**: <br>
-1.  
+**Trigger**:  User selects add geolocation when creating a new account  
+**Precondition**:  User is creating an account and has internet connection  
+**Postcondition**:  User has a location associated to it  
+**Basic Flow**:  
+1. System asks user to add a location remotely or using GPS  
+2. User selects a location remotely from a map, or uses the GPS coordinates  
+&nbsp;&nbsp;&nbsp;a. choose location remotely  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i. New activity with a map is opened  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii. User long clicks on a location to set that as their location  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii. User presses done and is taken back to new account page  
+&nbsp;&nbsp;&nbsp;b. choose location using GPS  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i. system gets coordinates from GPS 
+3. System saves the location to the user when user is created  
 **Exceptions**:  
+2b. Device cannot get GPS  
+2b.1. Toast pops up that says a GPS location can not be found  
 #####[US10.03.01]  
 **Use Case Name**: ViewGeolocations  
 **Participating Actors**: Claimant  
-**Goal**: 
-**Trigger**: 
-**Precondition**: 
-**Postcondition**: 
-**Basic Flow**: <br>
-1. 
-**Exceptions**: 
+**Goal**: View all geolocations associated with a user  
+**Trigger**: User selects see locations from the claim info page menu  
+**Precondition**: User has set locations on a claim  
+**Postcondition**: A map showing all the locations of a claim is shown  
+**Basic Flow**:  
+1. After selecting see locations, the system opens a new activity with a map and all locations  
 ###Other  
 
 ####Login
-#####[DC01.01]<br>
-**Use Case Name**: Login <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant logs in to previously created account   <br>
-**Trigger**: Claimant opens the app  <br>
-**Precondition**: Program is opened  <br>
-**Postcondition**: The Claimant object is available to other use cases  <br>
-**Basic Flow**:  <br>
-1. System displays a prompt for the user name and password  <br>
-2.	User enters user name, and then password, and presses the 'login' button<br>
-3.      System displys the user's claimlist by default <br>
-4.      User chooses to view their claim list or their approver claim list <br>
-5. System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims.  <br>
-
+#####[DC01.01]  
+**Use Case Name**: Login  
+**Participating Actors**: Claimant  
+**Goal**: Claimant logs in to previously created account  
+**Trigger**: Claimant opens the app  
+**Precondition**: Program is opened  
+**Postcondition**: The Claimant object is available to other use cases  
+**Basic Flow**:  
+1. System displays a prompt for the user name and password  
+2. User enters user name, and then password, and presses the 'login' button  
+3. System displays the user's claim list by default  
+4. User chooses to view their claim list or their approver claim list
+5. System retrieves the Claims associated to the Claimant if they choose to manage their own claims, otherwise System retrieves the Claims associated to the Approver. System displays summary info of Claims  
 **Exceptions**: <br>
-2.No account registered with that user name   <br>
-2.1.	Prompt to choose a different user name or create a new account   <br>
+2. No account registered with that user name  
+2.1. Prompt to choose a different user name or create a new account 
 
 #####[DC01.02]  
-**Use Case Name**: AddAccount  <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant creates a new account   <br>
-**Trigger**: Claimant clicks the 'create new account' button  <br>
-**Precondition**: Claimant has opened the app, and wants to make a new account <br>
-**Postcondition**: New Claimant account gets created  <br>
-**Basic Flow**:  <br>
-1.	System opens page with blank field for username and password  <br>
-2.	Claimant enters a username enters a password. Then presses the 'Done' button  <br> 
-3.	System proceeds to claim list page  <br>
-
-**Exceptions**:  <br>
-2.username entered is already in use for another account   <br>
-2.1.Prompt to choose a different email address   <br>
+**Use Case Name**: AddAccount  
+**Participating Actors**: Claimant  
+**Goal**: Claimant creates a new account  
+**Trigger**: Claimant clicks the 'create new account' button  
+**Precondition**: Claimant has opened the app, and wants to make a new account  
+**Postcondition**: New Claimant account gets created  
+**Basic Flow**:  
+1. System opens page with blank field for username and password   
+2. Claimant enters a username enters a password. Then presses the 'Done' button   
+3. System proceeds to claim list page  
+**Exceptions**:  
+2.username entered is already in use for another account  
+2.1.Prompt to choose a different email address  
 
 ####Email Claim
-#####[DC02-001]<br>
-**Use Case Name**: EmailClaim  <br>
-**Participating Actors**: Claimant  <br>
-**Goal**: Claimant emails a claim   <br>
-**Trigger**: Claimant chooses the "email claim" option on the Claim page<br>
-**Precondition**: Claimant has navigated to the desired Claim page  <br>
-**Postcondition**: Claim gets emailed  <br>
-**Basic Flow**:   <br>
-1.      Claimant chooses the "email Claim" option.    <br>
-2.	System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information.    <br>
-3.	Claimant enters the email address and subject and clicks done   <br> 
-4.	System sends email to the given email adress. System returns to Claim Page. <br>
-
-**Exceptions**:  <br>
-3.No account registered with that user name   <br>
-3.1.	Prompt to choose a different user name    <br>
+#####[DC02-001]  
+**Use Case Name**: EmailClaim  
+**Participating Actors**: Claimant  
+**Goal**: Claimant emails a claim  
+**Trigger**: Claimant chooses the "email claim" option on the Claim page  
+**Precondition**: Claimant has navigated to the desired Claim page  
+**Postcondition**: Claim information gets emailed  
+**Basic Flow**:  
+1. Claimant chooses the "email Claim" option  
+2. System opens page with a blank field for the email address and subject, with an editable field filled out with the Claim information  
+3. Claimant enters the email address and subject and clicks done   
+4. System sends email to the given email address. System returns to Claim Page  
