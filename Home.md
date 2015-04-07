@@ -8,6 +8,8 @@ Estimation of the application's power usage with the use of the green advisor to
 List of refactoring that we have implemented.  
 [Release Plan](https://github.com/CMPUT301W15T12/C301Project/wiki/Release-Plan)    
 Plan for the major use cases and user stories that need to be done  
+[Sequence Diagrams](https://github.com/CMPUT301W15T12/C301Project/wiki/Sequence-Diagrams)  
+Sequence diagrams for Account Login/ Add Claim/ Add Expense to claim  
 [Tests for the User Stories](https://github.com/CMPUT301W15T12/C301Project/wiki/Tests-for-the-User-Stories)  
 Location of each each user story test   
 [UML Diagram](https://github.com/CMPUT301W15T12/C301Project/wiki/UML-Diagram)   
