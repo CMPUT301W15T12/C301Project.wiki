@@ -1488,13 +1488,35 @@ public void testaddHomeLocation(){
 #####[US10.02.01]  
 ```java
 public void testgetRemoteLocation(){
-	Location loc = new Location("dummyprovider");
-	loc.setLatitude(20.3);
-	loc.setLongitude(52.6);
-	User user = new User("Sarah", "132");
-	user.setLocation(loc);
-	assertTrue(user.getLocation().equals(loc));
-}
+Location loc = new Location("dummyprovider");
+		loc.setLatitude(20.3);
+		loc.setLongitude(52.6);
+		User user = new User("Megan", "132");
+		user.setLocation(loc);
+		Location loc2 = new Location("dummyprovider");
+		loc2.setLatitude(20.3);
+		loc2.setLongitude(52.6);
+		Date d1 = format.parse("01-02-1232");
+		ExpenseItem item = new ExpenseItem("item", "Ground Transport", "Fun","USD",new BigDecimal(123), d1,false);
+		item.setlocation(loc2);
+		ExpenseItem item2 = new ExpenseItem("item", "Ground Transport", "Fun","USD",new BigDecimal(123), d1,false);
+		item2.setlocation(loc2);
+		assertTrue("The home location was not set",user.getLocation().equals(loc));
+		Claim claim = new Claim("Megan", d1, d1, "Description", user, 0);
+		claim.addItem(item);
+		claim.addItem(item2);
+		Location loc4 = new Location("dummyprovider");
+		loc4.setLatitude(20.3);
+		loc4.setLongitude(52.6);
+		//mandatory
+		Destination destination = new Destination("destination", "desc", loc4);
+		claim.addDestination(destination);
+		assertEquals("The item locations and destination locations were not set",claim.getLocations().size(), 3);
+		
+	}
+
+}  
+  
 ```  
 **Use Case Name**: SpecifyGeolocation  
 **Participating Actors**: Claimant  
