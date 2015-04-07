@@ -55,6 +55,9 @@
 4. Claimant changes all or some of the claim attributes  
 5. Claimant presses done  
 6. System updates the claim and returns to the claim page  
+**Exceptions**:  
+2. Claim is not editable  
+2.1. Toast tells user that the claim is not editable  
 
 #####[US01.05.01]  
 **Use Case Name**: DeleteClaim  
@@ -127,129 +130,119 @@
 2.1. The order of these claims are sorted by which one was entered first  
 
 #####[US02.03.01]   
-**Use Case Name**: FilterTags  
+**Use Case Name**: ClaimColour  
 **Participating Actors**: Claimant  
-**Goal**:  To show only the claims with certain tag(s)  
-**Trigger**:  Claimant enters a tag in the search bar  
-**Precondition**:  Claims exists with the searched tag  
-**Postcondition**:  The claims with the searched tag are shown in the claim list  
+**Goal**: All created claims have a colour and picture implying their distance from their home location     
+**Trigger**: User is on claim list page     
+**Precondition**: User has created claims, and has a home location  
+**Postcondition**:  Claims display a colour and picture related to their distance  
 **Basic Flow**:  
-1. Claimant enters a tag (or multiple tags) in the search bar  
-2. Claimant hits search  
-3. System shows only the claims with the searched tag  
-**Exceptions**:  
-3. No claim exists with the tag  
-3.1. Nothing is shown  
+1.  User is on claim list page  
+2. System displays each claim with a colour and image related to their distance from the user's home location   
 
 ###Expense Claims / Tags
 #####[US03.01.01]  
 **Use Case Name**: Adding Tag  
 **Participating Actors**: Claimant  
-**Goal**: Claimant creats tags to categorize claim  
+**Goal**: Claimant creates tags to categorize claim  
 **Trigger**: Claimant clicks the tag field    
 **Precondition**: Claim Existing/In Creation process  
 **Postcondition**:  Tags are visible on display and can be used for filter  
 **Basic Flow**:  
 1. Claimant clicks the tag field  
-1. System shows the list of available tags, so that the user can select one/none/many from that list.  
+1. System shows the list of available tags, so that the user can select one/none/many from that list or create a new one    
 2. User chooses or doesn't choose Tag(s), then presses done.  
-3.System returns to Add Claim page.      
+3.System returns to Add/Edit Claim page.  
 
 #####[US03.02.01]
 **Use Case Name**: Customizing Tags  
 **Participating Actors**: Claimant  
-**Goal**: Claimant Edit available tags  
-**Trigger**: Claimant edits tags  
-**Precondition**: Existing claim/ claim creation in progress/ exits at least 1 tag  
+**Goal**: Claimant edits available tags  
+**Trigger**: Claimant presses manage tags  
+**Precondition**: Existing claim/ claim creation in progress/ exits at least 1 tag 
+**Postcondition** The tags have been successfully added/deleted/edited 
 **Basic Flow**:  
-1. System prompts user with option  
-2. User selects option:  
-a.	Option = delete:  
-i.	User selects tag  
-ii.	System prompts user confirmation  
-iii.	User confirms  
-iv.	System deletes tag from system  
-b.	Option = edit  
-i.	User selects tag  
-ii.	System shows user tag details  
-iii.	User makes changes  
-iv.	System prompts user for confirmation  
-v.	User confirms  
-vi.	System applies changes/updates tag  
-c.	Option = add  
-i.	System prompts user with input  
-ii.	User fills in required input  
-iii.	System creates tag  
-3.	System refreshes and updates to reflect changes  
+1. System prompts user with all existing tags 
+2. User can:  
+&nbsp;&nbsp;&nbsp;a. delete tag   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i. User long clicks tag  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System prompts user confirmation  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii. User confirms deletion   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System deletes tag from system and removes it from any claims that had it    
+&nbsp;&nbsp;&nbsp;b.edit tag   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i.	User clicks tag from list of tags    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii.	System shows user tag details  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii. User makes changes and presses edit    
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv.	System applies changes/updates tag  
+&nbsp;&nbsp;&nbsp;c.add tag  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i. User fills in the tag and presses add  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii. System creates tag      
+3.System refreshes and updates the tag list   
 **Exceptions**:  
-2.c.ii.a)Tag already exists:  
-2.c.ii.a.2)Prompt user to change tag name 
-2.c.ii.a.3)System returns to 2.c.i  
-2.c.ii.b)Tag name too short/long  
-2.c.ii.b.2)Prompt user to change tag length  
-2.c.ii.b.3)System returns to 2.c.i  
+2.c.ii. Tag already exists:  
+2.c.ii.a.1. Does not let user create the tag 
+2.c.ii.a.2. System stays on manage tags page  
+ 
 
 #####[US03.03.01]
 **Use Case name**: Filter claim  
 **Participating Actors**: Claimant    
 **Goal**: Filter claims by tag    
 **Trigger**: Claimant clicks on the search field  
-**Precondition**: Existing claims in view and Claimant has navigated to the Claim List Page    
-**Postcondition**: Only matching claims in view  
+**Precondition**: Claim exists with tag(s) and Claimant has navigated to the Claim List Page    
+**Postcondition**: Only claims with one or more of the tags searched is in view  
 **Basic flow**:    
 1. Claimant clicks on the search field  
 2. System displays a list of tags for the User to choose from  
 3. User can select one or more tags from the list  
-4. System updates view   
-5. User selects desired claim  
-6. view and input reset to default values:  
+4. System updates view    
 
 ###Expense Items / Overall
 #####[US04.01.01]  
 **Use Case Name**: NewExpenseItem   
-**Participating Actors**: Claimaint   
+**Participating Actors**: Claimant   
 **Goal**: Claimant creates a new expense item for a claim   
-**Trigger**: Claimaint chooses Add Item from the Claim page  
-**Precondition**: The claimant has chosen a claim and is on the claim page.   
+**Trigger**: Claimant chooses Add Expense Item from the Claim info page  
+**Precondition**: The claimant has chosen a claim and is on the claim info page.   
 **Postcondition**:The new expense item is added to the expense items of that particular claim.   
 **Basic Flow**:  
 1. System displays details of claim  
-2. Claimaint selects add item  
+2. Claimant selects add expense item  
 3. System opens page with information about the new item to fill in  
-4. Claimant fills in all or some of the information requested  
+4. Claimant fills in all required information and all or some of the optional information requested  
 5. Claimant presses done   
 6. System adds the item to the claim's expense items and returns to claim info page  
 
 **Exceptions**:   
 2.Claim status is submitted or approved and edits are no longer allowed  
-2.1 Toast shows up saying "no edits allowed" (stays on claim info page)   
+2.1. Toast shows up saying "no edits allowed" (stays on claim info page)   
 
 #####[US04.02.01]  
 **Use Case Name**: ExpenseItemCategorySelection  
 **Participating Actors**: Claimant   
-**Goal**: Claimaint is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
-**Trigger**: Claimaint selects the category option for an expense item  
-**Precondition**:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
+**Goal**: Claimant is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
+**Trigger**: Claimant selects the category option for an expense item  
+**Precondition**:  The clamant is currently creating/editing a valid expense item on the new expense item/edit expense item page  
 **Postcondition**: The category of the expense item is now the category that the claimant selected from the possible choices  
 **Basic Flow**:   
-1. claimaint selects the category option  
+1. claimant selects the category option  
 2. system prompts claimant to choose a category from a spinner  
 3. claimant selects category  
 4. system shows the selected category in the view for category  
 **Exceptions**:   
-3.claimaint does not choose anything from the spinner  
+3.claimant does not choose anything from the spinner  
 3.1 system stops showing spinner  
 3.2 category view does not change from what it was previously  
 
 #####[US04.03.01]  
 **Use Case Name**: ExpenseItemCurrencySelection  
 **Participating Actors**: Claimant   
-**Goal**: Claimaint is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
-**Trigger**: Claimaint selects the currency option for an expense item  
-**Precondition**:  The claimaint is currently creating/editing a valid expense item on the new expense item/edit expense item page  
+**Goal**: Claimant is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
+**Trigger**: Claimant selects the currency option for an expense item  
+**Precondition**:  The claimant is currently creating/editing a valid expense item on the new expense item/edit expense item page  
 **Postcondition**: The currency of the expense item is now the currency that the claimant selected from the possible choices  
 **Basic Flow**:   
-1. claimaint selects the currency option  
+1. claimant selects the currency option  
 2. system prompts claimant to choose a currency from a spinner  
 3. claimant selects currency  
 4. system shows the selected currency in the view for currency  
@@ -261,23 +254,23 @@ iii.	System creates tag
 #####[US04.04.01]  
 **Use Case Name**: ExpenseItemFlag  
 **Participating Actors**: Claimant   
-**Goal**: Claimaint flags an expense item as incomplete  
-**Trigger**: Claimaint presses the flag button on the item page  
-**Precondition**: Claimaint has selected an expense item from a claim and is viewing the item page  
+**Goal**: Claimant flags an expense item as incomplete  
+**Trigger**: Claimant presses the flag button on the item page or on the add/edit expense item page  
+**Precondition**: Claimant has selected an expense item from a claim and is viewing the item page, or adding/editing an expense item    
 **Postcondition**: The expense item has a flag  
 **Basic Flow**:   
-1. Claimaint presses the flag button  
+1. Claimant presses the flag button  
 2. System updates flag to pressed position - item is flagged (flag is now red)  
 **Exceptions**:   
 2) flag is already in pressed position  
-2.1) system updates item to unflagged instead of flagged (flag is no longer red)  
+2.1) system updates item to unflagged instead of flagged (flag no longer shows)    
 
 #####[US04.05.01]  
 **Use Case Name**: ExpenseItemView    
 **Participating Actors**: Claimant     
-**Goal**: Claimaint can see the details of an expense item  
-**Trigger**: Claimaint presses the expense item in the expense items for a claim  
-**Precondition**: Claimaint has selected a claim and is viewing the claim page  
+**Goal**: Claimant can see the details of an expense item  
+**Trigger**: Claimant presses the expense item in the expense items for a claim  
+**Precondition**: Claimant has selected a claim and is viewing the claim page  
 **Postcondition**: N/A  
 **Basic Flow**:   
 1. System goes to item page after trigger   
@@ -285,14 +278,14 @@ iii.	System creates tag
 
 #####[US04.06.01]     
 **Use Case Name**: EditExpenseItem  
-**Participating Actors**: Claimaint   
+**Participating Actors**: Claimant   
 **Goal**: Claimant updates any fields associated with an item of a claim.   
 **Trigger**:Claimant chooses the edit option from the item page.  
 **Precondition**: Claimant has chosen a claim and an item in that claim and is on the item page   
-**Postcondition**: The expense item's attributes have been updated to match the claimaints changes.   
+**Postcondition**: The expense item's attributes have been updated to match the claimants changes.   
 **Basic Flow**:  
 1. System displays details of expense item   
-2. Claimaint selects "edit"   
+2. Claimant selects "edit"   
 3. System opens edit page with the current information about the item   
 4. Claimant changes all or some of the item attributes   
 5. Claimant presses done   
@@ -310,13 +303,13 @@ iii.	System creates tag
 **Postcondition**: Expense item gets removed from the list of expense items of the claim it belongs to  
 **Basic Flow**:  
 1.	System displays details of the expense item  
-2.	Claimant selects delete expense item option  
+2.	Claimant presses delete expense item option  
 3.	System prompts user if they want to delete the expense item  
 4.	Claimant confirms deletion  
 5.	System removes the expense item from the list of expense items of the claim it belongs to and returns back to display of claim details  
 **Exceptions**:   
 4.Claimant cancels deletion  
-4.1.	Return to step 1  
+4.1. Return to step 1  
 
 #####[US04.08.01]  
 Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=463550  
@@ -338,7 +331,19 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 4.1.2. System stays on claim info page  
 
 #####[US04.09.01]  
-
+**Use Case Name**: GeolocationOnExpenseItem  
+**Participating Actors**: Claimant  
+**Goal**:  Attach a geolocation on an expense item  
+**Trigger**: Claimant selects include geolocation when adding/editing an expense item  
+**Precondition**: Claimant is on an editable expense item in a claim  
+**Postcondition**: A geolocation is added to an expense item  
+**Basic Flow**:  
+1. Once user selects include geolocation, system asks if claimant wants to include a remote location or home location  
+2. Claimant selects a remote/home location  
+3. Claimant finishes adding/editing the expense item and the geolocation is now included with the expense item  
+**Exceptions**:  
+1. The expense item's claim is not editable
+1.1. Toast displays that claim is not editable  
 ###Expense Items / Listing  
 #####[US05.01.01]  
 **Use Case Name**: ViewExpenseItems   
@@ -349,7 +354,7 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Postcondition**: Claimant can see the expense items on the claim info page.  
 **Basic Flow**:    
 1. Claimant selects a claim from their list of claims  
-2. System displays the claim info page, including the list of all items associated to that claim.  
+2. System displays the claim info page, including the list of all items associated to that claim, and the appropriate image for each expense item   
 **Exceptions**:  
 2. There are no items in the selected claim  
 2.1. The claim info page shows an empty list  
@@ -359,40 +364,42 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Use Case Name**: Taking photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: Being able to save the photo of the receipt for every expense item  
-**Trigger**: Claimaint presses an empty imageButton inside expense item page   
-**Precondition**: Claimaint has selected a expense item and is currently viewing (or creating) the expense item   
+**Trigger**: Claimant presses an empty imageButton while adding/editing an expense item    
+**Precondition**: Claimant is adding/editing an expense item   
 **Postcondition**: A photo of the receipt is taken, and shown inside the expense item page  
 **Basic Flow**:  
 1. User click on an empty ImageButton.  
 2. User is asked to select a camera app  
 3. User takes a photo using the selected camera app  
-4. User click accept, and the photo shows up on the expnese item page   
+4. User click accept, and the photo shows up on the add/edit expense item page with the include photo checkbox selected   
+5. User finishes adding/editing expense item
 **Exceptions**:  
 4.No image is returned from the camera app  
-4.1 System returns to 2  
+4.1 System returns to add/edit expense item page  
 
 #####[US06.02.01]  
 **Use Case Name**: Viewing photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: Being able to view the photo of the receipt for every expense item  
 **Trigger**: Claimaint presses a imageButton "loaded" with a receipt photo inside expense item page  
-**Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
+**Precondition**: Claimant is viewing an expense item, and there is already a photo added under the current expense item  
 **Postcondition**: A maximized receipt photo is shown on the screen   
 **Basic Flow**:
-1. User click on an ImageButton loaded with an exisiting receipt photo  
+1. User clicks on an ImageButton loaded with an existing receipt photo  
 2. User is sent to another activity, and a maximized receipt photo is shown on the screen   
 
 #####[US06.03.01]  
 **Use Case Name**: Retaking photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: be able to retake the photo of the receipt   
-**Trigger**: Claimaint presses the retake photo button  
-**Precondition**: Claimaint is viewing an expnese item, and there is already a photo added under the current expnese item  
+**Trigger**: Claimant presses the photo button while adding/editing an expense item
+**Precondition**: Claimant is adding/editing an expense item, and there is already a photo added under the current expense item  
 **Postcondition**: The exisiting photo is removed. Re-assign the ImageButton's onclick listener from viewing photo to taking photo  
 **Basic Flow**:
-1. User click on the re-take photo button  
-2. The exisiting photo is deleted  
-3. User click on the ImageButton to start the camera  
+1. User clicks on image  
+2. User is taken to camera app and takes new picture  
+3. The existing photo is deleted and the new one takes its place  
+4. User finishes adding/editing expense item  
 
 #####[US06.04.01]  
 **Use Case Name**: Limiting image file size  
@@ -400,7 +407,7 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 **Goal**: Ensure the size of the receipt photo is controlled under an reasonable size     
 **Trigger**: When a photo is returned from the camera     
 **Precondition**: A photo is taken with the camera    
-**Postcondition**: Accept the photo if it's size is under 65536 bytes otherwise reject the photo and promot an error message  
+**Postcondition**: Accept the photo if it's size is under 65536 bytes otherwise reject the photo and display an error message  
 **Basic Flow**:  
 1. User clicks accept photo inside camera app  
 2. Check photo size  
