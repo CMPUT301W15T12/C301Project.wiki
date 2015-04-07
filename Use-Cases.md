@@ -139,7 +139,7 @@
 3. System shows only the claims with the searched tag  
 **Exceptions**:  
 3. No claim exists with the tag  
-3.1 Nothing is shown  
+3.1. Nothing is shown  
 
 ###Expense Claims / Tags
 #####[US03.01.01]  
