@@ -68,13 +68,13 @@ US06.02.01 CMPUT301W15T12Test/ESClientTest/testSaveImageAndLoadingImage()
 
 US06.03.01
 
-US06.04.01 
+US06.04.01 CMPUT301W15T12Test/ViewPhotoActivityTest/testImageSize() 
 
 #####Expense Claims / Statuses
 
 US07.01.01 CMPUT301W15T12Test/ClaimActivityTests/testSubmitStatus()
 
-US07.02.01
+US07.02.01 CMPUT301W15T12Test/AddClaimActivityTests/testIncompleteClaim()
 
 US07.03.01 CMPUT301W15T12Test/ClaimActivityTests/testReturnedStatus()
 
@@ -108,8 +108,8 @@ US09.01.01
 
 #####Geolocation
 
-US10.01.01 CMPUT301W15T12Test/GeolocationTests/addHomeLocation()
+US10.01.01 CMPUT301W15T12Test/GeolocationTests/testaddHomeLocation()
 
-US10.02.01
+US10.02.01 CMPUT301W15T12Test/GeolocationTests/testgetRemoteLocation()
 
-US10.03.01 
+US10.03.01 CMPUT301W15T12Test/GeolocationTests/testviewLocations()
