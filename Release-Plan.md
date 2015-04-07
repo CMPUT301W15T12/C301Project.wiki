@@ -104,10 +104,10 @@
      1.	Timeframe: 1-2 Days
      1.	Description: Create a new user and check if the username/email is already in use. If it is, let the user know to select a different username.(MUST BE CONNECTED ONLINE TO CREATE USER to make sure there are no duplicates created offline.)
 
-8.	Geolocation: 		
+ 8.	Geolocation: 		
      1.	Timeframe: 2-3 Days
      1.	Description: add the geolocation feature to the app. make sure it is working. 
 
-9.	Refactoring and wrap-up: 		
+ 9.	Refactoring and wrap-up: 		
      1.	Timeframe: 1-2 Days
      1.	Description: finish everything and make sure code is working.  wrap everything up and make sure everything is ready for submission.
