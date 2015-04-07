@@ -943,7 +943,41 @@ PUT CODE HERE MEGAN
 
 #####[US06.04.01]  
 ```java
-PUT CODE HERE MEGAN
+	public void testImageSize() throws ParseException, AlreadyExistsException{
+		try {
+			ESClient esClient = new ESClient();
+			String fileContent ="Test file content";
+			//create a test file
+			String folder = Environment.getExternalStorageDirectory()
+					.getAbsolutePath() + "/tmp";
+			File folderF = new File(folder);
+			if (!folderF.exists()) {
+				folderF.mkdir();
+			}		
+			String testFilePath = folder + "/"+ String.valueOf(System.currentTimeMillis()) + ".txt";
+			PrintWriter writer = new PrintWriter(testFilePath, "UTF-8");
+			writer.println(fileContent);
+			writer.close();
+				
+			//open the newly created test file
+			File testFile = new File(testFilePath);
+			long originalFileLength = testFile.length();
+
+				
+			//save the newly created test file on server
+			URI uri = esClient.saveImageFileToServer(testFile);
+			assertTrue("Server down",uri!=null);
+			
+			File file = esClient.loadImageFileFromServer(uri);
+			Bitmap bitmap = BitmapFactory.decodeFile(file.toString());
+			assertTrue("The size of the file is greater than 65536 bytes", file.length() < 65536) ;
+			assertEquals("loaded file's file length doesn't match the original file length",originalFileLength, file.length());	
+				
+		}catch (Exception e) {
+			fail("Server down");
+		}	
+	}
+  
 ```  
 **Use Case Name**: Limiting image file size  
 **Participating Actors**: None   
