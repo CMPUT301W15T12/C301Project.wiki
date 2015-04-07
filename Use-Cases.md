@@ -65,7 +65,7 @@
 **Postcondition**: Claim gets removed from list of expense claims  
 **Basic Flow**:  
 1.System displays details of the claim  
-2.	Claimant selects delete claim option  
+2.	Claimant selects delete claim option in the menu   
 3.	System prompts user if they want to delete the claim  
 4.	Claimant confirms deletion  
 5.	System removes the claim from the list of expense items and returns back to the list of expense claims  
@@ -82,17 +82,25 @@ As a claimant, I want entered information to be remembered, so that I do not los
 **Precondition**: Claimant has navigated to the desired Claim page  <br>
 **Postcondition**: Claim gets saved  <br>
 **Basic Flow**:   <br>
-1.      Claimant chooses the "save Claim" option.    <br>
-2.	System stores data in a file to be saved for later    <br>
-3.	Claimant is taken back to the claim list page  <br> 
-
+1. Claimant chooses the "save Claim" option.    <br>
+2. System stores data in a file to be saved for later    <br>
+3. Claimant is taken back to the claim list page  <br> 
 **Exceptions**:  <br>
 3.Not all required information filled out  <br>
 3.1.	Prompt them to fill the rest out    <br>
 #####[US01.07.01]  
-
+**Use Case Name**: AttachGeolocationToDestination  
+**Participating Actors**: Claimant  
+**Goal**: Successfully attach a geolocation to a destination  
+**Trigger**: User presses the add button for a destination  
+**Precondition**: User is adding a claim, on the destinations tab  with a destinations filled out  
+**Postcondition**: A geolocation is associated to a destination  
+**Basic Flow**:  
+1. Add button is pressed  
+2. System asks user if they want to include a geolocation by remote location or their home location   
+3. User selects geolocation by map (remote) or system automatically takes the home location (home)  
 ###Expense Claims  / Listings
-#####[US02.01.01]  
+#####[US02.01.01]
 **Use Case Name**: ListClaim<br>
 **Participating Actors**: Claimant  <br>
 **Goal**: Claimant can view list of all claims  <br>
