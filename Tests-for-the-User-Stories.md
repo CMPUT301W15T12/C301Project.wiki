@@ -80,7 +80,7 @@ US07.03.01 CMPUT301W15T12Test/ClaimTests/testReturnedStatus()
 
 US07.04.01 CMPUT301W15T12Test/ClaimTests/testApprovedStatus()
 
-US07.05.01 CMPUT301W15T12Test/SeeCommentActivityTest/testApproverComment()
+US07.05.01 CMPUT301W15T12Test/SeeCommentActivityTest/testApproverComments()
 
 #####Expense Claims / Approval
 
