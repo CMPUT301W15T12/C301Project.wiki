@@ -98,7 +98,7 @@
 
  1.	Creating Account/Forgotten Password:
      1.	Timeframe: 1-2 Days
-     1.	Description: Each user class will have attributes for email/password.  If the user forgets their password and requires it, it will be emailed to him.(new password if we have time to implement)
+     1.	Description: Each user class will have attributes for email/password.  If the user forgets their password and requires it, it will be emailed to him.(new password if we have time to implement)  
 
  1.	Login/User Handling: 		
      1.	Timeframe: 1-2 Days
