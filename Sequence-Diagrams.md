@@ -1,2 +1,2 @@
-Sequence Diagrams for Account Login/ Add Claim/ Add Expende to claim
+Sequence Diagrams for Account Login/ Add Claim/ Add Expense to claim
 [[images/LoginSequence1.png]]
