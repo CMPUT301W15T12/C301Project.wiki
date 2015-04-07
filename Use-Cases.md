@@ -862,6 +862,9 @@ public void testExpenseOrder() throws AlreadyExistsException{
 
 ###Expense Items / Receipts
 #####[US06.01.01]  
+```java
+PUT CODE HERE MEGAN
+```  
 **Use Case Name**: Taking photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: Being able to save the photo of the receipt for every expense item  
@@ -923,6 +926,9 @@ public void testSaveImageAndLoadingImage(){
 2. User is sent to another activity, and a maximized receipt photo is shown on the screen   
 
 #####[US06.03.01]  
+```java
+PUT CODE HERE MEGAN
+```  
 **Use Case Name**: Retaking photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: be able to retake the photo of the receipt   
@@ -936,6 +942,9 @@ public void testSaveImageAndLoadingImage(){
 4. User finishes adding/editing expense item  
 
 #####[US06.04.01]  
+```java
+PUT CODE HERE MEGAN
+```  
 **Use Case Name**: Limiting image file size  
 **Participating Actors**: None   
 **Goal**: Ensure the size of the receipt photo is controlled under an reasonable size     
