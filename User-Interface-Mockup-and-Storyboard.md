@@ -1,6 +1,5 @@
 ###Storyboard  
 A user makes a claim and an expense item for that claim.  
-new storyboard  
 ![storyboard-2 12](https://cloud.githubusercontent.com/assets/8978512/7013640/77d8a434-dc78-11e4-82b1-f65a4139d193.png)
 ![storyboard-2 13](https://cloud.githubusercontent.com/assets/8978512/7013646/795cd816-dc78-11e4-8c17-177ddf752488.png)
 ![storyboard-2 14](https://cloud.githubusercontent.com/assets/8978512/7013650/80af328a-dc78-11e4-96c7-058ce39d0891.png)
