@@ -167,6 +167,22 @@ public void testdeleteClaim(){
 4.1.	Return to step 1  
 
 #####[US01.06.01]  
+```java
+public void testSave(){
+	ClaimListController claimListController = new ClaimListController();		
+	User claimantA =  new User("Jim", "123");
+	int id = claimListController.addClaim(	"Claim 1", 
+						new GregorianCalendar().getTime(),
+						new GregorianCalendar().getTime(),
+						"description",
+						claimantA);	
+	Claim claim = claimListController.getClaim(id);
+	ESClient esClient = new ESClient();
+	esClient.saveRecordToServer();
+	//delete created record, so other tests can start with a fresh claimlist
+	claimListController.removeClaim(id);
+}
+```   
 **Use Case Name**: SaveClaim  
 **Participating Actors**: Claimant  
 **Goal**: Claimant saves a claim  
@@ -272,6 +288,43 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 
 ###Expense Claims / Tags
 #####[US03.01.01]  
+```java
+public void testAddTag() {
+	// Create new claim and obtain tags list
+	Claim claim = new Claim("name", new Date(), new Date(), "description", new User("Test", "User"), 0); 
+		
+	// New claim should have no tags
+	assertEquals("New claim has tags", 0, claim.getTagList().size());
+		
+	// Test populating tags list
+	for (int i = 1; i <= 10; i++) {
+		try {
+			String s = String.valueOf(i);
+			
+			// Add new tag
+			claim.addTag(s);
+				
+			// Make sure tag was properly added
+			assertTrue("Tag was not added", claim.getTagList().contains(s));
+				
+			// Test adding duplicate tag
+			try {
+				// Read same tag
+				claim.addTag(s);
+				fail("Should have thrown an exception when adding duplicate tags");
+			} catch (Exception e) {
+				// Already exists exception thrown when adding duplicate tag
+			}
+			
+			// Check size of tags list
+			assertEquals("Tags list was incorrectly populated", i, claim.getTagList().size());
+		} catch (Exception e){
+			// Already exists exception thrown when adding new tag
+			fail("Shouldn't have thrown an exception adding new tags");
+		}
+	}
+}
+```   
 **Use Case Name**: Adding Tag  
 **Participating Actors**: Claimant  
 **Goal**: Claimant creates tags to categorize claim  
@@ -285,6 +338,56 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 3.System returns to Add/Edit Claim page.  
 
 #####[US03.02.01]
+```java
+public void testPersonalTags () {
+	// Create new User
+	User u = new User("test", "account");
+	UserListController ul = new UserListController();
+
+	// Add tags to u
+	for (int i = 1; i <= 10; i++) {
+		u.addTag(String.valueOf(i));
+			
+		// Make sure the personal tag was added correctly 
+		assertTrue("Tag was not properly added to user", u.getTagList().contains(String.valueOf(i)));
+			
+		// Edit tag (by first removing old tag and adding new
+		try {
+			u.removeTag(String.valueOf(i));
+				
+			// Make sure tag was removed
+			assertFalse("Tag was not properly removed from user", u.getTagList().contains(String.valueOf(i)));
+		} catch (Exception e) {
+			// Exception thrown when removing an existing tag
+			fail("Shouldn't have failed removing an existing tag");
+		}
+		
+		// Add edited tag
+		u.addTag(String.valueOf(i+10));
+			
+		// Make sure edited personal tag was added correctly 
+		assertTrue("Tag was not properly edited", u.getTagList().contains(String.valueOf(i+10)));
+	}
+	
+	// Remove all personal tags 
+	while (u.getTagList().size() > 0) {
+		u.removeTag(u.getTagList().get(0));
+	}
+	
+	// Make sure tag is empty
+	assertEquals("Tags list was not properly emptied", 0, u.getTagList().size());
+	
+	// Test removing non-existent tag
+	try {
+		u.removeTag("test");
+		
+		// Exception not thrown when removing non-existent tag
+		fail("Should have thrown exception removing non-existent tag");
+	} catch (Exception e) {
+		// Exception thrown when removing non-existent tag
+	}
+}
+```   
 **Use Case Name**: Customizing Tags  
 **Participating Actors**: Claimant  
 **Goal**: Claimant edits available tags  
@@ -314,7 +417,56 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 2c.ii.a.2. System stays on manage tags page  
  
 
-#####[US03.03.01]
+#####[US03.03.01]  
+```java
+public void testFilterByTags () throws AlreadyExistsException {
+	String username = "Username";
+	int max = 10;
+		
+	// Create user and claim list controller
+	User u = new User(username, "Password");
+	ClaimListController clt = new ClaimListController();
+		
+	// Populate claims list
+	for (int i = 1; i <= max; i++) {
+		// Add new claim to claims list
+		int claimID = clt.addClaim(String.valueOf(i), new Date(), new Date(), "description", u);
+			
+		// Add tags to claim ({1, ..., i})
+		for (int j = 1; j <= i; j++) {
+			clt.addTagToClaim(claimID, String.valueOf(j));
+		}
+	}
+		
+	// Test filtering by tags
+	for (int i = 1; i <= max; i++ ) {
+		ArrayList<String> tags = new ArrayList<String>();
+			
+		for (int j = i; j <= max; j++) {
+			// Add tag to filter tags list
+			tags.add(String.valueOf(j));
+
+			// Filtered list
+			ArrayList<Claim> fcl = clt.filterByTag(username, tags);
+				
+			// Make sure the filtered tags list is correct
+			assertEquals("Filtered by tags list has the wrong number of claims", max - (i-1), fcl.size());
+			for (Claim claim : fcl) {
+				// Check every claim of filtered list
+				boolean bool = false;
+					
+				for (String tag : claim.getTagList()) {
+					// Compare claim's tag list with filter tag list
+					if (tags.contains(tag)) bool = true;
+				}
+				
+				// Make sure there was a common tag
+				assertTrue("Claim has no common tags", bool);
+			}
+		}
+	}
+}
+```  
 **Use Case name**: Filter claim  
 **Participating Actors**: Claimant    
 **Goal**: Filter claims by tag    
@@ -329,6 +481,20 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 
 ###Expense Items / Overall
 #####[US04.01.01]  
+```java
+public void testExpenseItem(){
+	// Make new expense item
+	ExpenseItem expenseItem = new ExpenseItem("name","Air Fare","description","USD", new BigDecimal(66.69), new Date(), false);
+
+	// Make sure everything is initialized properly
+	assertNotNull("date not initialized", expenseItem.getDate());
+	assertNotNull("category not initialized", expenseItem.getCategory());
+	assertNotNull("description not initialized", expenseItem.getDescription());
+	assertNotNull("amount not initialized", expenseItem.getAmount());
+	assertNotNull("currency not initialized", expenseItem.getCurrency());
+	assertNotNull("name not initialized", expenseItem.getName());
+}
+```  
 **Use Case Name**: NewExpenseItem   
 **Participating Actors**: Claimant   
 **Goal**: Claimant creates a new expense item for a claim   
@@ -341,13 +507,47 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 3. System opens page with information about the new item to fill in  
 4. Claimant fills in all required information and all or some of the optional information requested  
 5. Claimant presses done   
-6. System adds the item to the claim's expense items and returns to claim info page  
-
+6. System adds the item to the claim's expense items and returns to claim info page   
 **Exceptions**:   
 2.Claim status is submitted or approved and edits are no longer allowed  
 2.1. Toast shows up saying "no edits allowed" (stays on claim info page)   
 
 #####[US04.02.01]  
+```java
+public void testCategory(){
+	// Make new expense item
+	ExpenseItem expenseItem = new ExpenseItem("name","Air Fare","description","USD", new BigDecimal(66.69), new Date(), false);
+
+	try {
+		// Try setting no category (should still be valid)
+		expenseItem.setCategory(null);
+		expenseItem.setCategory("");
+	} catch (Exception e) {
+		// Exception thrown when setting no category
+		fail("Shouldn't have thrown an exception with no category");
+	}
+
+	try {
+		// Try setting all valid categories 
+		for (String category : getInstrumentation().getTargetContext().getResources().getStringArray(R.array.category)) {
+			expenseItem.setCategory(category);
+		}
+	} catch (Exception e){
+		// Exception thrown when setting valid category
+		fail("Shouldn't have thrown an exception with valid categories");
+	}
+
+	try {
+		// Try setting invalid category
+		expenseItem.setCategory("Invalid");
+
+		// Exception not thrown when setting invalid category
+		fail("Should have thrown an exception with an invalid category");
+	} catch (Exception e) {
+		// Exception thrown when setting invalid category
+	}
+}
+```  
 **Use Case Name**: ExpenseItemCategorySelection  
 **Participating Actors**: Claimant   
 **Goal**: Claimant is able to successfully choose from air fare, ground transport, vehicle rental, private automobile, fuel, parking, registration, accommodation, meal, or supplies as the expense item category when creating/editing an expense item  
@@ -365,6 +565,41 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 3.2 category view does not change from what it was previously  
 
 #####[US04.03.01]  
+```java
+public void testCurrency(){
+	// Make new expense item
+	ExpenseItem expenseItem = new ExpenseItem("name","Air Fare","description","USD", new BigDecimal(66.69), new Date(), false);
+
+	try {
+		// Try setting no currency (should still be valid)
+		expenseItem.setCurrency(null);
+		expenseItem.setCurrency("");
+	} catch (Exception e) {
+		// Exception thrown when setting no currency
+		fail("Shouldn't have thrown an exception with no currency");
+	}
+
+	try {
+		// Try setting all valid currencies
+		for (String currency : getInstrumentation().getTargetContext().getResources().getStringArray(R.array.currency)) {
+			expenseItem.setCurrency(currency);
+		}
+	} catch (Exception e){
+		// Exception thrown when setting valid currency
+		fail("Shouldn't have thrown an exception with valid currencies");
+	}
+
+	try {
+		// Try an invalid currency
+		expenseItem.setCurrency("Invalid");
+
+		// Exception not thrown when setting invalid currency
+		fail("Should have thrown an exception with an invalid currency");
+	} catch (Exception e) {
+		// Exception thrown when setting invalid category
+	}
+}
+```  
 **Use Case Name**: ExpenseItemCurrencySelection  
 **Participating Actors**: Claimant   
 **Goal**: Claimant is able to successfully choose from CAD, USD, EUR, GBP, CHF, JPY, CNY as the expense item currency when creating/editing an expense item  
@@ -382,6 +617,18 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 3.2) currency view does not change from what it was previously  
 
 #####[US04.04.01]  
+```java
+public void testFlag(){
+	// Make new expense item
+	ExpenseItem expenseItem = new ExpenseItem("name","Air Fare","description","USD", new BigDecimal(66.69), new Date(), false);
+
+	// Toggle flag
+	expenseItem.setFlag(true);
+	assertTrue("Item does not have a flag when it should", expenseItem.getFlag());
+	expenseItem.setFlag(false);
+	assertFalse("Item does have a flag when it shouldn't", expenseItem.getFlag());
+}
+```  
 **Use Case Name**: ExpenseItemFlag  
 **Participating Actors**: Claimant   
 **Goal**: Claimant flags an expense item as incomplete  
@@ -396,6 +643,35 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 2.1) system updates item to unflagged instead of flagged (flag no longer shows)    
 
 #####[US04.05.01]  
+```java
+public void testViewItem() throws ParseException, AlreadyExistsException{
+	ExpenseItemActivity activity = getExpenseItemActivity();
+	
+	TextView nameView = (TextView) activity.findViewById(R.id.textItemName);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),nameView);
+	assertTrue(nameView.getText().toString().equals("name"));
+		
+	TextView dateView = (TextView) activity.findViewById(R.id.textDate);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),dateView);
+	assertEquals(dateView.getText().toString(),"01/01/1232");
+		
+	TextView descriptionView = (TextView) activity.findViewById(R.id.textCategory);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descriptionView);
+	assertEquals(descriptionView.getText().toString(),"");
+		
+	TextView descView = (TextView) activity.findViewById(R.id.textItemDescription);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descView);
+	assertEquals(descView.getText().toString(),"description");
+		
+	TextView currencyView = (TextView) activity.findViewById(R.id.textItemCurrency);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),currencyView);
+	assertEquals(currencyView.getText().toString(),"12 USD");
+		
+	CheckBox boxView = (CheckBox) activity.findViewById(R.id.checkBoxToFlag);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),boxView);
+	assertEquals(boxView.isChecked(),true);
+}
+```   
 **Use Case Name**: ExpenseItemView    
 **Participating Actors**: Claimant     
 **Goal**: Claimant can see the details of an expense item  
@@ -407,6 +683,44 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 2. System has the information of an expense item listed on that page  
 
 #####[US04.06.01]     
+```java
+public void testEditItem() throws AlreadyExistsException{
+	// Make new expense item
+	Date date = new Date();
+	Date date2 = new Date();
+	BigDecimal amount = new BigDecimal(66.69);
+	BigDecimal amount2 = new BigDecimal(666.9);
+	ClaimListController clc = new ClaimListController();
+	User user = new User("Freddie", "123");
+	UserListController.getUserList().clear();
+	UserListController.getUserList().addUser(user);
+	int id = clc.addClaim("name", date, date2, "description",user);
+	clc.getClaim(id).addItem(new ExpenseItem("name","Air Fare","description","USD", amount, date, false));
+
+	// Edit expense item when allowed
+	ExpenseItem item = clc.getClaim(id).getExpenseItems().get(0);
+	item.setName("name2");
+	item.setCategory("Parking");
+	item.setDescription("description2");
+	item.setCurrency("CAD");
+	item.setAmount(amount2);
+	item.setDate(date2);
+	item.setFlag(true);
+
+	// Make sure expense item is updated correctly when allowed
+	assertTrue("name not updated", item.getName() == "name2");
+	assertTrue("date not updated", item.getDate() != date && item.getDate() == date2);
+	assertTrue("category not updated", item.getCategory() == "Parking");
+	assertTrue("description not updated", item.getDescription() == "description2");
+	assertTrue("amount not updated", item.getAmount() != amount && item.getAmount() == amount2);
+	assertTrue("currency not updated", item.getCurrency() == "CAD");
+	assertTrue("flag not updated", item.getFlag());
+
+	//before editing, call this function to check if allowed
+	clc.getClaim(id).setStatus("Submitted");
+	assertFalse(clc.getClaim(id).editable());		
+}
+```  
 **Use Case Name**: EditExpenseItem  
 **Participating Actors**: Claimant   
 **Goal**: Claimant updates any fields associated with an item of a claim.   
@@ -425,6 +739,25 @@ public void testColorAndText() throws ParseException, AlreadyExistsException{
 2.1)Toast shows up saying "no edits allowed" (stays on item info page)  
 
 #####[US04.07.01]  
+```java
+public void testdeleteExpense() throws AlreadyExistsException {
+	Date date = new Date();
+	BigDecimal amount = new BigDecimal(45.50);
+	Date date1 = new Date();
+	Date date2 = new Date();
+	User user = new User("name", "123");
+	ExpenseItem expense = new ExpenseItem("name","","description","USD",amount,date, false);
+	Claim claim = new Claim("Claim",date1,date2,"description", user,2);
+		
+	claim.addItem(expense);
+	assertTrue("Expense was not added to expense list", 
+			claim.getExpenseItems().size() > 0 && claim.getExpenseItems().contains(expense));
+		
+	claim.removeItem(0);
+	assertTrue("Expense was not removed from expense list", 
+			claim.getExpenseItems().size() == 0 && !claim.getExpenseItems().contains(expense));
+}
+```  
 **Use Case Name**: DeleteExpenseItem  
 **Participating Actors**: Claimant  
 **Goal**: Claimant removes an expense item from a claim  
@@ -461,6 +794,20 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 4.1.2. System stays on claim info page  
 
 #####[US04.09.01]  
+```java
+public void testaddItemLocation() throws ParseException{
+	//get a fake location to add (earlier tests are testing the ability to get the test properly
+	Location loc = new Location("dummyprovider");
+	loc.setLatitude(20.3);
+	loc.setLongitude(52.6);
+	Date d1 = format.parse("01-02-1232");
+	ExpenseItem item = new ExpenseItem("item", "Ground Transport", "Fun","USD",new BigDecimal(123), d1,false);
+		
+	item.setlocation(loc);
+	
+	assertTrue(item.getlocation().equals(loc));
+}
+```  
 **Use Case Name**: GeolocationOnExpenseItem  
 **Participating Actors**: Claimant  
 **Goal**:  Attach a geolocation on an expense item  
@@ -476,6 +823,30 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 1.1. Toast displays that claim is not editable  
 ###Expense Items / Listing  
 #####[US05.01.01]  
+```java
+public void testExpenseOrder() throws AlreadyExistsException{
+	Date date5 = new Date();
+	Date date4 = new Date();
+	User user = new User("name", "123");
+	Claim claim = new Claim("Claim",date5,date4,"description", user,2);;
+	Date date1 = new Date();
+	BigDecimal amount1 = new BigDecimal(45.50);
+	Date date2 = new Date();
+	BigDecimal amount2 = new BigDecimal(600.34);
+	Date date3 = new Date();
+	BigDecimal amount3 = new BigDecimal(12.45);
+	ExpenseItem expenseItem1 = new ExpenseItem("name1","","description1","USD",amount1,date1, false);
+	ExpenseItem expenseItem2 = new ExpenseItem("name2","","description2","USD",amount2,date2, false);
+	ExpenseItem expenseItem3 = new ExpenseItem("name3","","description3","USD",amount3,date3, false);
+	claim.addItem(expenseItem1);
+	claim.addItem(expenseItem2);
+	claim.addItem(expenseItem3);
+		
+	assertEquals("not in order of entry",expenseItem1,claim.getExpenseItems().get(0));
+	assertEquals("not in order of entry",expenseItem2,claim.getExpenseItems().get(1));
+	assertEquals("not in order of entry",expenseItem3,claim.getExpenseItems().get(2));
+}
+```   
 **Use Case Name**: ViewExpenseItems   
 **Participating Actors**: Claimant   
 **Goal**: Claimant can see the list of expense items associated with a claim  
@@ -508,6 +879,39 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 4.1 System returns to add/edit expense item page  
 
 #####[US06.02.01]  
+```java
+public void testSaveImageAndLoadingImage(){
+	try {
+		ESClient esClient = new ESClient();
+		String fileContent ="Test file content";
+		//create a test file
+		String folder = Environment.getExternalStorageDirectory().getAbsolutePath() + "/tmp";
+		File folderF = new File(folder);
+		if (!folderF.exists()) {
+			folderF.mkdir();
+		}		
+		String testFilePath = folder + "/"+ String.valueOf(System.currentTimeMillis()) + ".txt";
+		PrintWriter writer = new PrintWriter(testFilePath, "UTF-8");
+		writer.println(fileContent);
+		writer.close();
+			
+		//open the newly created test file
+		File testFile = new File(testFilePath);
+		long originalFileLength = testFile.length();
+
+		
+		//save the newly created test file on server
+		URI uri = esClient.saveImageFileToServer(testFile);
+		assertTrue("Server down",uri!=null);
+		
+		File file = esClient.loadImageFileFromServer(uri);
+		assertEquals("loaded file's file length doesn't match the original file length",originalFileLength, file.length());	
+			
+	}catch (Exception e) {
+		fail("Server down");
+	}
+}
+```  
 **Use Case Name**: Viewing photograph of a receipt  
 **Participating Actors**: Claimant  
 **Goal**: Being able to view the photo of the receipt for every expense item  
@@ -547,6 +951,24 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 
 ###Expense Claims / Statuses  
 #####[US07.01.01]  
+```java
+public void testSubmitStatus() throws AlreadyExistsException {
+	// Make new claim and add to claims list
+	ClaimListController claimList = new ClaimListController();
+	Date date1 = new Date();
+	Date date2 = new Date();
+
+	int id = claimList.addClaim("name1",  date1, date2, "description1", new User("Megan", "123"));
+	// Set status to submitted
+	claimList.getClaim(id).setStatus("Submitted");
+	assertTrue("Status was not changed to submitted", claimList.getClaim(id).getStatus() == "Submitted");
+
+	// Select the claim via controller
+	claimList.getClaim(id);
+	assertFalse("Not supposed to be able to edit submitted status", claimList.getClaim(id).editable());
+
+}
+```   
 **Use Case Name**: SubmitStatus  
 **Participating Actors**: Claimant   
 **Goal**: Claimant submits a claim  
@@ -602,6 +1024,34 @@ public void testIncompleteClaim() throws AlreadyExistsException {
 4. Claimant can decide to continue with the submission, or cancel the submission    
 
 #####[US07.03.01]  
+```java
+public void testReturnedStatus() throws AlreadyExistsException, NotAllowedException, MissingItemException {
+	// Make new claim and add to claims list
+	Date date1 = new Date();
+	Date date2 = new Date();
+	ClaimListController claimList = new ClaimListController();
+	claimList.clear();
+	UserListController.getUserList().clear();
+	User c = new User("Megan", "123");
+	User a = new User("Sarah", "123");
+	UserListController.getUserList().addUser(a);
+	UserListController.getUserList().addUser(c);
+	int id = claimList.addClaim("name1",  date1, date2, "description1", c);
+	Claim claim = claimList.getClaim(id);
+
+	// Make sure claim is in submitted status
+	claim.setStatus("Submitted");
+	claim.addComment("comment");
+	assertTrue("Status was not changed to submitted", claim.getStatus() == "Submitted");
+
+	// Set status to returned
+	claimList.getClaim(id).returnClaim("Sarah");
+	assertTrue("Status was not changed to returned", claimList.getClaim(id).getStatus().equals("Returned"));
+
+	// editing allowed
+	assertTrue(claimList.getClaim(id).editable());
+}
+```  
 **Use Case Name**: ReturnedStatus  
 **Participating Actors**: Claimant   
 **Goal**: Claimant edits a returned claim  
@@ -614,6 +1064,33 @@ public void testIncompleteClaim() throws AlreadyExistsException {
 3. System updates the claim in the list of expense items and returns back to the list of expense claims   
 
 #####[US07.04.01]  
+```java
+public void testApprovedStatus() throws AlreadyExistsException, MissingItemException, NotAllowedException {
+	// Make new claim and add to claims list
+	Date date1 = new Date();
+	Date date2 = new Date();
+	ClaimListController claimList = new ClaimListController();
+	claimList.clear();
+	UserListController.getUserList().clear();
+	User c = new User("Megan", "123");
+	User a = new User("Sarah", "123");
+	UserListController.getUserList().addUser(a);
+	UserListController.getUserList().addUser(c);
+	int id = claimList.addClaim("name1",  date1, date2, "description1", c);
+	Claim claim = claimList.getClaim(id);
+
+	// Make sure claim is in submitted status
+	claim.setStatus("Submitted");
+	claim.addComment("comment");
+	assertTrue("Status was not changed to submitted", claim.getStatus() == "Submitted");
+
+	// Set status to approved
+	claim.approveClaim("Sarah");
+	assertTrue("Status was not changed to approved", claim.getStatus() == "Approved");
+
+	assertFalse(claim.editable());
+}
+```  
 **Use Case Name**: ApprovedStatus  
 **Participating Actors**: Claimant   
 **Goal**: Claimant views a approved claim which he can't edit    
@@ -626,6 +1103,26 @@ public void testIncompleteClaim() throws AlreadyExistsException {
 3. System prompts user that editing is unavailable   
 
 #####[US07.05.01]  
+```java
+public void testApproverComments() throws ParseException, AlreadyExistsException, NotAllowedException, MissingItemException {
+	SeeCommentsActivity activity = startApproverItemActivity();
+	
+	ListView commentView = (ListView) activity.findViewById(R.id.listViewComments);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),commentView);
+		
+	String s1 = (String) commentView.getAdapter().getItem(0);
+	String s2 = (String) commentView.getAdapter().getItem(1);
+			
+	//check the order
+	assertEquals(s1, "comment2");
+	assertEquals(s2, "comment1");
+			
+	TextView approver = (TextView) activity.findViewById(R.id.textSeeCommentsApprovers);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(), approver);
+	assertEquals(approver.getText().toString(), "Approver: Sarah");
+			
+}
+```  
 **Use Case Name**: ApproverComments  
 **Participating Actors**: Claimant   
 **Goal**: Claimant views the approver and their comments of a claim in "Approved" status  
@@ -724,7 +1221,7 @@ public void testclaimUI() throws ParseException, AlreadyExistsException {
 
 #####[US08.04.01]
 `See US08.03.01 test case`  
-**Use Case Name**: View Approver Claim Expense Items
+**Use Case Name**: View Approver Claim Expense Items  
 **Participating Actors**: Approver  
 **Goal**: Approver can see the list of submitted claims   
 **Trigger**: Approver clicks on submitted claims tab    
@@ -736,7 +1233,7 @@ public void testclaimUI() throws ParseException, AlreadyExistsException {
 3. Approver can see all expense items related to the submitted claim  
 
 #####[US08.05.01]  
-`US08.05.01 see the test for US06.02.01 same activty is used so no new test is needed`  
+`See test for US06.02.01 same activty is used so no new test is needed`  
 **Use Case Name**: OpenPhotoItem  
 **Participating Actors**: Approver  
 **Goal**: Approver opens photo  
