@@ -53,11 +53,11 @@
          1.	Description:
              1.	Half-way prototype of the app. This prototype should be almost complete.  It contains half the requirements which run smoothly and as required.  They must show the user what the application can do, as well as provide enough information to the user so that they may give us feedback on its condition, success, or failure in meeting his requirements.
 
-1.	Milestone 4 - Project Part 5 : Final Prototype
-     1.First Team Due Date: Tuesday March 24, 2015 
-     1.	Second Team Due Date: Tuesday March 31, 2015
-     1.	Milestone Due Date: Tuesday April 7, 2015
-     1.Deliverables:
+1.	Milestone 4 - Project Part 5 : Final Prototype  
+     1.First Team Due Date: Tuesday March 24, 2015   
+     1.	Second Team Due Date: Tuesday March 31, 2015  
+     1.	Milestone Due Date: Tuesday April 7, 2015  
+     1.Deliverables:  
          	1. Address feedback from TA
          	1. Working source-code with all requirements met
  		1. Proper documentation.
@@ -71,6 +71,15 @@
             1. BONUS: VIDEO DEMO
     1.	Description:
         1.	Final copy of application.
+
+1. Milestone 5 - future iterations: Upgrades
+    1. Team Due Date: Tuesday April 28, 2015 
+    1. Milestone Due Date: Friday May 1, 2015
+    1. Deliverables:
+        1. New Requirements
+        1. Refactoring
+        1. Improve Efficiency
+        1. Improve Clarity
 
 ### Section 2:  Code Description and Timeframes.
  1.	Data Structures:
@@ -111,3 +120,19 @@
  9.	Refactoring and wrap-up: 		
      1.	Timeframe: 1-2 Days
      1.	Description: finish everything and make sure code is working.  wrap everything up and make sure everything is ready for submission.
+
+ 1. Logout Function
+    1. Timeframe: 2-3 days
+    1. Description: add in every menu the ability to log out, have status of the work area saved, and be returned to the login page.
+
+ 1. Edit User Function
+    1. 1-2 days
+    1.Description: add in every menu the ability to change a users home geolocation, the user name and the password
+
+ 1. Forgot My Password Function
+    1. 1 day
+    1. Description: add a link the user can press so that they can retrieve a lost password
+
+ 1. Improve Map Activity Layout
+    1. 2-3 days
+    1. Description: add special icons so that the home location, destinations location(s), and expense item location(s) can be differentiated on a map.
