@@ -62,11 +62,11 @@ US05.01.01 CMPUT301W15T12Test/ExpenseListTests/testExpenseOrder()
 
 #####Expense Items / Receipts
 
-US06.01.01
+US06.01.01 CMPUT301W15T12Test/ReceiptPhotoCRUDTest/testImageButton()
 
 US06.02.01 CMPUT301W15T12Test/ESClientTest/testSaveImageAndLoadingImage() 
 
-US06.03.01
+US06.03.01 CMPUT301W15T12Test/ReceiptPhotoCRUDTest/testDeleteImage()
 
 US06.04.01 CMPUT301W15T12Test/ViewPhotoActivityTest/testImageSize() 
 
