@@ -5,7 +5,43 @@
  [Expense Claims / Statuses](#expense-claims--statuses) | [Expense Claims / Approval](#expense-claims--approval)   
  [Expense Claims / Offline](#expense-claims--offline) | [Geolocation](#geolocation) | [Other](#other)     
 ###Expense Claims / Overall  
-#####[US01.01.01,US01.02.01]   
+#####[US01.01.01,US01.02.01]  
+```java
+//US.01.01.01
+public void testCreatingClaim(){
+	String name = "travel to Toronto";
+	Date startDate = new GregorianCalendar().getTime(); //Default to now when no input is supplied
+	Date endDate = new GregorianCalendar(2015,GregorianCalendar.MARCH,21).getTime();
+	String description = "This is a fake claim";
+	User user = new User("Jim", "123");
+	int id = 0;
+
+	Claim claim = new Claim(name,  startDate, endDate, description,user,id);
+	assertNotNull("Name not initialized", claim.getName());
+	assertEquals("Name does not match",name,claim.getName());
+	assertNotNull("Start Date not initialized", claim.getStartDate());
+	assertEquals("Start Date not match",startDate,claim.getStartDate());
+	assertNotNull("End Date not initialized", claim.getEndDate());
+	assertEquals("End Date not match",endDate,claim.getEndDate());
+	assertNotNull("Destination not initialized", claim.getDestination());
+}
+
+//US01.02.01
+public void testDestination() throws AlreadyExistsException{
+	Location loc = new Location("dummyprovider");
+	loc.setLatitude(20.3);
+	loc.setLongitude(52.6);
+		
+	Date startDate = new GregorianCalendar().getTime(); //Default to now when no input is supplied
+	Date endDate = new GregorianCalendar(2015,GregorianCalendar.MARCH,21).getTime();
+		
+	Claim claim = new Claim("name",  startDate, endDate, "description",new User("Sarah", "123"), 0);
+	claim.addDestination(new Destination("name", "desc", loc));
+		
+	assertEquals(claim.getDestination().get(0).getDestination(), "name");
+	assertEquals(claim.getDestination().get(0).getDescription(), "desc");
+}
+```   
 **Use Case Name**: NewClaim  
 **Participating Actors**: Claimant  
 **Goal**: Claimant creates a new claim  
@@ -26,6 +62,31 @@
 4.1. User not allowed to add claim, and toasts "end date needs to be after start date"  
 
 #####[US01.03.01]  
+```java
+public void testViewItem() throws ParseException, AlreadyExistsException{
+	ClaimActivity activity = getExpenseItemActivity();
+		
+	TextView nameView = (TextView) activity.findViewById(R.id.textClaimName);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),nameView);
+	assertEquals(nameView.getText().toString(),"name - In Progress");
+		
+	TextView dateView = (TextView) activity.findViewById(R.id.textStarttoEndDate);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),dateView);
+	assertEquals(dateView.getText().toString(),"01/01/1232 - 01/01/2134");
+		
+	TextView descriptionView = (TextView) activity.findViewById(R.id.textClaimDescription);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descriptionView);
+	assertEquals(descriptionView.getText().toString(),"desc");
+		
+	TextView descView = (TextView) activity.findViewById(R.id.textClaimDestinations);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descView);
+	assertEquals(descView.getText().toString(),"");
+		
+	TextView currencyView = (TextView) activity.findViewById(R.id.listTotalSum);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),currencyView);
+	assertEquals(currencyView.getText().toString(),"12 USD");
+}
+```  
 **Use Case Name**: ViewClaim  
 **Participating Actors**: Claimant  
 **Goal**: Claimant views fields associated with a claim.  
@@ -42,6 +103,24 @@
 3.1. System does not show that information  
 
 #####[US01.04.01]  
+```java
+public void testEditClaim(){
+	String oldName = "travel to Toronto";
+	String newName = "travel to Calgary";
+	Date startDate = new GregorianCalendar().getTime(); //Default to now when no input is supplied
+	Date endDate = new GregorianCalendar(2015,GregorianCalendar.MARCH,21).getTime();
+	String description = "This is a fake claim";
+	User user = new User("Jim", "123");
+	int id = 0;
+
+	Claim claim = new Claim(oldName,  startDate, endDate, description,user,id);
+	claim.setName(newName);
+	assertEquals("Name is not updated", newName, claim.getName());
+		
+	claim.setStatus("Submitted");
+	assertFalse(claim.editable());
+}
+```   
 **Use Case Name**: EditClaim  
 **Participating Actors**: Claimant  
 **Goal**: Claimant updates any fields associated with a claim  
@@ -60,6 +139,17 @@
 2.1. Toast tells user that the claim is not editable  
 
 #####[US01.05.01]  
+```java
+public void testdeleteClaim(){
+	ClaimListController clc  = new ClaimListController();
+	clc.clear();
+	User user = new User("Jim", "123");
+	int id = clc.addClaim("my claim",  new GregorianCalendar().getTime(), new GregorianCalendar().getTime(), "decription",user);
+	assertEquals(clc.getClaim(id).getName(), "my claim");
+	clc.removeClaim(id);
+	assertTrue(clc.size() == 0);
+}
+```
 **Use Case Name**: DeleteClaim  
 **Participating Actors**: Claimant  
 **Goal**: Claimant removes a claim from the list of expense claims   
@@ -91,6 +181,18 @@
 3.Not all required information filled out  
 3.1.	Prompt them to fill the rest out  
 #####[US01.07.01]  
+```java
+public void testaddDestinationLocation(){
+	//get a fake location to add (earlier tests are testing the ability to get the test properly
+	Location loc = new Location("dummyprovider");
+	loc.setLatitude(20.3);
+	loc.setLongitude(52.6);
+		
+	//mandatory
+	Destination destination = new Destination("destination", "desc", loc);
+	assertTrue(destination.getLocation().equals(loc));
+}
+```   
 **Use Case Name**: AttachGeolocationToDestination  
 **Participating Actors**: Claimant  
 **Goal**: Successfully attach a geolocation to a destination  
@@ -103,6 +205,32 @@
 3. User selects geolocation by map (remote) or system automatically takes the home location (home)  
 ###Expense Claims  / Listings  
 #####[US02.01.01]  
+```java
+public void testColorAndText() throws ParseException, AlreadyExistsException{
+	ClaimListActivity activity = startApproverItemActivity();	
+
+	ListView claimView = (ListView) activity.findViewById(R.id.listViewClaims);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),claimView);
+		
+	//check that the furthest claim is red and that the newest claim is first
+	View view1 = claimView.getAdapter().getView(0, null, null);
+	TextView tv1 = (TextView) view1.findViewById(R.id.txt);	
+	assertEquals(tv1.getCurrentTextColor(), Color.RED);
+	assertEquals(tv1.getText().toString(), "[01/01/1300] name3 - In Progress\n12 USD\nname\ntag1");
+		
+	//check that the medium claim is blue
+	View view2 = claimView.getAdapter().getView(1, null, null);
+	TextView tv2 = (TextView) view2.findViewById(R.id.txt);	
+	assertEquals(tv2.getCurrentTextColor(), Color.BLUE);
+	assertEquals(tv2.getText().toString(), "[01/02/1250] name2 - In Progress\nname");
+		
+	//check that the closest claim is green and that the oldest claim is last
+	View view3 = claimView.getAdapter().getView(2, null, null);
+	TextView tv3 = (TextView) view3.findViewById(R.id.txt);	
+	assertEquals(tv3.getCurrentTextColor(), Color.GREEN);
+	assertEquals(tv3.getText().toString(), "[01/01/1200] name1 - In Progress\nname");
+}
+```   
 **Use Case Name**: ListClaim  
 **Participating Actors**: Claimant  
 **Goal**: Claimant can view list of all claims  
@@ -112,7 +240,8 @@
 **Basic Flow**:  
 1. System display shows the list of claims, along with their attributes 
 
-#####[US02.02.01]  
+#####[US02.02.01] 
+`see test case for US02.01.01`   
 **Use Case Name**: SortClaims  
 **Participating Actors**: Claimant  
 **Goal**: ClaimList will be organized by start date  
@@ -129,7 +258,8 @@
 2. There are claims with the same date  
 2.1. The order of these claims are sorted from most recently made to least recently made    
 
-#####[US02.03.01]   
+#####[US02.03.01]  
+`see test case for US02.01.01`   
 **Use Case Name**: ClaimColour  
 **Participating Actors**: Claimant  
 **Goal**: All created claims have a colour and picture implying their distance from their home location     
@@ -429,6 +559,36 @@ Manually test this - https://eclass.srv.ualberta.ca/mod/forum/discuss.php?d=4635
 3. System updates the claim in the list of expense items and returns back to the list of expense claims, and adds claim to an approver's claim list.
 
 #####[US07.02.01]  
+```java
+public void testIncompleteClaim() throws AlreadyExistsException {
+	// Start ClaimActivity, should be blank since its a new claim
+	AddClaimActivity activity = startAddClaimActivity();
+	ClaimListController claimList = new ClaimListController();
+	Date date1 = new Date();
+	Date date2 = new Date();
+	String Username = activity.getIntent().getExtras().getString("username");
+	User user = UserListController.getUserList().getUser(Username);
+	int id1 = claimList.addClaim("name1",  date1, date2, null,user);
+
+	//claim should not have been created because field missing
+	assertTrue("Missing description still creates claim", claimList.getClaim(id1).getDescription() == null);
+			
+	int id2 = claimList.addClaim("name1",  null, date2, "description",user);
+
+	//claim should not have been created because field missing
+	assertTrue("Missing start date still creates claim", claimList.getClaim(id2).getStartDate() == null);
+			
+	int id3 = claimList.addClaim(null,  date1, date2, "description",user);
+
+	//claim should not have been created because field missing
+	assertTrue("Missing name still creates claim", claimList.getClaim(id3).getName() == null);
+			
+	int id4 = claimList.addClaim("name1",  date1, null, "description",user);
+
+	//claim should not have been created because field missing
+	assertTrue("Missing end date still creates claim", claimList.getClaim(id4).getEndDate() == null);
+}
+```
 **Use Case Name**: IncompleteClaimPrompt  
 **Participating Actors**: Claimant   
 **Goal**: Claimant submits a claim  
@@ -507,6 +667,51 @@ public void testApproverClaimList() throws ParseException, AlreadyExistsExceptio
 1. Claimant views the list of submitted claims by clicking on the submitted claim tab, sorted in order of oldest to newest  
 
 #####[US08.03.01]  
+```java
+public void testclaimUI() throws ParseException, AlreadyExistsException {
+	ApproverClaimActivity activity = startApproverActivity();
+	TextView nameView = (TextView) activity.findViewById(R.id.textApproverClaimName);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),nameView);
+	assertTrue(nameView.getText().toString().equals("name - In Progress"));
+		
+	TextView dateView = (TextView) activity.findViewById(R.id.textApproverStarttoEndDate);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),dateView);
+	assertEquals(dateView.getText().toString(),"01/01/1232 - 01/01/2134");
+		
+	TextView descriptionView = (TextView) activity.findViewById(R.id.textApproverClaimDescription);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),descriptionView);
+	assertTrue(descriptionView.getText().toString().equals("desc"));
+		
+	TextView totalSumView = (TextView) activity.findViewById(R.id.textViewApproverTotal);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),totalSumView);
+	assertEquals(totalSumView.getText().toString(),"36 USD");
+		
+	ListView itemView = (ListView) activity.findViewById(R.id.listApproverlistExpenseItems);
+	ViewAsserts.assertOnScreen(activity.getWindow().getDecorView(),itemView);
+		
+	//check that the first item is the first entered
+	View view1 = itemView.getAdapter().getView(0, null, null);
+	TextView tv1 = (TextView) view1.findViewById(R.id.txt);	
+	ImageView i1 = (ImageView) view1.findViewById(R.id.img);
+	assertEquals(i1.getTag(), R.drawable.none);
+	assertEquals(tv1.getText().toString(), "[01/01/1232] name\n - 12 USD\ndescription");
+	//"["+getStringDate()+"] "+name+"\n"+category+" - "+Amount+" "+Currency+"\n"+description;
+		
+	//check that the second item is the second entered
+	View view2 = itemView.getAdapter().getView(1, null, null);
+	TextView tv2 = (TextView) view2.findViewById(R.id.txt);	
+	ImageView i2 = (ImageView) view2.findViewById(R.id.img);
+	assertEquals(i2.getTag(), R.drawable.receipt);
+	assertEquals(tv2.getText().toString(), "[01/01/1232] name2\n - 12 USD\ndescription");
+		
+	//check that the third item is the third entered
+	View view3 = itemView.getAdapter().getView(2, null, null);
+	TextView tv3 = (TextView) view3.findViewById(R.id.txt);	
+	ImageView i3 = (ImageView) view3.findViewById(R.id.img);
+	assertEquals(i3.getTag(), R.drawable.none);
+	assertEquals(tv3.getText().toString(), "[01/01/1232] name3\n - 12 USD\ndescription");
+}
+```  
 **Use Case Name**: View Approver Claim Info  
 **Participating Actors**: Approver  
 **Goal**: Approver views the info about a submitted claim  
@@ -518,6 +723,7 @@ public void testApproverClaimList() throws ParseException, AlreadyExistsExceptio
 2.	System opens Claim page displaying the necessary information  
 
 #####[US08.04.01]
+`See US08.03.01 test case`  
 **Use Case Name**: View Approver Claim Expense Items
 **Participating Actors**: Approver  
 **Goal**: Approver can see the list of submitted claims   
@@ -530,6 +736,7 @@ public void testApproverClaimList() throws ParseException, AlreadyExistsExceptio
 3. Approver can see all expense items related to the submitted claim  
 
 #####[US08.05.01]  
+`US08.05.01 see the test for US06.02.01 same activty is used so no new test is needed`  
 **Use Case Name**: OpenPhotoItem  
 **Participating Actors**: Approver  
 **Goal**: Approver opens photo  
@@ -541,8 +748,21 @@ public void testApproverClaimList() throws ParseException, AlreadyExistsExceptio
 2. System opens approver expense item page with all the summary info of the expense item  
 3. Approver clicks on the photo displayed on the approver expense item page    
 4. System opens page with the enlarged photo  
-
 #####[US08.06.01]  
+```java
+public void testaddComment() throws ParseException, AlreadyExistsException {
+	String name = "Sarah";
+	ClaimListController claimListController = new ClaimListController();
+	User user = new User(name, "123");
+	UserListController.getUserList().addUser(user);
+	Date d1 = format.parse("01-02-1233");
+	Date d2 = format.parse("01-02-2134");
+	int id =claimListController.addClaim("c1", d1, d2, "Blah", user);
+	claimListController.getClaim(id).setStatus("Submitted");
+	claimListController.getClaim(id).addComment("Great");
+	assertEquals("comment got set", claimListController.getClaim(id).getComment().get(0), "Great");		
+}
+```  
 **Use Case Name**: AddComment  
 **Participating Actors**: Approver  
 **Goal**: Approver adds a comment  
