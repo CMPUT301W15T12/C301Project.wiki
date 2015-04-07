@@ -72,13 +72,13 @@ US06.04.01 CMPUT301W15T12Test/ViewPhotoActivityTest/testImageSize()
 
 #####Expense Claims / Statuses
 
-US07.01.01 CMPUT301W15T12Test/ClaimActivityTests/testSubmitStatus()
+US07.01.01 CMPUT301W15T12Test/ClaimTests/testSubmitStatus()
 
 US07.02.01 CMPUT301W15T12Test/AddClaimActivityTests/testIncompleteClaim()
 
-US07.03.01 CMPUT301W15T12Test/ClaimActivityTests/testReturnedStatus()
+US07.03.01 CMPUT301W15T12Test/ClaimTests/testReturnedStatus()
 
-US07.04.01 CMPUT301W15T12Test/ClaimActivityTests/testApprovedStatus()
+US07.04.01 CMPUT301W15T12Test/ClaimTests/testApprovedStatus()
 
 US07.05.01 CMPUT301W15T12Test/SeeCommentActivityTest/testApproverComment()
 
